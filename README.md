@@ -1,24 +1,32 @@
 # YT Video Viral
 
-> Extensão de navegador que destaca vídeos do YouTube cujas **visualizações ultrapassam o número de inscritos do canal** — um sinal simples de que o vídeo "bombou" além da base habitual.
+> Extensão de navegador que destaca vídeos do YouTube cujas **visualizações ultrapassam o número de inscritos do canal**. Serve para achar pérolas de canais pequenos: um vídeo com 30 mil views num canal de 2 mil inscritos ganha 🔥 15x.
 
-![Badges 🔥 sobre as thumbs na busca do YouTube](docs/screenshot-busca.png)
+[**Instalar na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
+
+![Badge 🔥 56x numa busca do YouTube: 5M de views num canal de 88,5K inscritos](docs/store/screenshot-1.png)
 
 ## O que faz
 
-Enquanto você navega no YouTube (home, busca, vídeos relacionados, canais, playlists), um badge 🔥 aparece em cima das thumbs cujo `views / inscritos ≥ 1×`. A cor indica a magnitude:
+Enquanto você navega no YouTube (home, busca, vídeos relacionados, canais, playlists), um badge 🔥 aparece em cima das thumbs cujo `views / inscritos ≥ 1×`. Para que serve:
+
+- **Pérolas de canais pequenos:** vídeos que gente de fora do canal assistiu e compartilhou, e que o algoritmo raramente mostra.
+- **O que deu certo num canal:** na aba Vídeos, o 🔥 marca o que foi muito além do público de sempre.
+- **Ideias para criadores:** temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca.
+
+A cor indica a magnitude:
 
 - 🟡 **Amarelo** — `1× a 2×` (vídeo um pouco acima da base)
 - 🟠 **Laranja** — `2× a 5×` (claramente viralizou)
 - 🔴 **Vermelho** — `≥ 5×` (bombou pesado)
 
-O número exibido é o múltiplo arredondado (ex.: `🔥 3,2x`).
+O número exibido é o múltiplo arredondado (ex.: `🔥 3,2x`; com o YouTube em inglês, `🔥 3.2x`).
 
 ## Instalação
 
 ### Opção 1 — Chrome Web Store (recomendado)
 
-[**Chrome Web Store — link em breve**](#) *(será publicado em breve; substituir aqui pela URL real após aprovação)*
+[**YT Video Viral na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim): instala e atualiza sozinha.
 
 ### Opção 2 — Sideload via GitHub Release
 
