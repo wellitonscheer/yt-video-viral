@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YT Video Viral: descubra pérolas do YouTube",
+    "description": "Nome da extensão (máx. 75 caracteres). Aparece na Chrome Web Store e em chrome://extensions."
+  },
+  "extDescription": {
+    "message": "Ache pérolas de canais pequenos: um 🔥 nas thumbs do YouTube mostra quando o vídeo tem mais views do que o canal tem inscritos.",
+    "description": "Resumo (máx. 132 caracteres). Aparece abaixo do nome na Chrome Web Store e em chrome://extensions."
+  }
+}

@@ -29,6 +29,17 @@
       T.eq(YTVV.formatRatio(3.0), '3,0x', 'format 3.0 -> 3,0x');
       T.eq(YTVV.formatRatio(10), '10x', 'format 10 -> 10x');
       T.eq(YTVV.formatRatio(12.4), '12x', 'format 12.4 -> 12x');
+      T.eq(YTVV.formatRatio(9.97), '10x', 'format 9.97 -> 10x (não 10,0x)');
+
+      // formatRatio segue o <html lang> do YouTube: ponto fora do português
+      var pageLang = document.documentElement.lang;
+      document.documentElement.lang = 'en';
+      T.eq(YTVV.formatRatio(1.5), '1.5x', 'lang=en: format 1.5 -> 1.5x');
+      T.eq(YTVV.formatRatio(3.0), '3.0x', 'lang=en: format 3.0 -> 3.0x');
+      T.eq(YTVV.formatRatio(12.4), '12x', 'lang=en: format 12.4 -> 12x');
+      document.documentElement.lang = 'pt';
+      T.eq(YTVV.formatRatio(1.5), '1,5x', 'lang=pt: format 1.5 -> 1,5x');
+      document.documentElement.lang = pageLang;
 
       // applyBadge — ciclo de vida num container
       var c = document.createElement('div');
