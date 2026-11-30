@@ -3,9 +3,14 @@
 
 var YTVV = (typeof YTVV !== 'undefined') ? YTVV : {};
 
+// Separador decimal no idioma da interface do YouTube, que preenche <html lang> ("pt-BR", "en", ...):
+// vírgula em português ("3,2x"), ponto nos demais ("3.2x").
 YTVV.formatRatio = function (ratio) {
-  if (ratio >= 10) return Math.round(ratio) + 'x';
-  return ratio.toFixed(1).replace('.', ',') + 'x';
+  // Compara já arredondado a 1 casa: 9,97 vira "10x", não "10,0x".
+  if (Math.round(ratio * 10) / 10 >= 10) return Math.round(ratio) + 'x';
+  var text = ratio.toFixed(1);
+  var lang = (document.documentElement && document.documentElement.lang) || '';
+  return (/^pt\b/i.test(lang) ? text.replace('.', ',') : text) + 'x';
 };
 
 YTVV.intensityClass = function (ratio) {

@@ -2,6 +2,8 @@
 
 Roteiro dos passos manuais para publicar a primeira versão (v0.1.0) no GitHub e na Chrome Web Store. Cada item é uma ação concreta com o comando ou URL exato.
 
+> **Status (30/11/2026):** a v0.1.0 foi aprovada e está pública em https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim (Partes 1–8 concluídas). Para as próximas versões, use a seção **"Releases subsequentes"** no fim deste arquivo.
+
 ---
 
 ## Parte 1 — Inicializar o repositório Git
@@ -57,6 +59,8 @@ git push
 ---
 
 ## Parte 3 — Tirar screenshots
+
+> Substituída: os prints atuais da loja ficam em `docs/store/` e estão descritos em `docs/STORE_LISTING.md` ("Assets"). Os passos abaixo ficam como histórico.
 
 1. Carregar a extensão em modo dev (`chrome://extensions/` → "Carregar sem compactação").
 2. Abrir `https://www.youtube.com/` com a sessão logada.
@@ -128,7 +132,7 @@ Conferir o conteúdo:
 unzip -l yt-video-viral-v0.1.0.zip
 ```
 
-**O ZIP deve conter exatamente:** `src/`, `icons/`, `manifest.json`. Nada mais. Não incluir `docs/`, `CLAUDE.md`, `README.md`, `LICENSE`, `.gitignore`, `.git/`, `logs/`.
+**O ZIP deve conter exatamente:** `src/`, `icons/`, `_locales/` (a partir da v0.2.0), `manifest.json`. Nada mais. Não incluir `docs/`, `CLAUDE.md`, `README.md`, `LICENSE`, `.gitignore`, `.git/`, `logs/`.
 
 ---
 
@@ -151,7 +155,7 @@ Tempo médio de revisão: 1 a 7 dias úteis. A primeira submissão de uma conta 
 
 ---
 
-## Parte 8 — Após aprovação na Chrome Web Store
+## Parte 8 — Após aprovação na Chrome Web Store ✅ (feito em 30/11/2026)
 
 1. Anotar o **Item ID** (na URL `chrome.google.com/webstore/detail/<NOME>/<ITEM_ID>`).
 2. Atualizar o `README.md` substituindo `[Chrome Web Store — link em breve](#)` pela URL real.
@@ -189,11 +193,19 @@ Tempo médio de revisão: 1 a 7 dias úteis. A primeira submissão de uma conta 
    git push && git push --tags
    ```
 
-4. Gerar ZIP novo:
+4. Gerar ZIP novo, só com arquivos versionados:
 
    ```bash
-   zip -r yt-video-viral-v0.2.0.zip src icons manifest.json
+   git ls-files src icons _locales manifest.json | zip -q -X yt-video-viral-v0.2.0.zip -@
+   unzip -l yt-video-viral-v0.2.0.zip   # conferir _locales/en e _locales/pt_BR
    ```
 
-5. Subir o ZIP no Web Store Dashboard (item existente → "Package" → upload novo) → Submit for review.
-6. Criar GitHub Release com `gh release create v0.2.0 ... yt-video-viral-v0.2.0.zip`.
+5. Subir o ZIP no Web Store Dashboard (item existente → "Package" → upload novo).
+6. Se a listagem mudou, atualizar no painel (Store listing), **nos dois idiomas** (English e Português):
+   - a descrição: EN em `docs/STORE_LISTING_EN.md`, pt-BR em `docs/STORE_LISTING.md`;
+   - prints, tile e marquee: em `docs/store/`.
+
+   Nome e resumo vêm de `_locales/*/messages.json` e só mudam com o pacote.
+7. Submit for review.
+8. Criar GitHub Release com `gh release create v0.2.0 ... yt-video-viral-v0.2.0.zip`.
+9. Depois de publicada, se ainda não tiver o badge **Featured**, pedir no One Stop Support do painel ("nominate for a Featured badge").

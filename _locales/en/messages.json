@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YT Video Viral: Find Hidden Gems on YouTube",
+    "description": "Extension name (max 75 characters). Shown in the Chrome Web Store and in chrome://extensions."
+  },
+  "extDescription": {
+    "message": "Spot hidden gems on YouTube: a 🔥 badge shows when a video has more views than its channel has subscribers.",
+    "description": "Summary (max 132 characters). Shown under the name in the Chrome Web Store and in chrome://extensions."
+  }
+}

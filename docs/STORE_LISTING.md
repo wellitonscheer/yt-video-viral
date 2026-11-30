@@ -1,102 +1,83 @@
-# Rascunho — Listagem da Chrome Web Store
+# Listagem da Chrome Web Store (pt-BR)
 
-> **Uso interno.** Este arquivo NÃO é a listagem em si — é o material de origem que será copiado/colado no formulário do Chrome Web Store Developer Dashboard ao submeter a extensão. Mantido no repositório para histórico e revisão.
-
----
-
-## Informações básicas
-
-- **Nome da extensão:** YT Video Viral
-- **Versão:** 0.1.1 (sincronizar com `manifest.json:version`)
-- **Categoria sugerida:** Produtividade / Ferramentas
-- **Idioma primário:** Português (Brasil)
-- **Idiomas adicionais:** (deixar em branco no v0.1.0; adicionar `English` quando traduzir)
+> **Uso interno.** Este arquivo é o material de origem do formulário do Chrome Web Store Developer Dashboard. A versão em inglês, que é o idioma padrão da listagem, está em [`STORE_LISTING_EN.md`](STORE_LISTING_EN.md).
+>
+> Loja: https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim
 
 ---
 
-## Título da loja (máx. 45 caracteres)
+## Como a loja monta a página
 
-```
-YT Video Viral — destaca vídeos que bombaram
-```
+| Campo da loja | De onde vem | Limite |
+|---|---|---|
+| **Nome** (título) | `_locales/<idioma>/messages.json` → `extName` (o manifest usa `__MSG_extName__`) | 75 caracteres |
+| **Resumo** (linha abaixo do nome) | `_locales/<idioma>/messages.json` → `extDescription` | 132 caracteres |
+| **Descrição detalhada** | painel → Store listing, uma por idioma (texto abaixo) | 16.000 caracteres |
+| **Prints, tile e marquee** | painel → Store listing (globais, valem para todos os idiomas) | ver "Assets" |
 
-Contagem: 44 caracteres. ✓
+- **Nome e resumo só mudam com um pacote novo.** O título que você digita no painel não aparece na loja: ela usa o `name` do manifest.
+- **Idiomas da listagem.** Cada pasta em `_locales/` vira um idioma no dropdown do painel. `default_locale` é `en`, então o inglês aparece para quem não usa o Chrome em português.
+
+Textos atuais (pt_BR):
+
+- **Nome:** `YT Video Viral: descubra pérolas do YouTube` (43)
+- **Resumo:** `Ache pérolas de canais pequenos: um 🔥 nas thumbs do YouTube mostra quando o vídeo tem mais views do que o canal tem inscritos.` (126)
+
+**Outros campos:**
+- **Categoria:** Ferramentas (Produtividade)
+- **Idiomas:** inglês (padrão) + português (Brasil)
 
 ---
 
-## Descrição curta (máx. 132 caracteres)
+## Descrição detalhada (pt-BR)
+
+Texto puro: a loja não renderiza Markdown. Copiar o bloco inteiro.
 
 ```
-Destaca no YouTube vídeos cujas visualizações ultrapassam o número de inscritos do canal — um sinal claro de viralização.
-```
+Ache os vídeos que foram muito além do próprio canal.
 
-Contagem: 121 caracteres. ✓
+O YT Video Viral coloca um pequeno 🔥 nas thumbs do YouTube quando o vídeo tem mais visualizações do que o canal tem inscritos. O número mostra quanto: 🔥 15x quer dizer 15 vezes mais visualizações do que inscritos.
 
----
+POR QUE É ÚTIL
 
-## Descrição detalhada (máx. 16.000 caracteres)
+• Pérolas de canais pequenos. Um vídeo com 30 mil visualizações não chama atenção, até você ver que o canal tem só 2 mil inscritos. Isso é 🔥 15x: gente que nem segue o canal assistiu e compartilhou. São vídeos que o algoritmo raramente te mostra.
+• O que deu certo num canal. Na aba Vídeos de um canal, o 🔥 marca os vídeos que foram muito além do público de sempre.
+• Ideias para criadores. Encontre temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca. Sem planilha e sem abrir outras abas.
 
-```
-YT Video Viral marca vídeos do YouTube cujas visualizações superam o número de inscritos do canal — um indicador simples e visual de que aquele vídeo "estourou" muito além da base habitual de espectadores.
+COMO LER O BADGE
 
-▶ O QUE A EXTENSÃO FAZ
+• 🟡 1x a 2x: mais visualizações do que inscritos
+• 🟠 2x a 5x: foi claramente além do público do canal
+• 🔴 5x ou mais: viralizou
+• Sem badge: menos visualizações do que inscritos
 
-Enquanto você navega no YouTube, um badge 🔥 aparece sobre as thumbnails dos vídeos onde a razão "visualizações ÷ inscritos" é igual ou maior que 1. O número exibido (ex.: 🔥 3,2x) mostra exatamente quantas vezes o vídeo ultrapassou a base de inscritos.
+ONDE FUNCIONA
 
-A cor do badge escala com a magnitude:
-• 🟡 Amarelo: 1× a 2×
-• 🟠 Laranja: 2× a 5×
-• 🔴 Vermelho: 5× ou mais
+Página inicial, busca, vídeos relacionados, páginas de canal, playlists (inclusive "Assistir mais tarde" e "Vídeos curtidos"), Inscrições, Histórico e Gaming. Não aparece em Shorts, em lives nem na lista da playlist ao lado do player, porque o YouTube não mostra as visualizações ali.
 
-▶ ONDE FUNCIONA
+PRIVACIDADE
 
-• Página inicial do YouTube
-• Resultados de busca
-• Vídeos relacionados na página de assistir (inclusive abaixo de uma playlist ou mix)
-• Páginas de canal (Início, Vídeos, Ao vivo)
-• Playlists, inclusive "Assistir mais tarde" e "Vídeos curtidos"
-• Inscrições, Histórico, "Você" e Gaming
+• Sem conta, sem chave de API, nada para configurar.
+• Não coleta nada: sem analytics, sem rastreamento, sem servidores próprios.
+• Só conversa com o youtube.com, a partir do seu navegador, para ler o número público de inscritos de cada canal.
+• O número de inscritos fica guardado no seu aparelho por 24 horas.
+Política de privacidade: https://wellitonscheer.github.io/yt-video-viral/PRIVACY
 
-(YouTube Shorts, lives/estreias e a lista lateral de uma playlist na página de assistir não recebem badges — o YouTube não mostra as visualizações ali.)
+BOM SABER
 
-▶ PRIVACIDADE PRIMEIRO
+• Funciona com o YouTube em português ou inglês.
+• Canais que escondem o número de inscritos não recebem badge.
+• Canais de música ("Topic", VEVO) têm poucos inscritos para as visualizações que fazem, então os números ficam altos.
+• Depois que a extensão atualiza, dê F5 nas abas do YouTube que já estavam abertas.
 
-• Não coleta nada. Sem analytics. Sem rastreamento. Sem servidores próprios.
-• Todo o tráfego de rede é direto para o próprio YouTube (oEmbed e página pública do canal), partindo do seu navegador.
-• Cache de inscritos por canal fica somente no seu dispositivo (chrome.storage.local) e expira em 24 horas.
-
-Política completa: https://wellitonscheer.github.io/yt-video-viral/PRIVACY
-
-▶ COMO FUNCIONA POR DENTRO
-
-A extensão observa o DOM do YouTube em tempo real. Para cada card de vídeo, extrai o link do canal, busca a contagem de inscritos (com cache local de 24 h para não repetir buscas) e, se a razão views ÷ inscritos cruzar o limiar configurado, aplica o badge sobre a thumbnail.
-
-▶ PERMISSÕES — MÍNIMAS POSSÍVEIS
-
-• "storage": para o cache local de 24 h.
-• Acesso a https://www.youtube.com/*: para ler a contagem de inscritos da página pública do canal.
-
-Sem acesso a outras abas, sem leitura de histórico, sem acesso a cookies fora do YouTube.
-
-▶ LIMITAÇÕES CONHECIDAS
-
-• A extração depende do HTML atual do YouTube em português ou inglês (outros idiomas não são reconhecidos); redesigns podem temporariamente quebrar o parsing até atualização.
-• Canais que ocultam contagem de inscritos não recebem badge.
-• A primeira visita a um canal novo precisa de um fetch da página dele; visitas seguintes usam cache local.
-• Depois de uma atualização da extensão, abas do YouTube que já estavam abertas precisam de F5 para voltar a mostrar badges.
-
-▶ OPEN SOURCE
-
-Código-fonte aberto sob licença MIT:
+GRÁTIS E OPEN SOURCE (MIT)
 https://github.com/wellitonscheer/yt-video-viral
-
-Reporte bugs e sugira features em:
-https://github.com/wellitonscheer/yt-video-viral/issues
+Bugs e sugestões: https://github.com/wellitonscheer/yt-video-viral/issues
 ```
 
 ---
 
-## Single purpose description (campo obrigatório do Web Store)
+## Single purpose description (campo obrigatório do painel)
 
 ```
 Destacar visualmente, no DOM do YouTube, vídeos cujo número de visualizações excede a quantidade de inscritos do canal correspondente.
@@ -104,7 +85,7 @@ Destacar visualmente, no DOM do YouTube, vídeos cujo número de visualizações
 
 ---
 
-## Justificativa de cada permissão (campo obrigatório do Web Store)
+## Justificativa de cada permissão (campo obrigatório do painel)
 
 ### `storage`
 
@@ -134,43 +115,41 @@ https://wellitonscheer.github.io/yt-video-viral/PRIVACY
 
 ---
 
-## Assets visuais necessários
+## Assets (em `docs/store/`)
 
-| Asset | Tamanho | Status |
-|---|---|---|
-| Ícone da loja | 128×128 PNG | ✓ Existe em `icons/128.png` |
-| Screenshot 1 | 1280×800 ou 640×400 PNG/JPG | ✓ `docs/screenshot-busca.png` — busca "gols incríveis" (badges 1,6x / 125x) |
-| Screenshot 2 (opcional) | 1280×800 ou 640×400 | ✓ `docs/screenshot-busca-2.png` — busca "defesas incríveis goleiro" (badges 14x / 2,4x) |
-| Screenshot 3 (opcional) | 1280×800 ou 640×400 | ✓ `docs/screenshot-busca-3.png` — busca "jogadas incríveis basquete" (badges 22x / 15x) |
-| Tile promo pequeno | 440×280 PNG | ✓ `docs/promo-small-440x280.png` — ícone + nome + badges nas 3 cores |
-| Marquee promo (opcional) | 1400×560 PNG | ⬜ A produzir |
-| Vídeo promo (opcional) | YouTube unlisted | ⬜ A produzir |
+A loja reduz os prints para 640×400. Por isso cada print traz uma legenda grande e um recorte ampliado do YouTube: o 🔥 precisa continuar legível nesse tamanho.
 
-**Mínimo absoluto para submeter:** 1 screenshot. Os outros melhoram a apresentação mas não bloqueiam a submissão.
+| Asset | Tamanho | Arquivo | Conteúdo |
+|---|---|---|---|
+| Ícone | 128×128 | `icons/128.png` | vem do pacote |
+| Print 1 | 1280×800 | `screenshot-1.png` | "Find hidden gems on YouTube": busca *easy bread recipe*, 🔥 56x (5M views, canal de 88,5K) |
+| Print 2 | 1280×800 | `screenshot-2.png` | "Small channels, big videos": relacionados, 🔥 60x (8,8K views, canal de 147 inscritos) |
+| Print 3 | 1280×800 | `screenshot-3.png` | "See what broke out on any channel": aba Vídeos de um canal de 6,8K (🔥 41x / 🔥 1.6x) |
+| Print 4 | 1280×800 | `screenshot-4.png` | "Right in your search results": busca *rain sounds for sleeping*, 🔥 300x |
+| Print 5 | 1280×800 | `screenshot-5.png` | "How to read the badge": as 3 cores, "sem badge" e "Free · No account · Collects nothing" |
+| Tile promo pequeno | 440×280 | `promo-small-440x280.png` | ícone + nome + badges 1.7x / 3.2x / 22x |
+| Marquee | 1400×560 | `marquee-1400x560.png` | ícone + nome + "Find hidden gems on YouTube" + badges |
+| Vídeo promo | YouTube | — | ⬜ ainda não existe |
 
----
-
-## Checklist de campos do formulário
-
-- [ ] Nome da extensão
-- [ ] Descrição curta
-- [ ] Descrição detalhada
-- [ ] Categoria
-- [ ] Idioma
-- [ ] Ícone 128×128 (vem do `manifest.json`)
-- [ ] Pelo menos 1 screenshot
-- [ ] Justificativa de cada permissão
-- [ ] Justificativa de host permission
-- [ ] Single purpose description
-- [ ] Política de privacidade (URL)
-- [ ] Declaração de uso de dados (selecionar "não coleta nenhum dado")
-- [ ] Países de distribuição (sugestão: todos)
-- [ ] Tipo de visibilidade: Público
+**Como foram feitos (30/11/2026):**
+- YouTube real em inglês, deslogado, com a extensão carregada (Chrome for Testing + CDP, `--lang=en-US`, DPR 2);
+- composição em HTML renderizada no Chrome headless;
+- tiles e prints são globais, então ficam em inglês para todos os idiomas.
 
 ---
 
-## Notas para revisão futura
+## Checklist do painel ao subir uma versão
 
-- Se traduzir para inglês: criar uma versão deste mesmo documento em `docs/STORE_LISTING_EN.md` e adicionar `English` como idioma adicional no dashboard.
-- Se mudar de versão (v0.1.0 → v0.2.0+), atualizar `manifest.json:version` **antes** de gerar o ZIP. O Web Store rejeita pacotes com versão menor ou igual à publicada.
-- Para releases-canário, marcar a release no GitHub como "pre-release" e **não** subir na Web Store até estabilizar.
+- [ ] Pacote: upload do ZIP (`src/`, `icons/`, `_locales/`, `manifest.json`)
+- [ ] Store listing → idioma **English**: descrição de `STORE_LISTING_EN.md`
+- [ ] Store listing → idioma **Português (Brasil)**: descrição deste arquivo
+- [ ] Prints 1–5, tile 440×280 e marquee 1400×560 (se mudaram)
+- [ ] Privacy: justificativas e single purpose (se mudaram)
+- [ ] Conferir a prévia nos dois idiomas → **Enviar para revisão**
+
+---
+
+## Notas
+
+- Se mudar de versão, atualizar `manifest.json:version` **antes** de gerar o ZIP. A loja rejeita pacote com versão menor ou igual à publicada.
+- **Badge "Featured":** dá para pedir no One Stop Support do painel ("nominate for a Featured badge"). Requisitos: suporte a inglês, estar pública, sem violações e funcionar sem login nem pagamento.

@@ -38,7 +38,7 @@ browser_evaluate  () => window.__YTVV_RESULTS__          # esperar passed:37, fa
 ### 2b. badge / formatRatio / intensityClass
 ```
 browser_navigate  http://localhost:8765/tests/browser/harness-badge.html
-browser_evaluate  () => window.__YTVV_RESULTS__          # esperar passed:19, failed:0
+browser_evaluate  () => window.__YTVV_RESULTS__          # esperar passed:24, failed:0
 ```
 
 ### 2c. e2e (content.js + chrome stub) — assíncrono
