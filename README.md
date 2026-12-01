@@ -4,7 +4,9 @@
 
 [**Instalar na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
-![Badge 🔥 56x numa busca do YouTube: 5M de views num canal de 88,5K inscritos](docs/store/screenshot-1.png)
+![Demonstração: o 🔥 89x numa busca do YouTube (88K views num canal de 989 inscritos) e os 🔥 aparecendo nos recomendados ao lado de um vídeo](docs/demo.gif)
+
+[Vídeo de demonstração (28 s) no YouTube](https://youtu.be/v16iqv9U-uM)
 
 ## O que faz
 

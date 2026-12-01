@@ -122,19 +122,21 @@ A loja reduz os prints para 640×400. Por isso cada print traz uma legenda grand
 | Asset | Tamanho | Arquivo | Conteúdo |
 |---|---|---|---|
 | Ícone | 128×128 | `icons/128.png` | vem do pacote |
-| Print 1 | 1280×800 | `screenshot-1.png` | "Find hidden gems on YouTube": busca *easy bread recipe*, 🔥 56x (5M views, canal de 88,5K) |
-| Print 2 | 1280×800 | `screenshot-2.png` | "Small channels, big videos": relacionados, 🔥 60x (8,8K views, canal de 147 inscritos) |
-| Print 3 | 1280×800 | `screenshot-3.png` | "See what broke out on any channel": aba Vídeos de um canal de 6,8K (🔥 41x / 🔥 1.6x) |
-| Print 4 | 1280×800 | `screenshot-4.png` | "Right in your search results": busca *rain sounds for sleeping*, 🔥 300x |
-| Print 5 | 1280×800 | `screenshot-5.png` | "How to read the badge": as 3 cores, "sem badge" e "Free · No account · Collects nothing" |
+| Print 1 | 1280×800 | `screenshot-1.png` | "989 subscribers. 88K views." + 🔥 89x: busca *new motorcycle rider mistakes*, card em destaque |
+| Print 2 | 1280×800 | `screenshot-2.png` | "Next to the video you're watching": coluna de recomendados, Carol of the Bells 🔥 176x (289 inscritos, 51K views) |
+| Print 3 | 1280×800 | `screenshot-3.png` | "Small channels worth a look": 4 thumbs de nichos diferentes, todos com menos de 3.200 inscritos |
+| Print 4 | 1280×800 | `screenshot-4.png` | "Views ÷ subscribers = 🔥": as 3 cores com exemplos reais (1.6x / 3.7x / 89x) e "sem badge" |
+| Print 5 | 1280×800 | `screenshot-5.png` | "Free and open source": sem conta, sem chave de API, não coleta nada, MIT |
 | Tile promo pequeno | 440×280 | `promo-small-440x280.png` | ícone + nome + badges 1.7x / 3.2x / 22x |
 | Marquee | 1400×560 | `marquee-1400x560.png` | ícone + nome + "Find hidden gems on YouTube" + badges |
-| Vídeo promo | YouTube | — | ⬜ ainda não existe |
+| Vídeo promo | YouTube | — | https://youtu.be/v16iqv9U-uM (28 s, sem som; o GIF `docs/demo.gif` sai dele) |
 
-**Como foram feitos (30/11/2026):**
-- YouTube real em inglês, deslogado, com a extensão carregada (Chrome for Testing + CDP, `--lang=en-US`, DPR 2);
-- composição em HTML renderizada no Chrome headless;
-- tiles e prints são globais, então ficam em inglês para todos os idiomas.
+**Como foram feitos (01/12/2026):**
+- **Gravação:** YouTube real em inglês, deslogado, com a extensão carregada. Chrome for Testing + CDP, `--lang=en-US`; DPR 2 nos prints e screencast em 1920×1080 no vídeo.
+- **Exemplos:** temas tirados da página inicial do autor, medidos deslogado. Nenhum dado da conta aparece.
+- **Visual dos prints:** o YouTube desfocado e escurecido, com só o card nítido sob um "holofote". Tipografia Anton (a letra das thumbnails) e Roboto (a UI do YouTube).
+- **Vídeo:** montado no HyperFrames (HTML renderizado quadro a quadro). Na página `/watch` aparece só a coluna de recomendados, porque o player mostrava anúncio de terceiros.
+- **Idiomas:** tiles e prints são globais, então ficam em inglês para todos os idiomas.
 
 ---
 
