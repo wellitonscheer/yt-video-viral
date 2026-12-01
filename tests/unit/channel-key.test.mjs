@@ -1,5 +1,5 @@
-// Prova: extractChannelKey normaliza hrefs de canal para uma chave de cache estável.
-// (channelKeyFromHref no background.js é código idêntico — duplicado deliberado.)
+// Proves: extractChannelKey normalizes channel hrefs into a stable cache key.
+// (channelKeyFromHref in background.js is identical code — a deliberate duplicate.)
 
 import { loadContentGlobals } from './load.mjs';
 

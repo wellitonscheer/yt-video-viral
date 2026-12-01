@@ -1,4 +1,4 @@
-// Asserts mínimos, sem dependências. Cada suite acumula `cases` que o runner imprime.
+// Minimal asserts, no dependencies. Each suite accumulates `cases`, which the runner prints.
 
 function j(v) {
   if (typeof v === 'string') return JSON.stringify(v);
@@ -10,10 +10,10 @@ export function createSuite() {
   const t = {
     eq(actual, expected, label) {
       const ok = Object.is(actual, expected);
-      cases.push({ ok, label, detail: ok ? '' : `esperado ${j(expected)}, obtido ${j(actual)}` });
+      cases.push({ ok, label, detail: ok ? '' : `expected ${j(expected)}, got ${j(actual)}` });
     },
     ok(cond, label) {
-      cases.push({ ok: !!cond, label, detail: cond ? '' : 'esperado truthy, obtido falsy' });
+      cases.push({ ok: !!cond, label, detail: cond ? '' : 'expected truthy, got falsy' });
     },
   };
   return { t, cases };

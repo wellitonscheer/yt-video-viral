@@ -1,157 +1,175 @@
-# Listagem da Chrome Web Store (pt-BR)
+# Chrome Web Store listing
 
-> **Uso interno.** Este arquivo é o material de origem do formulário do Chrome Web Store Developer Dashboard. A versão em inglês, que é o idioma padrão da listagem, está em [`STORE_LISTING_EN.md`](STORE_LISTING_EN.md).
+> **Internal use.** Source material for the Chrome Web Store Developer Dashboard form. English is the listing's default language; the Portuguese texts are in [`STORE_LISTING.pt-BR.md`](STORE_LISTING.pt-BR.md).
 >
-> Loja: https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim
+> Store: https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim
 
 ---
 
-## Como a loja monta a página
+## How the store builds the page
 
-| Campo da loja | De onde vem | Limite |
+| Store field | Where it comes from | Limit |
 |---|---|---|
-| **Nome** (título) | `_locales/<idioma>/messages.json` → `extName` (o manifest usa `__MSG_extName__`) | 75 caracteres |
-| **Resumo** (linha abaixo do nome) | `_locales/<idioma>/messages.json` → `extDescription` | 132 caracteres |
-| **Descrição detalhada** | painel → Store listing, uma por idioma (texto abaixo) | 16.000 caracteres |
-| **Prints, tile e marquee** | painel → Store listing (globais, valem para todos os idiomas) | ver "Assets" |
+| **Name** (title) | `_locales/<lang>/messages.json` → `extName` (the manifest uses `__MSG_extName__`) | 75 characters |
+| **Summary** (line under the name) | `_locales/<lang>/messages.json` → `extDescription` | 132 characters |
+| **Detailed description** | Dashboard → Store listing, one per language (text below) | 16,000 characters |
+| **Screenshots, tile, marquee, video** | Dashboard → Store listing (global, the same for every language) | see "Assets" |
 
-- **Nome e resumo só mudam com um pacote novo.** O título que você digita no painel não aparece na loja: ela usa o `name` do manifest.
-- **Idiomas da listagem.** Cada pasta em `_locales/` vira um idioma no dropdown do painel. `default_locale` é `en`, então o inglês aparece para quem não usa o Chrome em português.
+- **Name and summary only change with a new package.** The title typed in the dashboard doesn't show in the store: it uses the manifest's `name`.
+- **Listing languages.** Each folder in `_locales/` becomes a language in the dashboard dropdown. `default_locale` is `en`, so English is what people see unless their Chrome is in Portuguese.
 
-Textos atuais (pt_BR):
+Current texts (`en`):
 
-- **Nome:** `YT Video Viral: descubra pérolas do YouTube` (43)
-- **Resumo:** `Ache pérolas de canais pequenos: um 🔥 nas thumbs do YouTube mostra quando o vídeo tem mais views do que o canal tem inscritos.` (126)
+- **Name:** `YT Video Viral: Spot Outlier Videos on YouTube` (46/75)
+- **Summary:** `A 🔥 badge on YouTube thumbnails shows when a video has more views than its channel has subscribers, and by how much.` (116/132)
 
-**Outros campos:**
-- **Categoria:** Ferramentas (Produtividade)
-- **Idiomas:** inglês (padrão) + português (Brasil)
+Since v0.2.1 (2026-12-01). Before: "Find Hidden Gems on YouTube". It was changed because the badge marks videos YouTube is already showing; it doesn't find hidden ones. See "Positioning" below.
+
+**Other fields:**
+- **Category:** Tools (Productivity)
+- **Languages:** English (default) + Portuguese (Brazil)
 
 ---
 
-## Descrição detalhada (pt-BR)
+## Detailed description (English)
 
-Texto puro: a loja não renderiza Markdown. Copiar o bloco inteiro.
+Plain text; the store doesn't render Markdown. Copy the whole block.
 
 ```
-Ache os vídeos que foram muito além do próprio canal.
+See which videos broke out of their channel's audience.
 
-O YT Video Viral coloca um pequeno 🔥 nas thumbs do YouTube quando o vídeo tem mais visualizações do que o canal tem inscritos. O número mostra quanto: 🔥 15x quer dizer 15 vezes mais visualizações do que inscritos.
+YT Video Viral adds a small 🔥 badge to YouTube thumbnails when a video has more views than its channel has subscribers. The number shows by how much: 🔥 15x means 15 times more views than the channel has subscribers.
 
-POR QUE É ÚTIL
+WHY IT'S USEFUL
 
-• Pérolas de canais pequenos. Um vídeo com 30 mil visualizações não chama atenção, até você ver que o canal tem só 2 mil inscritos. Isso é 🔥 15x: gente que nem segue o canal assistiu e compartilhou. São vídeos que o algoritmo raramente te mostra.
-• O que deu certo num canal. Na aba Vídeos de um canal, o 🔥 marca os vídeos que foram muito além do público de sempre.
-• Ideias para criadores. Encontre temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca. Sem planilha e sem abrir outras abas.
+• Standouts from small channels. A video with 30K views doesn't look like much, until you notice the channel has only 2K subscribers. That's 🔥 15x: it reached far beyond the people who follow the channel.
+• What worked on a channel. On a channel's Videos tab, the 🔥 marks the videos that reached far beyond the usual audience.
+• Outliers for creators. Spot the topics, titles and thumbnails that took off in your niche, right in the search results. No spreadsheets, no extra tabs.
 
-COMO LER O BADGE
+HOW TO READ THE BADGE
 
-• 🟡 1x a 2x: mais visualizações do que inscritos
-• 🟠 2x a 5x: foi claramente além do público do canal
-• 🔴 5x ou mais: viralizou
-• Sem badge: menos visualizações do que inscritos
+• 🟡 1x–2x: more views than subscribers
+• 🟠 2x–5x: well beyond the channel's subscribers
+• 🔴 5x or more: an outlier for its channel
+• No badge: fewer views than subscribers
 
-ONDE FUNCIONA
+WHERE IT WORKS
 
-Página inicial, busca, vídeos relacionados, páginas de canal, playlists (inclusive "Assistir mais tarde" e "Vídeos curtidos"), Inscrições, Histórico e Gaming. Não aparece em Shorts, em lives nem na lista da playlist ao lado do player, porque o YouTube não mostra as visualizações ali.
+Home, search, related videos, channel pages, playlists (including Watch Later and Liked videos), Subscriptions, History and Gaming. It doesn't show on Shorts, live streams or the playlist panel next to the player, because YouTube doesn't show view counts there.
 
-PRIVACIDADE
+PRIVATE BY DESIGN
 
-• Sem conta, sem chave de API, nada para configurar.
-• Não coleta nada: sem analytics, sem rastreamento, sem servidores próprios.
-• Só conversa com o youtube.com, a partir do seu navegador, para ler o número público de inscritos de cada canal.
-• O número de inscritos fica guardado no seu aparelho por 24 horas.
-Política de privacidade: https://wellitonscheer.github.io/yt-video-viral/PRIVACY
+• No account, no API key, nothing to set up.
+• Collects nothing: no analytics, no tracking, no servers of our own.
+• It only talks to youtube.com, from your browser, to read each channel's public subscriber count.
+• Subscriber counts are cached on your device for 24 hours.
+Privacy policy: https://wellitonscheer.github.io/yt-video-viral/PRIVACY
 
-BOM SABER
+GOOD TO KNOW
 
-• Funciona com o YouTube em português ou inglês.
-• Canais que escondem o número de inscritos não recebem badge.
-• Canais de música ("Topic", VEVO) têm poucos inscritos para as visualizações que fazem, então os números ficam altos.
-• Depois que a extensão atualiza, dê F5 nas abas do YouTube que já estavam abertas.
+• Works with YouTube in English or Portuguese.
+• Channels that hide their subscriber count don't get a badge.
+• Music channels ("Topic", VEVO) have few subscribers for the views they get, so their numbers run high.
+• After the extension updates, reload YouTube tabs that were already open.
 
-GRÁTIS E OPEN SOURCE (MIT)
+FREE AND OPEN SOURCE (MIT)
 https://github.com/wellitonscheer/yt-video-viral
-Bugs e sugestões: https://github.com/wellitonscheer/yt-video-viral/issues
+Bugs and ideas: https://github.com/wellitonscheer/yt-video-viral/issues
 ```
 
 ---
 
-## Single purpose description (campo obrigatório do painel)
+## Positioning (2026-12-01)
+
+The badge appears on videos YouTube is already showing (home, search, recommendations). So the copy says what it does: among the videos you're seeing, it shows which ones got far more views than their channel has subscribers, and by how much.
+
+- **Words the market uses:** "outlier", "outperform", the "Nx" multiple (vidIQ, 1of10, ViewStats, TubeBuddy). Most of them compare with the channel's average views; ours compares with **subscribers**, so always name the baseline.
+- **Verbs:** spot, see, flag, notice. Not find, discover or surface, which suggest search.
+- **Don't write:** "hidden gems", anything about what "the algorithm" shows (unprovable, and YouTube says it does recommend small channels), "shared" (a guess), "went viral" for 5x (500 views on a 100-subscriber channel isn't viral), "predict"/"before they trend".
+- Chrome Web Store policy: the description must "directly state the functionality", with no misleading claims or superlatives.
+
+---
+
+## Single purpose description (required dashboard field)
+
+The dashboard still holds the Portuguese text sent with v0.1.0 (see [`STORE_LISTING.pt-BR.md`](STORE_LISTING.pt-BR.md)). Use this English version the next time the field is edited:
 
 ```
-Destacar visualmente, no DOM do YouTube, vídeos cujo número de visualizações excede a quantidade de inscritos do canal correspondente.
+Visually highlight, in YouTube's page, videos whose view count is higher than the subscriber count of their channel.
 ```
 
 ---
 
-## Justificativa de cada permissão (campo obrigatório do painel)
+## Justification for each permission (required dashboard field)
+
+Same note: the dashboard has the Portuguese texts; these are the English versions for the next edit.
 
 ### `storage`
 
 ```
-Armazenar localmente o cache de contagem de inscritos por canal, com expiração de 24 horas. Isso evita que a extensão precise buscar a página do canal repetidamente a cada card de vídeo visível, reduzindo tráfego e acelerando a renderização do badge.
+Store a local cache of subscriber counts per channel, expiring after 24 hours. This keeps the extension from fetching the channel page again for every visible video card, which cuts traffic and makes the badge show up faster.
 ```
 
-### `host_permissions` para `https://www.youtube.com/*`
+### `host_permissions` for `https://www.youtube.com/*`
 
 ```
-Necessária para realizar fetch da página pública do canal (e do endpoint oEmbed do YouTube quando o link do canal não está disponível no DOM da sidebar de watch). Sem isso, não há como obter a contagem de inscritos para comparar com as visualizações exibidas. Nenhum outro host é acessado.
+Needed to fetch the channel's public page (and YouTube's oEmbed endpoint when the channel link isn't available in the watch-page sidebar). Without it there is no way to get the subscriber count to compare with the views shown. No other host is accessed.
 ```
 
-### Por que NÃO há justificativa de `remote code`
+### Why there is NO `remote code` justification
 
-A extensão não executa código baixado remotamente. Todo o JavaScript é estático no pacote. Apenas dados (HTML do canal e JSON do oEmbed) são consumidos das requisições de rede.
+The extension doesn't run remotely downloaded code. All JavaScript is static in the package. Only data (the channel's HTML and the oEmbed JSON) is read from network requests.
 
 ---
 
-## URL da política de privacidade
+## Privacy policy URL
 
 ```
 https://wellitonscheer.github.io/yt-video-viral/PRIVACY
 ```
 
-*Servida pelo GitHub Pages (`main` / `docs`). Não usar o link `github.com/.../blob/...`: em 27/11/2026 ele devolvia 503 para acesso anônimo e a loja recusou com "Privacy policy link is not reachable".*
+*Served by GitHub Pages (`main` / `docs`). Don't use the `github.com/.../blob/...` link: on 2026-11-27 it returned 503 to anonymous visitors and the store rejected it with "Privacy policy link is not reachable". The Portuguese version is at `/PRIVACY.pt-BR`.*
 
 ---
 
-## Assets (em `docs/store/`)
+## Assets (in `docs/store/`)
 
-A loja reduz os prints para 640×400. Por isso cada print traz uma legenda grande e um recorte ampliado do YouTube: o 🔥 precisa continuar legível nesse tamanho.
+The store shrinks screenshots to 640×400. That's why each one has a large caption and a zoomed-in crop of YouTube: the 🔥 must stay readable at that size.
 
-| Asset | Tamanho | Arquivo | Conteúdo |
+| Asset | Size | File | Content |
 |---|---|---|---|
-| Ícone | 128×128 | `icons/128.png` | vem do pacote |
-| Print 1 | 1280×800 | `screenshot-1.png` | "989 subscribers. 88K views." + 🔥 89x: busca *new motorcycle rider mistakes*, card em destaque |
-| Print 2 | 1280×800 | `screenshot-2.png` | "Next to the video you're watching": coluna de recomendados, Carol of the Bells 🔥 176x (289 inscritos, 51K views) |
-| Print 3 | 1280×800 | `screenshot-3.png` | "Small channels worth a look": 4 thumbs de nichos diferentes, todos com menos de 3.200 inscritos |
-| Print 4 | 1280×800 | `screenshot-4.png` | "Views ÷ subscribers = 🔥": as 3 cores com exemplos reais (1.6x / 3.7x / 89x) e "sem badge" |
-| Print 5 | 1280×800 | `screenshot-5.png` | "Free and open source": sem conta, sem chave de API, não coleta nada, MIT |
-| Tile promo pequeno | 440×280 | `promo-small-440x280.png` | ícone + nome + badges 1.7x / 3.2x / 22x |
-| Marquee | 1400×560 | `marquee-1400x560.png` | ícone + nome + "Find hidden gems on YouTube" + badges |
-| Vídeo promo | YouTube | — | https://youtu.be/v16iqv9U-uM (28 s, sem som; o GIF `docs/demo.gif` sai dele) |
+| Icon | 128×128 | `icons/128.png` | comes from the package |
+| Screenshot 1 | 1280×800 | `screenshot-1.png` | "989 subscribers. 88K views." + 🔥 89x: search *new motorcycle rider mistakes*, card highlighted |
+| Screenshot 2 | 1280×800 | `screenshot-2.png` | "Next to the video you're watching": recommendations column, Carol of the Bells 🔥 176x (289 subscribers, 51K views) |
+| Screenshot 3 | 1280×800 | `screenshot-3.png` | "Small channels worth a look": 4 thumbnails from different niches, all under 3,200 subscribers |
+| Screenshot 4 | 1280×800 | `screenshot-4.png` | "Views ÷ subscribers = 🔥": the 3 colors with real examples (1.6x / 3.7x / 89x) and "no badge" |
+| Screenshot 5 | 1280×800 | `screenshot-5.png` | "Free and open source": no account, no API key, collects nothing, MIT |
+| Small promo tile | 440×280 | `promo-small-440x280.png` | icon + name + badges 1.7x / 3.2x / 22x |
+| Marquee | 1400×560 | `marquee-1400x560.png` | icon + name + "Spot outlier videos on YouTube" + badges |
+| Promo video | YouTube | — | https://youtu.be/qM3x2G6szOE (28 s, with music and sound effects; `docs/demo.gif` is cut from it, without sound) |
 
-**Como foram feitos (01/12/2026):**
-- **Gravação:** YouTube real em inglês, deslogado, com a extensão carregada. Chrome for Testing + CDP, `--lang=en-US`; DPR 2 nos prints e screencast em 1920×1080 no vídeo.
-- **Exemplos:** temas tirados da página inicial do autor, medidos deslogado. Nenhum dado da conta aparece.
-- **Visual dos prints:** o YouTube desfocado e escurecido, com só o card nítido sob um "holofote". Tipografia Anton (a letra das thumbnails) e Roboto (a UI do YouTube).
-- **Vídeo:** montado no HyperFrames (HTML renderizado quadro a quadro). Na página `/watch` aparece só a coluna de recomendados, porque o player mostrava anúncio de terceiros.
-- **Idiomas:** tiles e prints são globais, então ficam em inglês para todos os idiomas.
-
----
-
-## Checklist do painel ao subir uma versão
-
-- [ ] Pacote: upload do ZIP (`src/`, `icons/`, `_locales/`, `manifest.json`)
-- [ ] Store listing → idioma **English**: descrição de `STORE_LISTING_EN.md`
-- [ ] Store listing → idioma **Português (Brasil)**: descrição deste arquivo
-- [ ] Prints 1–5, tile 440×280 e marquee 1400×560 (se mudaram)
-- [ ] Privacy: justificativas e single purpose (se mudaram)
-- [ ] Conferir a prévia nos dois idiomas → **Enviar para revisão**
+**How they were made (2026-12-01):**
+- **Recording:** real YouTube in English, signed out, with the extension loaded. Chrome for Testing + CDP, `--lang=en-US`; DPR 2 for the screenshots and a 1920×1080 screencast for the video.
+- **Examples:** topics taken from the author's YouTube home page, measured signed out. No account data appears.
+- **Screenshot style:** YouTube blurred and darkened, with only the card sharp under a "spotlight". Type is Anton (the thumbnail typeface) and Roboto (YouTube's UI).
+- **Video:** built in HyperFrames (HTML rendered frame by frame). On the `/watch` page only the recommendations column is shown, because the player was showing a third-party ad.
+- **Sound:** music "Ramp It Up" (Mixkit, free license, no attribution required), cut so the beat drops after the title and the song's real ending lands on the logo. Effects only where something happens on screen: whooshes on cuts, a zoom on the punch-in, mouse-wheel clicks following the real scroll, pops when a 🔥 appears, one riser and hit on the logo (Mixkit and Kenney CC0). Mastered to −14 LUFS, true peak ≤ −1 dBTP.
+- **Languages:** tiles, screenshots and video are global, so they stay in English for every language.
 
 ---
 
-## Notas
+## Dashboard checklist when shipping a version
 
-- Se mudar de versão, atualizar `manifest.json:version` **antes** de gerar o ZIP. A loja rejeita pacote com versão menor ou igual à publicada.
-- **Badge "Featured":** dá para pedir no One Stop Support do painel ("nominate for a Featured badge"). Requisitos: suporte a inglês, estar pública, sem violações e funcionar sem login nem pagamento.
+- [ ] Package: upload the ZIP (`src/`, `icons/`, `_locales/`, `manifest.json`)
+- [ ] Store listing → **English**: description from this file
+- [ ] Store listing → **Português (Brasil)**: description from `STORE_LISTING.pt-BR.md`
+- [ ] Screenshots 1–5, 440×280 tile, 1400×560 marquee and video URL (if they changed)
+- [ ] Privacy: justifications and single purpose (if they changed)
+- [ ] Check the preview in both languages → **Submit for review**
+
+---
+
+## Notes
+
+- When bumping the version, update `manifest.json:version` **before** building the ZIP. The store rejects a package whose version is lower than or equal to the published one.
+- **"Featured" badge:** it can be requested through the dashboard's One Stop Support ("nominate for a Featured badge"). Requirements: English support, being public, no violations, and working without sign-in or payment. Requested on 2026-12-01 via Contact Us → "Other" → Email.

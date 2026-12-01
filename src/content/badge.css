@@ -28,9 +28,9 @@
   background: linear-gradient(135deg, #d62800, #8a0000);
 }
 
-/* Containers de referência para o badge.
-   .ytLockupViewModelContentImage cobre tanto home (lockup dentro de
-   ytd-rich-item-renderer) quanto o sidebar do watch (lockup como raiz). */
+/* Reference containers for the badge.
+   .ytLockupViewModelContentImage covers both home (lockup inside
+   ytd-rich-item-renderer) and the watch sidebar (lockup as the root). */
 a.ytLockupViewModelContentImage,
 ytd-thumbnail #thumbnail,
 ytd-rich-item-renderer a[href*="/watch"],

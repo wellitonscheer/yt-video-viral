@@ -1,5 +1,5 @@
-// Runner zero-config dos testes unitários. Rodar:  node tests/unit/run.mjs
-// Sai com código != 0 se qualquer asserção falhar (útil pra CI/manual gate).
+// Zero-config runner for the unit tests. Run:  node tests/unit/run.mjs
+// Exits with a non-zero code if any assertion fails (useful for CI / the manual gate).
 
 import { createSuite } from './assert.mjs';
 import parsers from './parsers.test.mjs';
@@ -9,9 +9,9 @@ import cache from './cache.test.mjs';
 
 const suites = [
   ['parsers (parseCount / parseCountStr)', parsers],
-  ['extractInscritosFromHtml (fixtures reais)', extractInscritos],
+  ['extractInscritosFromHtml (real fixtures)', extractInscritos],
   ['extractChannelKey', channelKey],
-  ['cache (memória + TTL + flush podado)', cache],
+  ['cache (memory + TTL + pruning flush)', cache],
 ];
 
 let totalPass = 0;
@@ -22,14 +22,14 @@ for (const [name, fn] of suites) {
   try {
     await fn(t);
   } catch (err) {
-    cases.push({ ok: false, label: `suite lançou exceção: ${err && err.message}`, detail: String(err && err.stack || err) });
+    cases.push({ ok: false, label: `suite threw: ${err && err.message}`, detail: String(err && err.stack || err) });
   }
   const pass = cases.filter((c) => c.ok).length;
   const fail = cases.length - pass;
   totalPass += pass;
   totalFail += fail;
 
-  console.log(`\n## ${name} — ${pass}/${cases.length} ok${fail ? ` (${fail} FALHARAM)` : ''}`);
+  console.log(`\n## ${name} — ${pass}/${cases.length} ok${fail ? ` (${fail} FAILED)` : ''}`);
   for (const c of cases) {
     if (c.ok) console.log(`   ✓ ${c.label}`);
     else console.log(`   ✗ ${c.label} — ${c.detail}`);

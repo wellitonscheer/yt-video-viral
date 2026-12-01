@@ -4,10 +4,10 @@ import { fetchSubscribers } from './channel-fetcher.js';
 const MSG_GET_SUBS = 'YTVV_GET_SUBS';
 const LOG_PREFIX = '[YTVV/bg]';
 
-// Limita quantos requests de rede rodam ao mesmo tempo (fila FIFO). Sem isso, uma página com cache
-// frio dispara 20-40 downloads simultâneos (página do canal: ~64 KB comprimidos / 1-2 MB de HTML cada)
-// no mesmo instante em que o YouTube carrega thumbs e player. Como o content script só pede cards
-// perto da tela, FIFO ≈ prioridade para o que o usuário está vendo.
+// Caps how many network requests run at the same time (FIFO queue). Without it, a page with a cold
+// cache fires 20-40 simultaneous downloads (channel page: ~64 KB compressed / 1-2 MB of HTML each)
+// at the very moment YouTube is loading thumbnails and the player. Since the content script only asks
+// for cards near the viewport, FIFO ≈ priority for what the user is looking at.
 function createLimiter(max) {
   let active = 0;
   const queue = [];
@@ -58,9 +58,9 @@ function videoIdFromHref(videoHref) {
   }
 }
 
-// fetch com timeout via AbortController. Em timeout, lança AbortError — os callers (getChannelHref/
-// getSubs) capturam e devolvem null SEM cachear, evitando pendurar o handler e evitando cache 24h de
-// uma falha transitória. O timer começa quando o request sai da fila do limiter, não ao entrar nela.
+// fetch with a timeout via AbortController. On timeout it throws AbortError — the callers (getChannelHref/
+// getSubs) catch it and return null WITHOUT caching, so the handler never hangs and a transient failure
+// is not cached for 24h. The timer starts when the request leaves the limiter queue, not when it enters.
 async function fetchWithTimeout(url, options, timeoutMs) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -71,8 +71,8 @@ async function fetchWithTimeout(url, options, timeoutMs) {
   }
 }
 
-// Sidebar do watch não expõe anchor de canal. oEmbed devolve author_url
-// (https://www.youtube.com/@handle), que então passamos pro fetchSubscribers.
+// The watch sidebar does not expose a channel anchor. oEmbed returns author_url
+// (https://www.youtube.com/@handle), which we then pass to fetchSubscribers.
 async function resolveChannelHrefViaOembed(videoHref) {
   const watchUrl = new URL(videoHref, 'https://www.youtube.com').toString();
   const url = 'https://www.youtube.com/oembed?url=' + encodeURIComponent(watchUrl) + '&format=json';
@@ -94,7 +94,7 @@ async function getChannelHref({ channelHref, videoHref }) {
   return dedupe(cacheKey, async () => {
     try {
       const resolved = await oembedLimit(() => resolveChannelHrefViaOembed(videoHref));
-      // Só cacheia em resposta efetiva (mesmo que null): erro transitório fica fora do cache
+      // Only cache an actual response (even null): a transient error stays out of the cache
       await setCached(cacheKey, resolved);
       return resolved;
     } catch (e) {
@@ -115,7 +115,7 @@ async function getSubs({ channelHref, videoHref }) {
   return dedupe(key, async () => {
     try {
       const subs = await channelLimit(() => fetchSubscribers(resolvedHref));
-      // Só cacheia em resposta efetiva: erro transitório de rede fica fora do cache
+      // Only cache an actual response: a transient network error stays out of the cache
       await setCached(key, subs);
       return subs;
     } catch (e) {
@@ -125,15 +125,15 @@ async function getSubs({ channelHref, videoHref }) {
   });
 }
 
-// console.log(LOG_PREFIX, 'service worker iniciado');
+// console.log(LOG_PREFIX, 'service worker started');
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  // console.log(LOG_PREFIX, 'mensagem recebida', msg, 'de tab', sender?.tab?.id);
+  // console.log(LOG_PREFIX, 'message received', msg, 'from tab', sender?.tab?.id);
   if (!msg || msg.type !== MSG_GET_SUBS) return false;
 
   getSubs({ channelHref: msg.channelHref, videoHref: msg.videoHref })
     .then((subs) => {
-      // console.log(LOG_PREFIX, 'resposta', msg.channelHref || msg.videoHref, '->', subs);
+      // console.log(LOG_PREFIX, 'response', msg.channelHref || msg.videoHref, '->', subs);
       sendResponse({ ok: true, subs });
     })
     .catch((err) => {
@@ -141,5 +141,5 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse({ ok: false, error: String(err) });
     });
 
-  return true; // resposta assíncrona
+  return true; // async response
 });

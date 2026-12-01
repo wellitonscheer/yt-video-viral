@@ -1,22 +1,22 @@
-# Checklist de publicação — YT Video Viral
+# Publishing checklist — YT Video Viral
 
-Roteiro dos passos manuais para publicar a primeira versão (v0.1.0) no GitHub e na Chrome Web Store. Cada item é uma ação concreta com o comando ou URL exato.
+Walkthrough of the manual steps to publish the first version (v0.1.0) on GitHub and the Chrome Web Store. Each item is a concrete action with the exact command or URL.
 
-> **Status (30/11/2026):** a v0.1.0 foi aprovada e está pública em https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim (Partes 1–8 concluídas). Para as próximas versões, use a seção **"Releases subsequentes"** no fim deste arquivo.
+> **Status (2026-11-30):** v0.1.0 was approved and is public at https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim (Parts 1–8 done). For later versions, use the **"Subsequent releases"** section at the end of this file.
 
 ---
 
-## Parte 1 — Inicializar o repositório Git
+## Part 1 — Initialize the Git repository
 
 ```bash
 cd /home/caie/projects/yt-video-viral
 git init
 git add -A
-git status   # revisar o que vai entrar — deve excluir logs/* exceto .gitkeep
+git status   # review what goes in — must exclude logs/* except .gitkeep
 git commit -m "feat: initial public release v0.1.0"
 ```
 
-Verificar que `.git/` foi criado e o commit existe:
+Check that `.git/` was created and the commit exists:
 
 ```bash
 git log --oneline
@@ -24,9 +24,9 @@ git log --oneline
 
 ---
 
-## Parte 2 — Criar o repositório público no GitHub
+## Part 2 — Create the public GitHub repository
 
-Pré-requisito: ter o CLI `gh` autenticado (`gh auth status`).
+Prerequisite: the `gh` CLI is authenticated (`gh auth status`).
 
 ```bash
 cd /home/caie/projects/yt-video-viral
@@ -38,17 +38,17 @@ gh repo create yt-video-viral \
   --description "Destaca vídeos do YouTube com mais visualizações do que inscritos do canal"
 ```
 
-Após o push, abrir o repositório no browser:
+After the push, open the repository in the browser:
 
 ```bash
 gh repo view --web
 ```
 
-Atualizar os placeholders `SEU-USUARIO` nos seguintes arquivos:
+Replace the `SEU-USUARIO` placeholders in the following files:
 
-- [x] `README.md` — URL do `git clone`
-- [x] `docs/PRIVACY.md` — URL do GitHub Issues
-- [x] `docs/STORE_LISTING.md` — URL do GitHub e do PRIVACY.md
+- [x] `README.md` — `git clone` URL
+- [x] `docs/PRIVACY.md` — GitHub Issues URL
+- [x] `docs/STORE_LISTING.pt-BR.md` — GitHub URL and PRIVACY.md URL
 
 ```bash
 git add README.md docs/
@@ -58,18 +58,18 @@ git push
 
 ---
 
-## Parte 3 — Tirar screenshots
+## Part 3 — Take screenshots
 
-> Substituída: os prints atuais da loja ficam em `docs/store/` e estão descritos em `docs/STORE_LISTING.md` ("Assets"). Os passos abaixo ficam como histórico.
+> Superseded: the current store screenshots live in `docs/store/` and are described in `docs/STORE_LISTING.md` ("Assets"). The steps below are kept for history.
 
-1. Carregar a extensão em modo dev (`chrome://extensions/` → "Carregar sem compactação").
-2. Abrir `https://www.youtube.com/` com a sessão logada.
-3. Aguardar carregamento e tirar 1–3 screenshots em **1280×800** (proporção esperada pela Web Store) usando uma ferramenta como `gnome-screenshot -a` no Linux ou `flameshot gui`.
-4. Salvar em `docs/screenshot-home.png`, `docs/screenshot-busca.png`, `docs/screenshot-watch.png`.
-5. Atualizar `README.md` para apontar para a screenshot real:
+1. Load the extension in dev mode (`chrome://extensions/` → "Load unpacked").
+2. Open `https://www.youtube.com/` while logged in.
+3. Wait for it to load and take 1–3 screenshots at **1280×800** (the aspect ratio the Web Store expects) with a tool such as `gnome-screenshot -a` on Linux or `flameshot gui`.
+4. Save them as `docs/screenshot-home.png`, `docs/screenshot-busca.png`, `docs/screenshot-watch.png`.
+5. Update `README.md` to point to the real screenshot:
 
    ```markdown
-   ![Badges em ação na homepage do YouTube](docs/screenshot-home.png)
+   ![Badges in action on the YouTube home page](docs/screenshot-home.png)
    ```
 
 6. Commit + push:
@@ -82,27 +82,27 @@ git push
 
 ---
 
-## Parte 4 — Política de privacidade publicamente acessível
+## Part 4 — Publicly accessible privacy policy
 
-A Chrome Web Store exige uma URL pública. **Em uso: Opção B** (`https://wellitonscheer.github.io/yt-video-viral/PRIVACY`). A Opção A foi recusada pela loja em 27/11/2026 ("Privacy policy link is not reachable": o `/blob/` devolvia 503 para acesso anônimo).
+The Chrome Web Store requires a public URL. **In use: Option B** (`https://wellitonscheer.github.io/yt-video-viral/PRIVACY`). Option A was rejected by the store on 2026-11-27 ("Privacy policy link is not reachable": the `/blob/` URL returned 503 to anonymous requests).
 
-### Opção A — usar o blob do GitHub direto (mais simples)
+### Option A — use the GitHub blob directly (simplest)
 
-URL final será:
+The final URL will be:
 
 ```
 https://github.com/wellitonscheer/yt-video-viral/blob/main/docs/PRIVACY.md
 ```
 
-Funciona, é estável, **basta o repo ser público**.
+It works and is stable; **the repo just needs to be public**.
 
-### Opção B — GitHub Pages (mais profissional)
+### Option B — GitHub Pages (more professional)
 
 ```bash
-# Em GitHub Settings → Pages → Source: Deploy from branch → main / docs / Save
+# In GitHub Settings → Pages → Source: Deploy from branch → main / docs / Save
 ```
 
-URL final:
+Final URL:
 
 ```
 https://wellitonscheer.github.io/yt-video-viral/PRIVACY
@@ -110,56 +110,56 @@ https://wellitonscheer.github.io/yt-video-viral/PRIVACY
 
 ---
 
-## Parte 5 — Conta de desenvolvedor da Chrome Web Store
+## Part 5 — Chrome Web Store developer account
 
-1. Acessar https://chrome.google.com/webstore/devconsole/.
-2. Aceitar termos de desenvolvedor.
-3. Pagar a taxa única de **USD 5,00** (cartão internacional necessário).
-4. Configurar o e-mail de contato para revisão.
+1. Go to https://chrome.google.com/webstore/devconsole/.
+2. Accept the developer terms.
+3. Pay the one-time fee of **USD 5.00** (an international card is required).
+4. Set the contact email for reviews.
 
 ---
 
-## Parte 6 — Gerar o ZIP de submissão
+## Part 6 — Build the submission ZIP
 
 ```bash
 cd /home/caie/projects/yt-video-viral
 zip -r yt-video-viral-v0.1.0.zip src icons manifest.json
 ```
 
-Conferir o conteúdo:
+Check the contents:
 
 ```bash
 unzip -l yt-video-viral-v0.1.0.zip
 ```
 
-**O ZIP deve conter exatamente:** `src/`, `icons/`, `_locales/` (a partir da v0.2.0), `manifest.json`. Nada mais. Não incluir `docs/`, `CLAUDE.md`, `README.md`, `LICENSE`, `.gitignore`, `.git/`, `logs/`.
+**The ZIP must contain exactly:** `src/`, `icons/`, `_locales/` (from v0.2.0 on), `manifest.json`. Nothing else. Do not include `docs/`, `CLAUDE.md`, `README.md`, `LICENSE`, `.gitignore`, `.git/`, `logs/`.
 
 ---
 
-## Parte 7 — Submeter à Chrome Web Store
+## Part 7 — Submit to the Chrome Web Store
 
-1. No Developer Dashboard, clicar em **"New item"** e fazer upload de `yt-video-viral-v0.1.0.zip`.
-2. Preencher o formulário usando os textos prontos em `docs/STORE_LISTING.md`:
-   - Nome, descrição curta, descrição detalhada
-   - Categoria: Productivity
-   - Idioma: Português (Brasil)
-   - Subir os screenshots de `docs/screenshot-*.png`
-   - Política de privacidade: URL gerada na Parte 4
-   - Justificativas de permissões (storage + host)
+1. In the Developer Dashboard, click **"New item"** and upload `yt-video-viral-v0.1.0.zip`.
+2. Fill in the form using the ready-made text in `docs/STORE_LISTING.pt-BR.md`:
+   - Name, short description, detailed description
+   - Category: Productivity
+   - Language: Portuguese (Brazil)
+   - Upload the screenshots from `docs/screenshot-*.png`
+   - Privacy policy: the URL from Part 4
+   - Permission justifications (storage + host)
    - Single purpose description
 3. **Visibility**: Public.
-4. **Distribution**: All regions (ou seleção específica).
-5. Clicar em **"Submit for review"**.
+4. **Distribution**: All regions (or a specific selection).
+5. Click **"Submit for review"**.
 
-Tempo médio de revisão: 1 a 7 dias úteis. A primeira submissão de uma conta nova pode demorar mais.
+Average review time: 1 to 7 business days. A new account's first submission may take longer.
 
 ---
 
-## Parte 8 — Após aprovação na Chrome Web Store ✅ (feito em 30/11/2026)
+## Part 8 — After Chrome Web Store approval ✅ (done on 2026-11-30)
 
-1. Anotar o **Item ID** (na URL `chrome.google.com/webstore/detail/<NOME>/<ITEM_ID>`).
-2. Atualizar o `README.md` substituindo `[Chrome Web Store — link em breve](#)` pela URL real.
-3. Criar GitHub Release `v0.1.0`:
+1. Note the **Item ID** (in the URL `chrome.google.com/webstore/detail/<NAME>/<ITEM_ID>`).
+2. Update `README.md`, replacing `[Chrome Web Store — link em breve](#)` with the real URL.
+3. Create the GitHub Release `v0.1.0`:
 
    ```bash
    cd /home/caie/projects/yt-video-viral
@@ -171,7 +171,7 @@ Tempo médio de revisão: 1 a 7 dias úteis. A primeira submissão de uma conta 
      yt-video-viral-v0.1.0.zip
    ```
 
-4. Commit do README atualizado:
+4. Commit the updated README:
 
    ```bash
    git add README.md
@@ -181,10 +181,10 @@ Tempo médio de revisão: 1 a 7 dias úteis. A primeira submissão de uma conta 
 
 ---
 
-## Releases subsequentes (v0.2.0+, depois desta primeira)
+## Subsequent releases (v0.2.0+, after this first one)
 
-1. Aplicar mudanças.
-2. Bumpar `manifest.json:version` (o Web Store rejeita versão menor ou igual à publicada).
+1. Apply the changes.
+2. Bump `manifest.json:version` (the Web Store rejects a version lower than or equal to the published one).
 3. Commit + tag:
 
    ```bash
@@ -193,19 +193,19 @@ Tempo médio de revisão: 1 a 7 dias úteis. A primeira submissão de uma conta 
    git push && git push --tags
    ```
 
-4. Gerar ZIP novo, só com arquivos versionados:
+4. Build a new ZIP with tracked files only:
 
    ```bash
    git ls-files src icons _locales manifest.json | zip -q -X yt-video-viral-v0.2.0.zip -@
-   unzip -l yt-video-viral-v0.2.0.zip   # conferir _locales/en e _locales/pt_BR
+   unzip -l yt-video-viral-v0.2.0.zip   # check _locales/en and _locales/pt_BR
    ```
 
-5. Subir o ZIP no Web Store Dashboard (item existente → "Package" → upload novo).
-6. Se a listagem mudou, atualizar no painel (Store listing), **nos dois idiomas** (English e Português):
-   - a descrição: EN em `docs/STORE_LISTING_EN.md`, pt-BR em `docs/STORE_LISTING.md`;
-   - prints, tile e marquee: em `docs/store/`.
+5. Upload the ZIP in the Web Store Dashboard (existing item → "Package" → upload new).
+6. If the listing changed, update it in the dashboard (Store listing), **in both languages** (English and Portuguese):
+   - the description: EN in `docs/STORE_LISTING.md`, pt-BR in `docs/STORE_LISTING.pt-BR.md`;
+   - screenshots, tile and marquee: in `docs/store/`.
 
-   Nome e resumo vêm de `_locales/*/messages.json` e só mudam com o pacote.
+   Name and summary come from `_locales/*/messages.json` and only change with the package.
 7. Submit for review.
-8. Criar GitHub Release com `gh release create v0.2.0 ... yt-video-viral-v0.2.0.zip`.
-9. Depois de publicada, se ainda não tiver o badge **Featured**, pedir no One Stop Support do painel ("nominate for a Featured badge").
+8. Create the GitHub Release with `gh release create v0.2.0 ... yt-video-viral-v0.2.0.zip`.
+9. Once published, if it doesn't have the **Featured** badge yet, request it through the dashboard's One Stop Support ("nominate for a Featured badge").

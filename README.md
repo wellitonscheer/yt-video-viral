@@ -1,90 +1,90 @@
 # YT Video Viral
 
-> Extensão de navegador que destaca vídeos do YouTube cujas **visualizações ultrapassam o número de inscritos do canal**. Serve para achar pérolas de canais pequenos: um vídeo com 30 mil views num canal de 2 mil inscritos ganha 🔥 15x.
+English | [Português](README.pt-BR.md)
 
-[**Instalar na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
+> A browser extension that puts a 🔥 on YouTube videos with **more views than their channel has subscribers**. Among the videos you're already seeing, it shows which ones reached far beyond their channel: a video with 30K views on a 2K-subscriber channel gets 🔥 15x.
 
-![Demonstração: o 🔥 89x numa busca do YouTube (88K views num canal de 989 inscritos) e os 🔥 aparecendo nos recomendados ao lado de um vídeo](docs/demo.gif)
+[**Get it on the Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
-[Vídeo de demonstração (28 s) no YouTube](https://youtu.be/v16iqv9U-uM)
+![Demo: 🔥 89x on a YouTube search result (88K views on a 989-subscriber channel), then 🔥 badges showing up in the recommendations next to a video](docs/demo.gif)
 
-## O que faz
+[Demo video (28 s) on YouTube](https://youtu.be/qM3x2G6szOE)
 
-Enquanto você navega no YouTube (home, busca, vídeos relacionados, canais, playlists), um badge 🔥 aparece em cima das thumbs cujo `views / inscritos ≥ 1×`. Para que serve:
+## What it does
 
-- **Pérolas de canais pequenos:** vídeos que gente de fora do canal assistiu e compartilhou, e que o algoritmo raramente mostra.
-- **O que deu certo num canal:** na aba Vídeos, o 🔥 marca o que foi muito além do público de sempre.
-- **Ideias para criadores:** temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca.
+As you browse YouTube (home, search, recommendations, channels, playlists), a 🔥 badge appears on thumbnails where `views ÷ subscribers ≥ 1`. What that's good for:
 
-A cor indica a magnitude:
+- **Small channels worth watching:** a high multiple means the video reached far beyond the channel's own subscribers, which a view count alone doesn't tell you.
+- **What worked on a channel:** on its Videos tab, the 🔥 marks the uploads that reached far beyond the usual audience.
+- **Outliers for creators:** topics, titles and thumbnails that broke out in your niche, right in the search results.
 
-- 🟡 **Amarelo** — `1× a 2×` (vídeo um pouco acima da base)
-- 🟠 **Laranja** — `2× a 5×` (claramente viralizou)
-- 🔴 **Vermelho** — `≥ 5×` (bombou pesado)
+The color tells you how far the video went:
 
-O número exibido é o múltiplo arredondado (ex.: `🔥 3,2x`; com o YouTube em inglês, `🔥 3.2x`).
+- 🟡 **Yellow:** `1× to 2×`, a bit past the channel's audience
+- 🟠 **Orange:** `2× to 5×`, well beyond the channel's subscribers
+- 🔴 **Red:** `5× or more`, an outlier for its channel
 
-## Instalação
+The number is the rounded multiple: `🔥 3.2x`, or `🔥 3,2x` when YouTube is in Portuguese.
 
-### Opção 1 — Chrome Web Store (recomendado)
+## Install
 
-[**YT Video Viral na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim): instala e atualiza sozinha.
+### Option 1: Chrome Web Store (recommended)
 
-### Opção 2 — Sideload via GitHub Release
+[**YT Video Viral on the Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim). It installs and updates by itself.
 
-1. Baixar o `.zip` da última release: [Releases](../../releases).
-2. Descompactar para uma pasta de sua preferência.
-3. Abrir `chrome://extensions/` no Chrome/Brave/Edge.
-4. Ativar **Modo desenvolvedor** (canto superior direito).
-5. Clicar em **"Carregar sem compactação"** e apontar para a pasta descompactada.
+### Option 2: Sideload a GitHub release
 
-### Opção 3 — Sideload via clone
+1. Download the `.zip` from the latest [release](../../releases).
+2. Unzip it to any folder.
+3. Open `chrome://extensions/` in Chrome, Brave or Edge.
+4. Turn on **Developer mode** (top right).
+5. Click **Load unpacked** and pick the unzipped folder.
+
+### Option 3: Sideload from a clone
 
 ```bash
 git clone https://github.com/wellitonscheer/yt-video-viral.git
 ```
 
-Depois, `chrome://extensions/` → **Modo desenvolvedor** → **Carregar sem compactação** → apontar para a pasta `yt-video-viral/`.
+Then go to `chrome://extensions/`, turn on **Developer mode**, click **Load unpacked** and pick the `yt-video-viral/` folder.
 
-## Como funciona
+## How it works
 
-A extensão observa o DOM do YouTube via `MutationObserver`, extrai de cada card o link do vídeo, o link do canal e o texto de visualizações. Um service worker consulta a página do canal correspondente (com cache local de 24 h) para descobrir o número de inscritos. Se a razão `views / inscritos` cruzar o limiar, o badge é renderizado sobre a thumbnail.
+The extension watches YouTube's page with a `MutationObserver` and reads each video card's link, channel link and view count. A service worker fetches the channel's public page to get its subscriber count, and caches it locally for 24 hours. When `views ÷ subscribers` crosses the threshold, the badge is drawn on the thumbnail.
 
-## Onde funciona
+## Where it works
 
-- ✅ Página inicial do YouTube (`/`)
-- ✅ Resultados de busca (`/results`)
-- ✅ Vídeos relacionados na página de watch (`/watch`), inclusive abaixo de uma playlist/mix
-- ✅ Páginas de canal (abas Início, Vídeos e Ao vivo, e busca no canal)
-- ✅ Playlists (`/playlist`), inclusive "Assistir mais tarde" e "Vídeos curtidos"
-- ✅ Inscrições, Histórico, "Você" e Gaming
+- ✅ YouTube home (`/`)
+- ✅ Search results (`/results`)
+- ✅ Recommendations on the watch page (`/watch`), including below a playlist or mix
+- ✅ Channel pages (Home, Videos and Live tabs, and search inside a channel)
+- ✅ Playlists (`/playlist`), including Watch Later and Liked videos
+- ✅ Subscriptions, History, "You" and Gaming
 - ❌ Shorts
-- ❌ Lista lateral da playlist/mix no `/watch` (o YouTube não mostra as views dos itens ali) e o vídeo em reprodução
-- ❌ Lives e estreias (sem contagem de visualizações) e cards de Mix/playlist
+- ❌ The playlist/mix panel on `/watch` (YouTube doesn't show view counts there) and the video that's playing
+- ❌ Live streams and premieres (no view count), and Mix/playlist cards
 
-## Privacidade
+## Privacy
 
-- **Nenhum dado é coletado.** A extensão não envia nada para servidores próprios — não há "próprios".
-- O único tráfego de rede é para `https://www.youtube.com/` (endpoint oEmbed do próprio YouTube e a página HTML pública do canal), feito a partir do seu navegador como se você estivesse navegando manualmente.
-- O cache de inscritos por canal fica em `chrome.storage.local` do seu próprio browser, com expiração de 24 h (1 h quando o canal não tem contagem disponível), e é apagado ao desinstalar a extensão.
-- Sem analytics, sem terceiros, sem rastreamento.
+- **Nothing is collected.** There's no server behind the extension, and it has no analytics or tracking.
+- Its only network requests go to `https://www.youtube.com/`: YouTube's oEmbed endpoint and the channel's public page. They leave from your browser, the same as when you browse.
+- The subscriber count of each channel is cached in your browser's `chrome.storage.local`. Entries expire after 24 hours (1 hour when a channel hides its count) and are deleted when you uninstall.
 
-Política completa: [`docs/PRIVACY.md`](docs/PRIVACY.md).
+Full policy: [`docs/PRIVACY.md`](docs/PRIVACY.md).
 
-## Limitações conhecidas
+## Known limitations
 
-- Parsing depende do HTML atual do YouTube em **pt-BR ou inglês** (outros idiomas não são reconhecidos). Redesigns futuros podem quebrar a extração de inscritos até atualização.
-- Canais que ocultam contagem de inscritos retornam sem dado — sem badge.
-- A primeira visita a um canal novo precisa de um `fetch` da página dele (alguns segundos); visitas subsequentes usam cache.
-- Não funciona em YouTube Shorts.
-- Depois de atualizar a extensão, dê **F5** nas abas do YouTube que já estavam abertas: até recarregar, elas ficam sem badges.
+- Parsing relies on YouTube's current HTML in **English or Portuguese**; other languages aren't recognized yet. A YouTube redesign can break the subscriber extraction until an update ships.
+- Channels that hide their subscriber count get no badge.
+- The first visit to a channel needs one fetch of its page, which takes a few seconds. After that the cache answers.
+- After the extension updates, press **F5** on YouTube tabs that were already open. Until they reload, they show no badges.
 
-## Contribuir
+## Contributing
 
-Issues e PRs são bem-vindos. Se você usa **Claude Code** ou outro assistente de IA para contribuir, leia primeiro [`CLAUDE.md`](CLAUDE.md) — descreve a arquitetura, armadilhas conhecidas (service worker MV3, parsers duplicados, suporte bilíngue pt-BR + en) e como rodar localmente.
+Issues and PRs are welcome. If you use **Claude Code** or another AI assistant to contribute, read [`CLAUDE.md`](CLAUDE.md) first. It covers the architecture, the known pitfalls (MV3 service worker, duplicated parsers, English + Portuguese support) and how to run the extension locally.
 
-Para reportar um bug ou pedir feature, abra uma [issue](../../issues).
+To report a bug or ask for a feature, open an [issue](../../issues).
 
-## Licença
+## License
 
 [MIT](LICENSE) © Welliton Scheer

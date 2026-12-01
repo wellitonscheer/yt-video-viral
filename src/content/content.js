@@ -1,11 +1,11 @@
-// Entry point do content script. Observa o DOM, processa cards perto da tela, dispara badges.
+// Content script entry point. Watches the DOM, processes cards near the viewport, applies badges.
 //
-// O YouTube RECICLA elementos de card: ao trocar a ordenação (ex.: "Em alta" na aba Vídeos), refazer
-// uma busca ou navegar watch → watch, o mesmo <ytd-rich-item-renderer>/<yt-lockup-view-model> passa a
-// mostrar outro vídeo. Por isso o atributo de processado guarda o ID DO VÍDEO (não "1"): se o card
-// agora mostra outro vídeo, o badge antigo sai e o card é processado de novo.
+// YouTube RECYCLES card elements: when the sort order changes (e.g. "Popular" on the Videos tab), a
+// search is redone or you navigate watch → watch, the same <ytd-rich-item-renderer>/<yt-lockup-view-model>
+// starts showing another video. That is why the processed attribute stores the VIDEO ID (not "1"): if
+// the card now shows another video, the old badge is removed and the card is processed again.
 
-// console.log('[YTVV] content.js carregado — URL:', location.href);
+// console.log('[YTVV] content.js loaded — URL:', location.href);
 
 (function () {
   var C = YTVV.CONSTANTS;
@@ -20,17 +20,17 @@
   };
 
   var SCAN_THROTTLE_MS = 200;
-  // Pede dados só para cards até ~1 tela acima/abaixo da área visível. Cards em páginas ocultas do SPA
-  // (display:none) nunca intersectam, então não geram request.
+  // Only request data for cards within ~1 screen above/below the visible area. Cards in hidden SPA pages
+  // (display:none) never intersect, so they never trigger a request.
   var VIEWPORT_MARGIN = '800px 0px';
-  // Abas de um canal que só listam uploads do próprio canal. Nelas os cards não têm âncora de canal;
-  // em vez de 1 oEmbed por vídeo, usamos o canal da página. A aba Início NÃO entra: mistura
-  // prateleiras com vídeos de outros canais.
+  // Channel tabs that only list the channel's own uploads. Their cards have no channel anchor, so
+  // instead of 1 oEmbed per video we use the page's channel. The Home tab is NOT included: it mixes
+  // shelves with videos from other channels.
   var CHANNEL_UPLOADS_PATH = /^\/(@[^/]+|channel\/[^/]+|c\/[^/]+|user\/[^/]+)\/(?:videos|streams)(?:\/|$)/;
 
-  var inFlight = new WeakMap();   // card -> videoId com request pendente
+  var inFlight = new WeakMap();   // card -> videoId with a pending request
   var nearViewport = new WeakSet();
-  var observed = new Set();       // cards no IntersectionObserver (p/ unobserve dos desconectados)
+  var observed = new Set();       // cards in the IntersectionObserver (so disconnected ones can be unobserved)
   var stats = { seen: 0, extracted: 0, sent: 0, replied: 0, badged: 0, errors: 0 };
   // window.__YTVV_STATS = stats;
 
@@ -84,27 +84,27 @@
 
   function processCard(cardEl) {
     if (!cardEl) return;
-    // matchContext barato antes de tudo: descarta lockups aninhados (o wrapper é quem processa).
+    // Cheap matchContext before anything else: drops nested lockups (the wrapper does the processing).
     if (!YTVV.matchContext(cardEl)) return;
 
     var videoId = currentVideoId(cardEl);
-    if (!videoId) return; // shorts, playlist, card ainda vazio
+    if (!videoId) return; // shorts, playlist, card still empty
 
     var done = cardEl.getAttribute(C.PROCESSED_ATTR);
     if (done === videoId) return;
     if (inFlight.get(cardEl) === videoId) return;
 
     if (done !== null) {
-      // Card reciclado: o YouTube reaproveitou o elemento para outro vídeo. Esquece a posição
-      // conhecida; o IO reavalia se o card está perto da tela.
-      log('card reciclado:', done, '->', videoId);
+      // Recycled card: YouTube reused the element for another video. Forget the known
+      // position; the IO re-evaluates whether the card is near the viewport.
+      log('card recycled:', done, '->', videoId);
       removeBadges(cardEl);
       cardEl.removeAttribute(C.PROCESSED_ATTR);
       nearViewport.delete(cardEl);
     }
 
     if (!nearViewport.has(cardEl)) {
-      watch(cardEl); // o callback do IO chama processCard quando chegar perto da tela
+      watch(cardEl); // the IO callback calls processCard once it gets near the viewport
       return;
     }
 
@@ -112,14 +112,14 @@
 
     var data = YTVV.extractCard(cardEl);
     if (!data) {
-      log('card ignorado (extract retornou null):', cardEl.tagName);
-      return; // continua observado: o próximo scan tenta de novo (metadados podem chegar depois)
+      log('card skipped (extract returned null):', cardEl.tagName);
+      return; // stays observed: the next scan tries again (metadata may arrive later)
     }
     stats.extracted++;
 
     var views = YTVV.parseCount(data.viewsText);
     if (views === null) {
-      log('views inválidas:', data.viewsText);
+      log('invalid views:', data.viewsText);
       return;
     }
 
@@ -134,17 +134,17 @@
       chrome.runtime.sendMessage(
         { type: C.MSG_GET_SUBS, channelHref: channelHref, videoHref: data.videoHref },
         function (response) {
-          var lastError = chrome.runtime.lastError; // ler sempre, senão o Chrome loga "Unchecked lastError"
+          var lastError = chrome.runtime.lastError; // always read it, otherwise Chrome logs "Unchecked lastError"
           if (inFlight.get(cardEl) === videoId) inFlight.delete(cardEl);
           stats.replied++;
 
-          // Reciclado enquanto a resposta vinha: descarta; o scan trata o vídeo novo.
+          // Recycled while the response was in flight: drop it; the scan handles the new video.
           if (currentVideoId(cardEl) !== videoId) {
             scheduleScan();
             return;
           }
 
-          // Marca mesmo em erro: sem isso, um SW com falha viraria reenvio a cada scan.
+          // Mark it even on error: otherwise a failing SW would turn into a resend on every scan.
           cardEl.setAttribute(C.PROCESSED_ATTR, videoId);
 
           if (lastError) {
@@ -153,12 +153,12 @@
             return;
           }
           if (!response || !response.ok) {
-            warn('resposta ruim:', response);
+            warn('bad response:', response);
             return;
           }
 
           var subs = response.subs;
-          log('resposta subs=', subs, 'para', channelHref);
+          log('response subs=', subs, 'for', channelHref);
 
           if (subs === null || subs === undefined || subs <= 0) return;
 
@@ -166,7 +166,7 @@
           log('ratio=', ratio.toFixed(2), 'views=', views, 'subs=', subs);
 
           if (ratio >= C.RATIO_THRESHOLD) {
-            // O YouTube pode ter re-renderizado o <a> da thumb (mesmo vídeo) enquanto a resposta vinha.
+            // YouTube may have re-rendered the thumbnail <a> (same video) while the response was in flight.
             var container = cardEl.contains(data.thumbnailContainer)
               ? data.thumbnailContainer
               : cardEl.querySelector('a[href*="/watch"]');
@@ -176,7 +176,7 @@
         }
       );
     } catch (e) {
-      // Tipicamente "Extension context invalidated" (extensão atualizada/recarregada com a aba aberta).
+      // Typically "Extension context invalidated" (extension updated/reloaded while the tab was open).
       inFlight.delete(cardEl);
       cardEl.setAttribute(C.PROCESSED_ATTR, videoId);
       stats.errors++;
@@ -193,9 +193,9 @@
     for (var i = 0; i < cards.length; i++) processCard(cards[i]);
   }
 
-  // Scan completo com throttle: um único querySelectorAll por janela, em vez de varrer cada nó
-  // adicionado. Cobre cards novos, cards preenchidos depois de inseridos, scroll infinito e cards
-  // reciclados (em que só o conteúdo interno/href muda, não o elemento do card).
+  // Throttled full scan: a single querySelectorAll per window instead of walking every added
+  // node. Covers new cards, cards filled in after insertion, infinite scroll and recycled
+  // cards (where only the inner content/href changes, not the card element).
   var scanTimer = null;
   function scheduleScan() {
     if (scanTimer) return;
@@ -207,7 +207,7 @@
 
   var observer = new MutationObserver(scheduleScan);
 
-  // Content script órfão (extensão atualizada/recarregada): para de observar em vez de falhar em loop.
+  // Orphaned content script (extension updated/reloaded): stop observing instead of failing in a loop.
   function stop() {
     observer.disconnect();
     io.disconnect();
@@ -217,7 +217,7 @@
   }
 
   function start() {
-    log('start() chamado — seletores:', YTVV.CARD_SELECTORS_JOINED);
+    log('start() called — selectors:', YTVV.CARD_SELECTORS_JOINED);
     observer.observe(document.body, {
       childList: true,
       subtree: true,
@@ -225,7 +225,7 @@
       attributeFilter: ['href']
     });
     scan();
-    log('observer ativo');
+    log('observer active');
   }
 
   if (document.body) {
@@ -234,7 +234,7 @@
     document.addEventListener('DOMContentLoaded', start, { once: true });
   }
 
-  // Atalho global pra inspecionar manualmente
+  // Global shortcut for manual inspection
   // window.__YTVV_RESCAN = function () { scan(); console.log('[YTVV] manual rescan, stats:', stats); };
   // window.__YTVV_TEST_PARSE = YTVV.parseCount;
 })();
