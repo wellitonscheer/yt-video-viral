@@ -1,5 +1,5 @@
-// Prova: cache.js serve da memória, respeita TTL (24 h / 1 h p/ null), poda e limita no flush,
-// e uma falha de escrita no storage não quebra o cache (antes, envenenava todas as escritas seguintes).
+// Proves: cache.js serves from memory, honors the TTL (24 h / 1 h for null), prunes and caps on flush,
+// and a storage write failure doesn't break the cache (it used to poison every subsequent write).
 
 import { loadCache } from './load.mjs';
 
@@ -31,31 +31,31 @@ export default async function (t) {
   const HOUR = 60 * 60 * 1000;
   const now = Date.now();
   const origWarn = console.warn;
-  console.warn = () => {}; // flush com falha loga warn de propósito
+  console.warn = () => {}; // a failing flush logs a warning on purpose
 
   try {
-    // vazio
+    // empty
     {
       const s = makeStorage();
       const c = loadCache(s.chrome);
-      t.eq(await c.getCached('@x'), undefined, 'get em cache vazio → undefined');
+      t.eq(await c.getCached('@x'), undefined, 'get on an empty cache → undefined');
     }
 
-    // set/get número e null; lookups não releem o storage
+    // set/get number and null; lookups don't re-read storage
     {
       const s = makeStorage();
       const c = loadCache(s.chrome);
       await c.setCached('@a', 1234);
       await c.setCached('@b', null);
-      t.eq(await c.getCached('@a'), 1234, 'set/get número');
-      t.eq(await c.getCached('@b'), null, 'set/get null (canal sem contagem)');
+      t.eq(await c.getCached('@a'), 1234, 'set/get number');
+      t.eq(await c.getCached('@b'), null, 'set/get null (channel without a count)');
       await c.getCached('@a');
       await c.getCached('@zzz');
-      t.eq(s.calls.get, 1, 'storage.local.get chamado 1x por ativação (lookups vêm da memória)');
-      t.eq(s.calls.set, 0, 'set não grava na hora (flush com debounce)');
+      t.eq(s.calls.get, 1, 'storage.local.get called once per activation (lookups come from memory)');
+      t.eq(s.calls.set, 0, 'set does not write immediately (debounced flush)');
     }
 
-    // load de storage existente (schema da v0.1.0) + TTL
+    // load from existing storage (v0.1.0 schema) + TTL
     {
       const s = makeStorage({ ytvv_channel_cache: {
         '@fresh': { subs: 500, fetchedAt: now - HOUR },
@@ -65,33 +65,33 @@ export default async function (t) {
         'video:abc': { subs: 'https://www.youtube.com/@a', fetchedAt: now - HOUR },
       } });
       const c = loadCache(s.chrome);
-      t.eq(await c.getCached('@fresh'), 500, 'entrada da v0.1.0 com 1 h → válida');
-      t.eq(await c.getCached('@stale'), undefined, 'número com 25 h → expirado');
-      t.eq(await c.getCached('@nullOld'), undefined, 'null com 2 h → expirado (TTL curto de 1 h)');
-      t.eq(await c.getCached('@nullNew'), null, 'null com 30 min → ainda válido');
-      t.eq(await c.getCached('video:abc'), 'https://www.youtube.com/@a', 'video→canal (string) preservado');
+      t.eq(await c.getCached('@fresh'), 500, 'v0.1.0 entry, 1 h old → valid');
+      t.eq(await c.getCached('@stale'), undefined, 'number, 25 h old → expired');
+      t.eq(await c.getCached('@nullOld'), undefined, 'null, 2 h old → expired (short 1 h TTL)');
+      t.eq(await c.getCached('@nullNew'), null, 'null, 30 min old → still valid');
+      t.eq(await c.getCached('video:abc'), 'https://www.youtube.com/@a', 'video→channel (string) preserved');
 
       await c.flush();
       const saved = s.data.ytvv_channel_cache;
-      t.ok(saved && !('@stale' in saved) && !('@nullOld' in saved), 'flush poda as entradas expiradas');
-      t.ok(saved && '@fresh' in saved && '@nullNew' in saved && 'video:abc' in saved, 'flush mantém as válidas');
+      t.ok(saved && !('@stale' in saved) && !('@nullOld' in saved), 'flush prunes expired entries');
+      t.ok(saved && '@fresh' in saved && '@nullNew' in saved && 'video:abc' in saved, 'flush keeps valid entries');
     }
 
-    // teto de entradas: mantém as mais novas
+    // entry cap: keeps the newest
     {
       const initial = {};
       const N = 5010;
-      for (let i = 0; i < N; i++) initial['@c' + i] = { subs: i, fetchedAt: now - (N - i) * 1000 }; // @c0 = mais antiga
+      for (let i = 0; i < N; i++) initial['@c' + i] = { subs: i, fetchedAt: now - (N - i) * 1000 }; // @c0 = oldest
       const s = makeStorage({ ytvv_channel_cache: initial });
       const c = loadCache(s.chrome);
       await c.flush();
       const saved = s.data.ytvv_channel_cache;
-      t.eq(Object.keys(saved).length, c.MAX_ENTRIES, 'flush limita a MAX_ENTRIES');
+      t.eq(Object.keys(saved).length, c.MAX_ENTRIES, 'flush caps at MAX_ENTRIES');
       t.ok(!('@c0' in saved) && !('@c9' in saved) && '@c10' in saved && ('@c' + (N - 1)) in saved,
-        'teto remove as de fetchedAt mais antigo');
+        'the cap removes the entries with the oldest fetchedAt');
     }
 
-    // falha de escrita não envenena o cache
+    // a write failure doesn't poison the cache
     {
       const s = makeStorage();
       const c = loadCache(s.chrome);
@@ -99,37 +99,37 @@ export default async function (t) {
       s.failNextSet();
       let threw = false;
       try { await c.flush(); } catch { threw = true; }
-      t.ok(!threw, 'flush com storage.set falhando não lança');
-      t.eq(await c.getCached('@a'), 10, 'após falha de escrita, a memória segue servindo');
+      t.ok(!threw, 'flush with a failing storage.set does not throw');
+      t.eq(await c.getCached('@a'), 10, 'after a write failure, memory keeps serving');
       await c.setCached('@b', 20);
       await c.flush();
       t.eq(s.data.ytvv_channel_cache && s.data.ytvv_channel_cache['@b'] && s.data.ytvv_channel_cache['@b'].subs, 20,
-        'flush seguinte grava normalmente (sem cadeia envenenada)');
-      t.ok(s.data.ytvv_channel_cache && '@a' in s.data.ytvv_channel_cache, 'entrada da tentativa que falhou também é gravada depois');
+        'the next flush writes normally (no poisoned chain)');
+      t.ok(s.data.ytvv_channel_cache && '@a' in s.data.ytvv_channel_cache, 'the entry from the failed attempt is also written later');
     }
 
-    // debounce: setCached agenda 1 flush
+    // debounce: setCached schedules 1 flush
     {
       const s = makeStorage();
       const timers = [];
       const c = loadCache(s.chrome, (fn) => { timers.push(fn); return timers.length; });
       await c.setCached('@a', 1);
       await c.setCached('@b', 2);
-      t.eq(timers.length, 1, 'vários setCached agendam um único flush');
+      t.eq(timers.length, 1, 'several setCached calls schedule a single flush');
       timers[0]();
       await new Promise((r) => setTimeout(r, 0));
       await new Promise((r) => setTimeout(r, 0));
-      t.eq(s.calls.set, 1, 'timer do debounce grava uma vez');
+      t.eq(s.calls.set, 1, 'the debounce timer writes once');
     }
 
-    // clearCache limpa memória e storage
+    // clearCache clears memory and storage
     {
       const s = makeStorage({ ytvv_channel_cache: { '@a': { subs: 1, fetchedAt: now } } });
       const c = loadCache(s.chrome);
-      t.eq(await c.getCached('@a'), 1, 'pré-condição: entrada carregada');
+      t.eq(await c.getCached('@a'), 1, 'precondition: entry loaded');
       await c.clearCache();
-      t.eq(await c.getCached('@a'), undefined, 'clearCache limpa a memória');
-      t.ok(!('ytvv_channel_cache' in s.data), 'clearCache remove do storage');
+      t.eq(await c.getCached('@a'), undefined, 'clearCache clears memory');
+      t.ok(!('ytvv_channel_cache' in s.data), 'clearCache removes it from storage');
     }
 
     // dedupe
@@ -144,10 +144,10 @@ export default async function (t) {
       const p2 = c.dedupe('@x', factory);
       release();
       const [r1, r2] = await Promise.all([p1, p2]);
-      t.eq(calls, 1, 'dedupe: factory chamada 1x para requests simultâneos da mesma chave');
-      t.ok(r1 === 42 && r2 === 42, 'dedupe: ambos recebem o mesmo resultado');
+      t.eq(calls, 1, 'dedupe: factory called once for concurrent requests for the same key');
+      t.ok(r1 === 42 && r2 === 42, 'dedupe: both get the same result');
       await c.dedupe('@x', factory);
-      t.eq(calls, 2, 'dedupe: depois de resolvido, nova chamada roda a factory de novo');
+      t.eq(calls, 2, 'dedupe: once resolved, a new call runs the factory again');
     }
   } finally {
     console.warn = origWarn;

@@ -1,10 +1,10 @@
-// Carregadores ZERO-CONFIG (sem package.json, sem npm install).
+// ZERO-CONFIG loaders (no package.json, no npm install).
 //
-// O código da extensão usa dois estilos: content scripts no padrão global `var YTVV` (script
-// clássico) e o service worker em ES modules. Para testá-los no Node sem um package.json
-// {"type":"module"}, lemos o arquivo como TEXTO, retiramos os `export` e avaliamos via `new Function`
-// num escopo isolado. Os parsers/extratores são puros (string-in, string/number-out), então rodam
-// no Node; o que toca DOM (extractCard, applyBadge) é testado no navegador via Playwright.
+// The extension code uses two styles: content scripts with the global `var YTVV` pattern (classic
+// script) and the service worker as ES modules. To test them in Node without a package.json
+// {"type":"module"}, we read the file as TEXT, strip the `export`s and evaluate it via `new Function`
+// in an isolated scope. The parsers/extractors are pure (string in, string/number out), so they run
+// in Node; whatever touches the DOM (extractCard, applyBadge) is tested in the browser via Playwright.
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-// channel-fetcher.js é ES module: tira `export` e devolve as funções puras.
+// channel-fetcher.js is an ES module: strip `export` and return the pure functions.
 export function loadChannelFetcher() {
   let src = readFileSync(join(ROOT, 'src/background/channel-fetcher.js'), 'utf8');
   src = src
@@ -21,14 +21,14 @@ export function loadChannelFetcher() {
   const factory = new Function(src + '\nreturn { parseCountStr, extractInscritosFromHtml };');
   const mod = factory();
   if (typeof mod.parseCountStr !== 'function' || typeof mod.extractInscritosFromHtml !== 'function') {
-    throw new Error('load.mjs: strip de export falhou — parseCountStr/extractInscritosFromHtml ausentes');
+    throw new Error('load.mjs: export strip failed — parseCountStr/extractInscritosFromHtml missing');
   }
   return mod; // { parseCountStr, extractInscritosFromHtml }
 }
 
-// Concatena os globais de content na ORDEM do manifest e devolve o objeto YTVV resultante.
-// (Só os helpers puros são chamados nos testes Node — o idiom `var YTVV = ... || {}` torna a
-// concatenação segura, e nenhum arquivo toca document/window no topo de módulo.)
+// Concatenates the content globals in manifest ORDER and returns the resulting YTVV object.
+// (Only the pure helpers are called in the Node tests — the `var YTVV = ... || {}` idiom makes the
+// concatenation safe, and no file touches document/window at module top level.)
 export function loadContentGlobals() {
   const files = [
     'src/shared/constants.js',
@@ -41,14 +41,14 @@ export function loadContentGlobals() {
   const factory = new Function(src + '\nreturn YTVV;');
   const YTVV = factory();
   if (!YTVV || typeof YTVV.parseCount !== 'function' || typeof YTVV.extractChannelKey !== 'function') {
-    throw new Error('load.mjs: globais de content não carregaram (YTVV.parseCount/extractChannelKey ausentes)');
+    throw new Error('load.mjs: content globals did not load (YTVV.parseCount/extractChannelKey missing)');
   }
   return YTVV;
 }
 
-// cache.js é ES module e usa o global `chrome` + setTimeout: tira os `export` e injeta stubs como
-// parâmetros (sombreiam os globais). Cada chamada devolve uma instância NOVA do módulo (memória vazia),
-// simulando uma nova ativação do service worker.
+// cache.js is an ES module and uses the `chrome` global + setTimeout: strip the `export`s and inject stubs
+// as parameters (they shadow the globals). Each call returns a NEW module instance (empty memory),
+// simulating a fresh service worker activation.
 export function loadCache(chromeStub, setTimeoutStub) {
   let src = readFileSync(join(ROOT, 'src/background/cache.js'), 'utf8');
   src = src.replace(/^export\s+(async\s+)?function/gm, '$1function');
@@ -56,7 +56,7 @@ export function loadCache(chromeStub, setTimeoutStub) {
     src + '\nreturn { getCached, setCached, dedupe, clearCache, flush, MAX_ENTRIES, CACHE_TTL_MS, NULL_TTL_MS, STORAGE_KEY };');
   const mod = factory(chromeStub, setTimeoutStub || (() => 0));
   if (typeof mod.getCached !== 'function' || typeof mod.flush !== 'function') {
-    throw new Error('load.mjs: strip de export falhou — getCached/flush ausentes em cache.js');
+    throw new Error('load.mjs: export strip failed — getCached/flush missing in cache.js');
   }
   return mod;
 }

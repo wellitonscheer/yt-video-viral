@@ -2,33 +2,33 @@
 // parseCount("523 mil") -> 523000
 // parseCount("15K views") -> 15000
 // parseCount(null|undefined|"") -> null
-// parseCount("não tem número") -> null
+// parseCount("no number here") -> null
 
 var YTVV = (typeof YTVV !== 'undefined') ? YTVV : {};
 
 YTVV.parseCount = function (text) {
   if (!text || typeof text !== 'string') return null;
 
-  // Captura o primeiro número (com possível , ou . decimal) seguido opcionalmente de um sufixo.
+  // Captures the first number (with an optional , or . decimal), optionally followed by a suffix.
   // pt-BR: "1,2 mi", "523 mil", "1,2 bi", "2,42 milhões"
   // en:    "1.2M", "523K", "1.2B", "29.8 million"
-  // Alternativas mais longas primeiro — million/billion ANTES de mil/mi/bi, senão "mil" casaria
-  // como prefixo de "million" e devolveria 1e3 em vez de 1e6.
-  // Aceita múltiplos separadores de milhar (ex.: "1.234.567" / "1,234,567") via `*` no grupo
+  // Longer alternatives first — million/billion BEFORE mil/mi/bi, otherwise "mil" would match
+  // as a prefix of "million" and return 1e3 instead of 1e6.
+  // Accepts multiple thousands separators (e.g. "1.234.567" / "1,234,567") via the `*` in the group
   var match = text.match(/([\d]+(?:[.,]\d+)*)\s*(milhões|milhão|thousand|million|billion|trillion|mil|mi|bi|M|K|B|m|k|b)?/i);
   if (!match) return null;
 
   var rawNum = match[1];
   var suffix = (match[2] || '').toLowerCase();
 
-  // pt-BR usa vírgula decimal. Caso "1.234" (en) ou "1,234" (pt-BR como milhar) sem sufixo,
-  // é ambíguo. Heurística: se tem sufixo, vírgula = decimal; sem sufixo, vírgula como milhar.
+  // pt-BR uses a decimal comma. "1.234" (en) or "1,234" (pt-BR thousands) with no suffix is
+  // ambiguous. Heuristic: with a suffix, comma = decimal; without one, comma = thousands separator.
   var normalized;
   if (suffix) {
-    // Com sufixo, parte decimal é tratada como tal (substitui , por .)
+    // With a suffix, the fractional part is treated as such (replace , with .)
     normalized = rawNum.replace(/,/g, '.');
   } else {
-    // Sem sufixo: remove separadores de milhar (tanto . quanto ,) — view count "1.234" = 1234
+    // No suffix: strip thousands separators (both . and ,) — view count "1.234" = 1234
     normalized = rawNum.replace(/[.,]/g, '');
   }
 
@@ -44,7 +44,7 @@ YTVV.parseCount = function (text) {
   return Math.round(num * multiplier);
 };
 
-// Extrai o handle do canal a partir da URL: https://www.youtube.com/@nome -> @nome
+// Extracts the channel handle from the URL: https://www.youtube.com/@name -> @name
 //                                            https://www.youtube.com/channel/UCxxx -> UCxxx
 //                                            https://www.youtube.com/user/foo -> user/foo
 YTVV.extractChannelKey = function (channelHref) {
@@ -52,7 +52,7 @@ YTVV.extractChannelKey = function (channelHref) {
   try {
     var url = new URL(channelHref, 'https://www.youtube.com');
     var path = url.pathname.replace(/^\/+|\/+$/g, '');
-    // Casos: "@handle", "channel/UCxxx", "user/foo", "c/foo"
+    // Cases: "@handle", "channel/UCxxx", "user/foo", "c/foo"
     var parts = path.split('/');
     if (parts[0].startsWith('@')) return parts[0];
     if (parts[0] === 'channel' && parts[1]) return 'channel/' + parts[1];

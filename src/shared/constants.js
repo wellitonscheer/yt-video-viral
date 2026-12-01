@@ -1,4 +1,4 @@
-// Globals para content scripts; service worker importa via importScripts ou usa cópia.
+// Globals for the content scripts; the service worker imports them via importScripts or uses a copy.
 var YTVV = (typeof YTVV !== 'undefined') ? YTVV : {};
 
 YTVV.CONSTANTS = {
@@ -11,4 +11,4 @@ YTVV.CONSTANTS = {
   DEBUG: false
 };
 
-// console.log('[YTVV] constants.js carregado');
+// console.log('[YTVV] constants.js loaded');

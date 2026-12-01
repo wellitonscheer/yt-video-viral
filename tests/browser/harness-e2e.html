@@ -6,12 +6,12 @@
   <link rel="stylesheet" href="../../src/content/badge.css">
 </head>
 <body>
-  <!-- Cards reais o suficiente p/ content.js: o scan encontra a tag-raiz, o IntersectionObserver libera
-       os que estão perto da tela, extractCard puxa channelHref+views, sendMessage (stub) devolve subs
-       canned, applyBadge dispara. -->
+  <!-- Cards real enough for content.js: the scan finds the root tag, the IntersectionObserver releases
+       the ones near the viewport, extractCard pulls channelHref+views, sendMessage (stub) returns canned
+       subs, applyBadge fires. -->
 
   <!-- VIRAL: 1,2 mi views / 100k subs = ratio 12 -> badge --high "🔥 12x".
-       Depois o teste RECICLA este card (outro vídeo, 300 mil views) -> "🔥 3,0x". -->
+       Then the test RECYCLES this card (another video, 300 mil views) -> "🔥 3,0x". -->
   <div id="card-viral">
     <ytd-rich-item-renderer>
       <div><a id="viral-video" href="/watch?v=VIRAL1"><img alt="thumb"></a></div>
@@ -20,7 +20,7 @@
     </ytd-rich-item-renderer>
   </div>
 
-  <!-- LOW: 100k views / 5M subs = ratio 0.02 -> SEM badge -->
+  <!-- LOW: 100k views / 5M subs = ratio 0.02 -> NO badge -->
   <div id="card-low">
     <ytd-video-renderer>
       <div><a href="/watch?v=LOW1"><img alt="thumb"></a></div>
@@ -29,8 +29,8 @@
     </ytd-video-renderer>
   </div>
 
-  <!-- PÁGINA DE CANAL OCULTA (como uma página antiga do SPA): card sem âncora de canal. Enquanto
-       oculta, não pode gerar request. Ao exibir com a URL /@canalx/videos, o canal vem da página:
+  <!-- HIDDEN CHANNEL PAGE (like an old SPA page): card without a channel anchor. While hidden,
+       it must not trigger a request. Once shown with the URL /@canalx/videos, the channel comes from the page:
        5 mil views / 1000 subs = 5x. -->
   <ytd-browse id="channel-page" page-subtype="channels" hidden>
     <ytd-rich-item-renderer id="card-channel">
@@ -39,7 +39,7 @@
     </ytd-rich-item-renderer>
   </ytd-browse>
 
-  <!-- LONGE DA TELA: só pode gerar request depois de rolar até ele. 50 mil / 10 mil = 5x. -->
+  <!-- FAR FROM THE VIEWPORT: may only trigger a request after scrolling to it. 50 mil / 10 mil = 5x. -->
   <div id="card-far" style="margin-top: 6000px">
     <ytd-rich-item-renderer>
       <div><a href="/watch?v=FAR1"><img alt="thumb"></a></div>
@@ -51,11 +51,11 @@
   <script src="chrome-stub.js"></script>
   <script src="assert-browser.js"></script>
   <script>
-    // Configura o stub ANTES de content.js rodar (content.js dispara o scan ao carregar).
+    // Configure the stub BEFORE content.js runs (content.js starts the scan on load).
     window.__YTVV_STUB_SUBS = { '@viral': 100000, 'UCbig': 5000000, '@far': 10000, '@canalx': 1000 };
   </script>
 
-  <!-- content scripts na ordem do manifest -->
+  <!-- content scripts in manifest order -->
   <script src="../../src/shared/constants.js"></script>
   <script src="../../src/shared/selectors.js"></script>
   <script src="../../src/content/parsers.js"></script>
@@ -82,53 +82,53 @@
         return window.__YTVV_SENT.filter(function (m) { return (m.videoHref || '').indexOf('v=' + videoId) !== -1; });
       }
 
-      // 1) card viral recebe badge; card low não
+      // 1) viral card gets a badge; low card doesn't
       var viralBadge = await waitFor(function () { return document.querySelector('#card-viral .ytvv-badge'); }, 3000);
-      T.ok(!!viralBadge, 'card viral (ratio 12) recebe badge');
+      T.ok(!!viralBadge, 'viral card (ratio 12) gets a badge');
       if (viralBadge) {
-        T.contains(viralBadge.textContent, '🔥', 'badge tem 🔥');
-        T.contains(viralBadge.textContent, '12x', 'badge mostra 12x');
-        T.ok(viralBadge.className.indexOf('ytvv-badge--high') !== -1, 'badge é --high');
+        T.contains(viralBadge.textContent, '🔥', 'badge has 🔥');
+        T.contains(viralBadge.textContent, '12x', 'badge shows 12x');
+        T.ok(viralBadge.className.indexOf('ytvv-badge--high') !== -1, 'badge is --high');
       }
-      T.ok(!document.querySelector('#card-low .ytvv-badge'), 'card low (ratio 0.02) NÃO recebe badge');
+      T.ok(!document.querySelector('#card-low .ytvv-badge'), 'low card (ratio 0.02) does NOT get a badge');
 
-      // 2) viewport primeiro + páginas ocultas: nada de request para o card longe nem para o oculto
+      // 2) viewport first + hidden pages: no request for the far card nor for the hidden one
       await new Promise(function (r) { setTimeout(r, 400); });
-      T.eq(sentFor('FAR1').length, 0, 'card longe da tela NÃO gera request antes de rolar');
-      T.eq(sentFor('CH1').length, 0, 'card em página oculta NÃO gera request');
+      T.eq(sentFor('FAR1').length, 0, 'card far from the viewport does NOT trigger a request before scrolling');
+      T.eq(sentFor('CH1').length, 0, 'card on a hidden page does NOT trigger a request');
 
-      // 3) reciclagem: o YouTube reaproveita o elemento para outro vídeo
+      // 3) recycling: YouTube reuses the element for another video
       document.getElementById('viral-video').setAttribute('href', '/watch?v=VIRAL2');
       document.getElementById('viral-views').textContent = '300 mil de visualizações';
       var recycled = await waitFor(function () {
         var b = document.querySelector('#card-viral .ytvv-badge');
         return b && b.textContent.indexOf('3,0x') !== -1 ? b : null;
       }, 3000);
-      T.ok(!!recycled, 'card reciclado: badge refeito para o vídeo novo (🔥 3,0x)');
-      T.eq(document.querySelectorAll('#card-viral .ytvv-badge').length, 1, 'card reciclado: badge antigo removido (1 badge só)');
-      if (recycled) T.ok(recycled.className.indexOf('ytvv-badge--mid') !== -1, 'card reciclado: badge é --mid');
+      T.ok(!!recycled, 'recycled card: badge redone for the new video (🔥 3,0x)');
+      T.eq(document.querySelectorAll('#card-viral .ytvv-badge').length, 1, 'recycled card: old badge removed (only 1 badge)');
+      if (recycled) T.ok(recycled.className.indexOf('ytvv-badge--mid') !== -1, 'recycled card: badge is --mid');
       T.eq(document.querySelector('#card-viral ytd-rich-item-renderer').getAttribute('data-ytvv-processed'), 'VIRAL2',
-        'card reciclado: atributo guarda o ID do vídeo novo');
+        'recycled card: attribute stores the new video ID');
 
-      // 4) rolar até o card longe: agora gera request e recebe badge
+      // 4) scroll to the far card: now it triggers a request and gets a badge
       document.getElementById('card-far').scrollIntoView();
       var farBadge = await waitFor(function () { return document.querySelector('#card-far .ytvv-badge'); }, 3000);
-      T.ok(!!farBadge, 'card longe recebe badge depois de rolar até ele');
-      T.eq(sentFor('FAR1').length, 1, 'card longe: exatamente 1 request');
+      T.ok(!!farBadge, 'far card gets a badge after scrolling to it');
+      T.eq(sentFor('FAR1').length, 1, 'far card: exactly 1 request');
 
-      // 5) página de canal (aba Vídeos): card sem âncora usa o canal da URL em vez de oEmbed
+      // 5) channel page (Videos tab): a card without an anchor uses the URL's channel instead of oEmbed
       window.scrollTo(0, 0);
       history.replaceState(null, '', '/@canalx/videos');
       document.getElementById('channel-page').removeAttribute('hidden');
       var chBadge = await waitFor(function () { return document.querySelector('#card-channel .ytvv-badge'); }, 3000);
       var chMsg = sentFor('CH1')[0];
-      T.eq(chMsg && chMsg.channelHref, '/@canalx', 'aba Vídeos do canal: channelHref vem da página (sem oEmbed)');
-      T.ok(!!chBadge && chBadge.textContent.indexOf('5,0x') !== -1, 'aba Vídeos do canal: badge 🔥 5,0x');
+      T.eq(chMsg && chMsg.channelHref, '/@canalx', 'channel Videos tab: channelHref comes from the page (no oEmbed)');
+      T.ok(!!chBadge && chBadge.textContent.indexOf('5,0x') !== -1, 'channel Videos tab: badge 🔥 5,0x');
       history.replaceState(null, '', originalUrl);
 
-      // 6) nenhum vídeo pedido duas vezes
+      // 6) no video requested twice
       var ids = window.__YTVV_SENT.map(function (m) { return m.videoHref; });
-      T.eq(ids.length, new Set(ids).size, 'nenhum request duplicado para o mesmo vídeo');
+      T.eq(ids.length, new Set(ids).size, 'no duplicate request for the same video');
 
       T.finalize();
     })();

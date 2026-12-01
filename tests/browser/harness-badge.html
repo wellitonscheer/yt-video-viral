@@ -16,7 +16,7 @@
     (function () {
       var T = window.YTVVTest;
 
-      // intensityClass — limiares: >=5 high, >=2 mid, else low
+      // intensityClass — thresholds: >=5 high, >=2 mid, else low
       T.eq(YTVV.intensityClass(1.0), 'ytvv-badge--low', 'intensity 1.0 -> low');
       T.eq(YTVV.intensityClass(1.99), 'ytvv-badge--low', 'intensity 1.99 -> low');
       T.eq(YTVV.intensityClass(2.0), 'ytvv-badge--mid', 'intensity 2.0 -> mid');
@@ -24,14 +24,14 @@
       T.eq(YTVV.intensityClass(5.0), 'ytvv-badge--high', 'intensity 5.0 -> high');
       T.eq(YTVV.intensityClass(12), 'ytvv-badge--high', 'intensity 12 -> high');
 
-      // formatRatio — pt-BR vírgula decimal; >=10 arredonda inteiro
+      // formatRatio — pt-BR decimal comma; >=10 rounds to an integer
       T.eq(YTVV.formatRatio(1.5), '1,5x', 'format 1.5 -> 1,5x');
       T.eq(YTVV.formatRatio(3.0), '3,0x', 'format 3.0 -> 3,0x');
       T.eq(YTVV.formatRatio(10), '10x', 'format 10 -> 10x');
       T.eq(YTVV.formatRatio(12.4), '12x', 'format 12.4 -> 12x');
-      T.eq(YTVV.formatRatio(9.97), '10x', 'format 9.97 -> 10x (não 10,0x)');
+      T.eq(YTVV.formatRatio(9.97), '10x', 'format 9.97 -> 10x (not 10,0x)');
 
-      // formatRatio segue o <html lang> do YouTube: ponto fora do português
+      // formatRatio follows YouTube's <html lang>: dot outside Portuguese
       var pageLang = document.documentElement.lang;
       document.documentElement.lang = 'en';
       T.eq(YTVV.formatRatio(1.5), '1.5x', 'lang=en: format 1.5 -> 1.5x');
@@ -41,33 +41,33 @@
       T.eq(YTVV.formatRatio(1.5), '1,5x', 'lang=pt: format 1.5 -> 1,5x');
       document.documentElement.lang = pageLang;
 
-      // applyBadge — ciclo de vida num container
+      // applyBadge — lifecycle on one container
       var c = document.createElement('div');
       document.body.appendChild(c);
 
       YTVV.applyBadge(c, 3.0);
       var b = c.querySelector('.ytvv-badge');
-      T.ok(!!b, 'ratio 3.0 cria badge');
+      T.ok(!!b, 'ratio 3.0 creates a badge');
       if (b) {
-        T.contains(b.textContent, '🔥', 'badge tem 🔥');
-        T.contains(b.textContent, '3,0x', 'badge mostra 3,0x');
-        T.ok(b.className.indexOf('ytvv-badge--mid') !== -1, 'badge é --mid');
+        T.contains(b.textContent, '🔥', 'badge has 🔥');
+        T.contains(b.textContent, '3,0x', 'badge shows 3,0x');
+        T.ok(b.className.indexOf('ytvv-badge--mid') !== -1, 'badge is --mid');
       }
-      // container ganha position relativa (defensivo)
-      T.eq(getComputedStyle(c).position, 'relative', 'container vira position:relative');
+      // container gets a relative position (defensive)
+      T.eq(getComputedStyle(c).position, 'relative', 'container becomes position:relative');
 
-      // re-aplicar atualiza o MESMO nó (sem duplicar)
+      // re-applying updates the SAME node (no duplicate)
       YTVV.applyBadge(c, 6.0);
-      T.eq(c.querySelectorAll('.ytvv-badge').length, 1, 'reaplicar não duplica badge');
+      T.eq(c.querySelectorAll('.ytvv-badge').length, 1, 're-applying does not duplicate the badge');
       var b2 = c.querySelector('.ytvv-badge');
       if (b2) {
-        T.ok(b2.className.indexOf('ytvv-badge--high') !== -1, 'agora --high');
-        T.contains(b2.textContent, '6,0x', 'mostra 6,0x');
+        T.ok(b2.className.indexOf('ytvv-badge--high') !== -1, 'now --high');
+        T.contains(b2.textContent, '6,0x', 'shows 6,0x');
       }
 
-      // ratio < threshold remove o badge
+      // ratio < threshold removes the badge
       YTVV.applyBadge(c, 0.5);
-      T.ok(!c.querySelector('.ytvv-badge'), 'ratio<1 remove badge');
+      T.ok(!c.querySelector('.ytvv-badge'), 'ratio<1 removes the badge');
 
       T.finalize();
     })();

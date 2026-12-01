@@ -5,9 +5,9 @@
   <title>YTVV — extractCard harness</title>
 </head>
 <body>
-  <!-- Cards sintéticos espelhando a estrutura real do YouTube. extractCard chaveia por CONTEÚDO
-       (prefixo de href + regex de texto), não por classe, então só precisamos das tags-raiz corretas,
-       um a[href*="/watch"], um a[href^="/@" | "/channel/"] (fora do anchor de vídeo) e um leaf de views. -->
+  <!-- Synthetic cards mirroring YouTube's real structure. extractCard keys on CONTENT
+       (href prefix + text regex), not on classes, so we only need the right root tags,
+       an a[href*="/watch"], an a[href^="/@" | "/channel/"] (outside the video anchor) and a views leaf. -->
 
   <!-- home (ytd-rich-item-renderer), pt-BR -->
   <ytd-rich-item-renderer id="home-ptbr">
@@ -16,22 +16,22 @@
     <div id="meta"><span>1,2 mi de visualizações</span><span> • há 2 dias</span></div>
   </ytd-rich-item-renderer>
 
-  <!-- sidebar (yt-lockup-view-model solo), inglês -->
+  <!-- sidebar (standalone yt-lockup-view-model), English -->
   <yt-lockup-view-model id="sidebar-en">
     <a class="ytLockupViewModelContentImage" href="/watch?v=BBB"><img alt="thumb"></a>
     <div><a href="/@chan2">Chan Two</a></div>
     <div><span>1.2M views</span></div>
   </yt-lockup-view-model>
 
-  <!-- search (ytd-video-renderer), inglês, canal via /channel/UC... -->
+  <!-- search (ytd-video-renderer), English, channel via /channel/UC... -->
   <ytd-video-renderer id="search-en">
     <div><a href="/watch?v=CCC"><img alt="thumb"></a></div>
     <div><a href="/channel/UCxyz">Foo Channel</a></div>
     <div><span>250K views</span></div>
   </ytd-video-renderer>
 
-  <!-- aninhado: yt-lockup dentro de ytd-rich-item-renderer — matchContext do lockup deve dar null
-       (o wrapper externo é quem processa, evitando badge duplicado). -->
+  <!-- nested: yt-lockup inside ytd-rich-item-renderer — the lockup's matchContext must return null
+       (the outer wrapper does the processing, avoiding a duplicate badge). -->
   <ytd-rich-item-renderer id="nested-outer">
     <yt-lockup-view-model id="nested-inner">
       <a href="/watch?v=DDD"><img alt="thumb"></a>
@@ -40,59 +40,59 @@
     </yt-lockup-view-model>
   </ytd-rich-item-renderer>
 
-  <!-- card sem anchor de /watch (deve dar null) -->
+  <!-- card without a /watch anchor (must return null) -->
   <ytd-video-renderer id="no-video">
     <div><a href="/@semvideo">Sem Vídeo</a></div>
     <div><span>100K views</span></div>
   </ytd-video-renderer>
 
-  <!-- COMPACTO (YouTube atual): contagem SEM a palavra "visualizações" -> fallback aditivo deve achar "70 mi" -->
+  <!-- COMPACT (current YouTube): count WITHOUT the word "visualizações" -> the additive fallback must find "70 mi" -->
   <ytd-video-renderer id="compact-noword">
     <div><a href="/watch?v=EEE"><img alt="thumb"></a></div>
     <div><a href="/@compact">Compact</a></div>
     <div id="metadata-line"><span class="inline-metadata-item">70 mi</span><span class="inline-metadata-item">há 10 dias</span></div>
   </ytd-video-renderer>
 
-  <!-- GUARDA: inteiro solto "8" ao lado de data, sem palavra/sufixo/separador -> fallback deve REJEITAR (null) -->
+  <!-- GUARD: stray integer "8" next to a date, no word/suffix/separator -> the fallback must REJECT it (null) -->
   <ytd-video-renderer id="lone-int-noword">
     <div><a href="/watch?v=FFF"><img alt="thumb"></a></div>
     <div><a href="/@lone">Lone</a></div>
     <div id="metadata-line"><span class="inline-metadata-item">8</span><span class="inline-metadata-item">há 2 dias</span></div>
   </ytd-video-renderer>
 
-  <!-- COMPACTO < 1000 (aba Vídeos de canal): tela mostra só "548", o aria-label traz a palavra -> 548 -->
+  <!-- COMPACT < 1000 (channel Videos tab): the screen shows only "548", the aria-label has the word -> 548 -->
   <ytd-rich-item-renderer id="aria-ptbr">
     <div><a href="/watch?v=GGG"><img alt="thumb"></a></div>
     <div class="row"><span aria-label="548 visualizações">548</span><span aria-hidden="true"> • </span><span>há 6 dias</span></div>
   </ytd-rich-item-renderer>
 
-  <!-- idem em inglês -->
+  <!-- same, in English -->
   <ytd-rich-item-renderer id="aria-en">
     <div><a href="/watch?v=HHH"><img alt="thumb"></a></div>
     <div class="row"><span aria-label="548 views">548</span><span aria-hidden="true"> • </span><span>6 days ago</span></div>
   </ytd-rich-item-renderer>
 
-  <!-- GUARDA: aria-label de título que só CONTÉM a palavra (não é o label inteiro) -> não usar -> null -->
+  <!-- GUARD: title aria-label that merely CONTAINS the word (not the whole label) -> don't use it -> null -->
   <ytd-rich-item-renderer id="aria-title-guard">
     <div><a href="/watch?v=III" aria-label="Top 10 gols 548 visualizações"><img alt="thumb"></a></div>
     <div class="row"><span>Top 10 gols</span></div>
   </ytd-rich-item-renderer>
 
-  <!-- GRID LEGADO (/gaming): ytd-grid-video-renderer com a palavra "visualizações" -> 88 mi -->
+  <!-- LEGACY GRID (/gaming): ytd-grid-video-renderer with the word "visualizações" -> 88 mi -->
   <ytd-grid-video-renderer id="grid-ptbr">
     <ytd-thumbnail><a id="thumbnail" href="/watch?v=JJJ"><img alt="thumb"></a></ytd-thumbnail>
     <div id="details"><a href="/@grid">Canal Grid</a></div>
     <div id="metadata-line"><span>88 mi de visualizações</span><span>há 1 mês</span></div>
   </ytd-grid-video-renderer>
 
-  <!-- PLAYLIST LEGADA ("Assistir mais tarde"): ytd-playlist-video-renderer, contagem pura "121K" + data -->
+  <!-- LEGACY PLAYLIST ("Watch later"): ytd-playlist-video-renderer, bare count "121K" + date -->
   <ytd-playlist-video-renderer id="wl-en">
     <ytd-thumbnail><a id="thumbnail" href="/watch?v=KKK&amp;list=WL&amp;index=1"><img alt="thumb"></a></ytd-thumbnail>
     <div id="byline-container"><a href="/@wl">Canal WL</a></div>
     <div id="video-info"><span>121K</span><span>•</span><span>12y ago</span></div>
   </ytd-playlist-video-renderer>
 
-  <!-- aninhado num wrapper legado: lockup dentro de ytd-grid-video-renderer -> lockup interno dá null -->
+  <!-- nested in a legacy wrapper: lockup inside ytd-grid-video-renderer -> the inner lockup returns null -->
   <ytd-grid-video-renderer id="grid-nested-outer">
     <yt-lockup-view-model id="grid-nested-inner">
       <a href="/watch?v=LLL"><img alt="thumb"></a>
@@ -116,7 +116,7 @@
       T.ok(!!home, 'home pt-BR: extractCard != null');
       if (home) {
         T.eq(home.context, 'home', 'home: context=home');
-        T.contains(home.viewsText, 'visualizações', 'home: viewsText em pt');
+        T.contains(home.viewsText, 'visualizações', 'home: viewsText in pt');
         T.eq(YTVV.parseCount(home.viewsText), 1200000, 'home: parseCount=1.2M');
         T.contains(home.channelHref, '@canalbr', 'home: channelHref @canalbr');
         T.contains(home.videoHref, 'watch?v=AAA', 'home: videoHref AAA');
@@ -127,12 +127,12 @@
       T.ok(!!side, 'sidebar en: extractCard != null');
       if (side) {
         T.eq(side.context, 'sidebar', 'sidebar: context=sidebar');
-        T.contains(side.viewsText, 'views', 'sidebar: viewsText em en');
+        T.contains(side.viewsText, 'views', 'sidebar: viewsText in en');
         T.eq(YTVV.parseCount(side.viewsText), 1200000, 'sidebar: parseCount=1.2M');
         T.contains(side.channelHref, '@chan2', 'sidebar: channelHref @chan2');
       }
 
-      // search en (canal via /channel/UC...)
+      // search en (channel via /channel/UC...)
       var search = YTVV.extractCard(document.getElementById('search-en'));
       T.ok(!!search, 'search en: extractCard != null');
       if (search) {
@@ -141,27 +141,27 @@
         T.contains(search.channelHref, 'channel/UCxyz', 'search: channelHref channel/UCxyz');
       }
 
-      // aninhado: o lockup interno deve dar null (matchContext); o externo deve extrair
-      T.eq(YTVV.matchContext(document.getElementById('nested-inner')), null, 'nested: lockup interno -> matchContext null');
+      // nested: the inner lockup must return null (matchContext); the outer one must extract
+      T.eq(YTVV.matchContext(document.getElementById('nested-inner')), null, 'nested: inner lockup -> matchContext null');
       var outer = YTVV.extractCard(document.getElementById('nested-outer'));
-      T.ok(!!outer, 'nested: rich-item externo extrai (1 badge só)');
-      if (outer) T.eq(YTVV.parseCount(outer.viewsText), 523000, 'nested externo: parseCount=523k');
+      T.ok(!!outer, 'nested: outer rich-item extracts (only 1 badge)');
+      if (outer) T.eq(YTVV.parseCount(outer.viewsText), 523000, 'nested outer: parseCount=523k');
 
-      // sem /watch -> null
-      T.eq(YTVV.extractCard(document.getElementById('no-video')), null, 'sem anchor /watch -> null');
+      // no /watch -> null
+      T.eq(YTVV.extractCard(document.getElementById('no-video')), null, 'no /watch anchor -> null');
 
-      // compacto sem palavra "visualizações" -> fallback acha "70 mi"
+      // compact without the word "visualizações" -> fallback finds "70 mi"
       var compact = YTVV.extractCard(document.getElementById('compact-noword'));
-      T.ok(!!compact, 'compacto sem palavra: extractCard != null (fallback)');
+      T.ok(!!compact, 'compact without the word: extractCard != null (fallback)');
       if (compact) {
-        T.contains(compact.viewsText, '70 mi', 'compacto: viewsText = "70 mi"');
-        T.eq(YTVV.parseCount(compact.viewsText), 70000000, 'compacto: parseCount=70M');
+        T.contains(compact.viewsText, '70 mi', 'compact: viewsText = "70 mi"');
+        T.eq(YTVV.parseCount(compact.viewsText), 70000000, 'compact: parseCount=70M');
       }
 
-      // guarda: inteiro solto "8" ao lado de data -> rejeitado (null), sem badge falso
-      T.eq(YTVV.extractCard(document.getElementById('lone-int-noword')), null, 'inteiro solto "8" -> null (guarda anti falso-positivo)');
+      // guard: stray integer "8" next to a date -> rejected (null), no false badge
+      T.eq(YTVV.extractCard(document.getElementById('lone-int-noword')), null, 'stray integer "8" -> null (false-positive guard)');
 
-      // aria-label: contagem < 1000 sem sufixo, pt-BR e en
+      // aria-label: count < 1000 without a suffix, pt-BR and en
       var ariaPt = YTVV.extractCard(document.getElementById('aria-ptbr'));
       T.ok(!!ariaPt, 'aria-label pt-BR: extractCard != null');
       if (ariaPt) T.eq(YTVV.parseCount(ariaPt.viewsText), 548, 'aria-label pt-BR: parseCount=548');
@@ -169,10 +169,10 @@
       T.ok(!!ariaEn, 'aria-label en: extractCard != null');
       if (ariaEn) T.eq(YTVV.parseCount(ariaEn.viewsText), 548, 'aria-label en: parseCount=548');
 
-      // guarda: aria-label de título contendo a palavra não vira contagem
-      T.eq(YTVV.extractCard(document.getElementById('aria-title-guard')), null, 'aria-label de título -> null (label precisa ser só a contagem)');
+      // guard: a title aria-label containing the word does not become a count
+      T.eq(YTVV.extractCard(document.getElementById('aria-title-guard')), null, 'title aria-label -> null (the label must be only the count)');
 
-      // grid legado (/gaming)
+      // legacy grid (/gaming)
       var grid = YTVV.extractCard(document.getElementById('grid-ptbr'));
       T.ok(!!grid, 'grid pt-BR: extractCard != null');
       if (grid) {
@@ -181,7 +181,7 @@
         T.contains(grid.channelHref, '@grid', 'grid: channelHref @grid');
       }
 
-      // playlist legada ("Assistir mais tarde"): contagem pura + data relativa
+      // legacy playlist ("Watch later"): bare count + relative date
       var wl = YTVV.extractCard(document.getElementById('wl-en'));
       T.ok(!!wl, 'playlist WL en: extractCard != null');
       if (wl) {
@@ -190,8 +190,8 @@
         T.contains(wl.channelHref, '@wl', 'playlist: channelHref @wl');
       }
 
-      // lockup aninhado em wrapper legado -> null (o wrapper processa, sem badge duplicado)
-      T.eq(YTVV.matchContext(document.getElementById('grid-nested-inner')), null, 'nested grid: lockup interno -> matchContext null');
+      // lockup nested in a legacy wrapper -> null (the wrapper processes it, no duplicate badge)
+      T.eq(YTVV.matchContext(document.getElementById('grid-nested-inner')), null, 'nested grid: inner lockup -> matchContext null');
 
       T.finalize();
     })();

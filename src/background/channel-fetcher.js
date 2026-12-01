@@ -1,24 +1,24 @@
-// Faz fetch da página do canal e extrai contagem de inscritos/subscribers.
-// Bilíngue: pt-BR ("inscritos") e inglês ("subscribers"), compacto ("498M") e extenso ("29.8 million").
-// Estratégia em cascata baseada no que o YouTube atualmente devolve:
+// Fetches the channel page and extracts the subscriber count (inscritos/subscribers).
+// Bilingual: pt-BR ("inscritos") and English ("subscribers"), compact ("498M") and long-form ("29.8 million").
+// Cascading strategy, based on what YouTube currently returns:
 //  1. pageHeaderRenderer:   pt "content":"20,7 mi de inscritos"  | en "content":"498M subscribers"
 //  2. accessibility label:  pt "label":"2,42 milhões de inscritos" | en "label":"29.8 million subscribers"
-//  3. simpleText (forma antiga)
-//  4. runs (forma antiga)
+//  3. simpleText (legacy form)
+//  4. runs (legacy form)
 //  5. <meta name="description"> (fallback)
 //
-// CONFIABILIDADE: a estratégia 1 ("content" do pageHeaderRenderer) é a única garantidamente do canal
-// dono da página, em ambos idiomas. A estratégia 2 ("label") é best-effort: páginas de canal listam
-// canais em destaque com seus próprios labels, e .match() devolve o PRIMEIRO — que pode ser de um canal
-// em destaque, não o dono. Por isso 1 vem primeiro; 2-5 são fallbacks raros.
+// RELIABILITY: strategy 1 (pageHeaderRenderer "content") is the only one guaranteed to belong to the
+// channel that owns the page, in both languages. Strategy 2 ("label") is best-effort: channel pages list
+// featured channels with their own labels, and .match() returns the FIRST one — which may belong to a
+// featured channel, not the owner. That is why 1 comes first; 2-5 are rare fallbacks.
 
 export function parseCountStr(text) {
   if (!text || typeof text !== 'string') return null;
-  // Aceita pt-BR ("milhões"/"milhão") e inglês extenso ("thousand"/"million"/"billion"/"trillion"),
-  // ambos usados em accessibility labels.
-  // Importante: alternativas mais longas vêm primeiro — "million" ANTES de "mil"/"mi", senão "mil"
-  // casaria como prefixo de "million" e devolveria 1e3 em vez de 1e6 (idem "billion" antes de "bi").
-  // Aceita múltiplos separadores de milhar (ex.: "1.234.567 inscritos" / "1,234,567 subscribers") via `*` no grupo
+  // Accepts pt-BR ("milhões"/"milhão") and English long-form ("thousand"/"million"/"billion"/"trillion"),
+  // both used in accessibility labels.
+  // Important: longer alternatives come first — "million" BEFORE "mil"/"mi", otherwise "mil" would
+  // match as a prefix of "million" and return 1e3 instead of 1e6 (same for "billion" before "bi").
+  // Accepts multiple thousands separators (e.g. "1.234.567 inscritos" / "1,234,567 subscribers") via the `*` in the group
   const match = text.match(/([\d]+(?:[.,]\d+)*)\s*(milhões|milhão|thousand|million|billion|trillion|mil|mi|bi|M|K|B|m|k|b)?/i);
   if (!match) return null;
 
@@ -43,29 +43,29 @@ export function parseCountStr(text) {
 
 function extractInscritosFromHtml(html) {
   // 1) pageHeaderRenderer: pt "content":"X mi de inscritos" | en "content":"498M subscribers"
-  //    Âncora: número+sufixo opcional imediatamente antes de "inscritos"/"subscribers", sem prefixo.
-  //    Como exige dígito logo após a aspa, evita capturar "@OutroCanal • 247 inscritos" de cards relacionados.
-  //    Sufixo bilíngue, alternativas longas primeiro (million antes de mi/mil; billion antes de bi).
+  //    Anchor: number + optional suffix immediately before "inscritos"/"subscribers", with no prefix.
+  //    Since it requires a digit right after the quote, it won't capture "@OutroCanal • 247 inscritos" from related cards.
+  //    Bilingual suffix, longer alternatives first (million before mi/mil; billion before bi).
   let m = html.match(/"content":"(\d[\d.,]*(?:\s*(?:milh[õo]es|milh[ãa]o|thousand|million|billion|trillion|mil|mi|bi|M|K|B))?\s*(?:de\s+)?(?:inscritos|subscribers))"/i);
   if (m) return m[1];
 
-  // 2) accessibility label — mesma âncora (best-effort, vide nota de confiabilidade acima)
+  // 2) accessibility label — same anchor (best-effort, see the reliability note above)
   m = html.match(/"label":"(\d[\d.,]*(?:\s*(?:milh[õo]es|milh[ãa]o|thousand|million|billion|trillion|mil|mi|bi|M|K|B))?\s*(?:de\s+)?(?:inscritos|subscribers))"/i);
   if (m) return m[1];
 
-  // 3) simpleText (forma antiga)
+  // 3) simpleText (legacy form)
   m = html.match(/"subscriberCountText"\s*:\s*\{\s*"simpleText"\s*:\s*"([^"]+)"/);
   if (m) return m[1];
 
-  // 4) runs (forma antiga)
-  // [\s\S]*? atravessa sub-objetos (ex.: "accessibility":{...}) antes de chegar a "runs"
+  // 4) runs (legacy form)
+  // [\s\S]*? crosses sub-objects (e.g. "accessibility":{...}) before reaching "runs"
   m = html.match(/"subscriberCountText"\s*:\s*\{[\s\S]*?"runs"\s*:\s*\[([^\]]+)\]/);
   if (m) {
     const parts = [...m[1].matchAll(/"text"\s*:\s*"([^"]+)"/g)].map(x => x[1]);
     if (parts.length) return parts.join('');
   }
 
-  // 5) meta description fallback (raro)
+  // 5) meta description fallback (rare)
   m = html.match(/<meta[^>]+name="description"[^>]+content="([^"]+)"/i);
   if (m) {
     const sub = m[1].match(/[\d.,]+\s*[mMkKbB][iI]?\s*(?:subscribers|inscritos)/i);
@@ -75,7 +75,7 @@ function extractInscritosFromHtml(html) {
   return null;
 }
 
-// fetch com timeout (ver mesma nota em background.js). Em timeout, lança e o caller não cacheia.
+// fetch with a timeout (see the same note in background.js). On timeout it throws and the caller doesn't cache.
 async function fetchWithTimeout(url, options, timeoutMs) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -88,8 +88,8 @@ async function fetchWithTimeout(url, options, timeoutMs) {
 
 export async function fetchSubscribers(channelHref) {
   const url = normalizeChannelUrl(channelHref);
-  // Accept-Language pede pt-BR mas a extração é bilíngue: se o YouTube responder em inglês
-  // (geo/IP costuma sobrepor o header em requests anônimos), parseamos "subscribers" do mesmo jeito.
+  // Accept-Language asks for pt-BR, but extraction is bilingual: if YouTube answers in English
+  // (geo/IP often overrides the header on anonymous requests), we parse "subscribers" just the same.
   const res = await fetchWithTimeout(url, {
     credentials: 'omit',
     headers: { 'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8' }
@@ -102,7 +102,7 @@ export async function fetchSubscribers(channelHref) {
   return parseCountStr(text);
 }
 
-// Exporta também para uso em testes offline
+// Also exported for use in offline tests
 export { extractInscritosFromHtml };
 
 function normalizeChannelUrl(channelHref) {

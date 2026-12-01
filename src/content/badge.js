@@ -1,12 +1,12 @@
-// Cria/atualiza o badge sobre o container da thumbnail.
-// ratio < threshold => remove badge se existir, sem injetar.
+// Creates/updates the badge over the thumbnail container.
+// ratio < threshold => removes the badge if present, without injecting one.
 
 var YTVV = (typeof YTVV !== 'undefined') ? YTVV : {};
 
-// Separador decimal no idioma da interface do YouTube, que preenche <html lang> ("pt-BR", "en", ...):
-// vírgula em português ("3,2x"), ponto nos demais ("3.2x").
+// Decimal separator follows the YouTube UI language, which sets <html lang> ("pt-BR", "en", ...):
+// comma in Portuguese ("3,2x"), dot in every other language ("3.2x").
 YTVV.formatRatio = function (ratio) {
-  // Compara já arredondado a 1 casa: 9,97 vira "10x", não "10,0x".
+  // Compares the value already rounded to 1 decimal: 9.97 becomes "10x", not "10,0x".
   if (Math.round(ratio * 10) / 10 >= 10) return Math.round(ratio) + 'x';
   var text = ratio.toFixed(1);
   var lang = (document.documentElement && document.documentElement.lang) || '';
@@ -38,9 +38,9 @@ YTVV.applyBadge = function (thumbnailContainer, ratio) {
     return;
   }
 
-  // O badge é position:absolute; precisa de um ancestral posicionado. badge.css aplica
-  // position:relative às âncoras conhecidas, mas se o YouTube vencer por especificidade ou se a
-  // âncora escolhida não casar os seletores, garantimos aqui (idempotente) que o container ancora o badge.
+  // The badge is position:absolute, so it needs a positioned ancestor. badge.css sets position:relative
+  // on the known anchors, but if YouTube wins on specificity or the chosen anchor doesn't match those
+  // selectors, we make sure here (idempotently) that the container anchors the badge.
   if (getComputedStyle(thumbnailContainer).position === 'static') {
     thumbnailContainer.style.position = 'relative';
   }

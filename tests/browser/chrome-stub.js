@@ -1,7 +1,7 @@
-// Stub do objeto `chrome` para rodar content.js fora do contexto de extensão.
-// content.js só usa chrome.runtime.sendMessage (e chrome.runtime.id p/ detectar contexto órfão); respondemos com um subs canned a partir de
-// window.__YTVV_STUB_SUBS (lookup por substring do channelHref, pois em file:// o href resolve para
-// "file:///@handle"). Inclui um storage.local no-op por robustez.
+// Stub of the `chrome` object, to run content.js outside an extension context.
+// content.js only uses chrome.runtime.sendMessage (and chrome.runtime.id to detect an orphaned context); we answer with canned subs from
+// window.__YTVV_STUB_SUBS (looked up by substring of channelHref, because under file:// the href resolves to
+// "file:///@handle"). Includes a no-op storage.local for robustness.
 (function () {
   function lookupSubs(channelHref) {
     var table = window.__YTVV_STUB_SUBS || {};
@@ -13,7 +13,7 @@
     return ('__default' in table) ? table.__default : null;
   }
 
-  window.__YTVV_SENT = []; // mensagens enviadas pelo content.js, em ordem (para os asserts do e2e)
+  window.__YTVV_SENT = []; // messages sent by content.js, in order (for the e2e asserts)
 
   window.chrome = {
     runtime: {
@@ -22,7 +22,7 @@
       sendMessage: function (msg, cb) {
         window.__YTVV_SENT.push(msg);
         var subs = lookupSubs(msg && msg.channelHref);
-        // responde de forma assíncrona, como a IPC real
+        // reply asynchronously, like the real IPC
         Promise.resolve().then(function () { cb({ ok: true, subs: subs }); });
       }
     },

@@ -1,7 +1,7 @@
-// Probe SELF-CONTAINED para o smoke test ao vivo (informativo). Cole como `function` no browser_evaluate
-// numa aba de busca do YouTube. Espelha scanner.js (seletores + _VIEWS_PATTERN + fallback de contagem pura)
-// — não importa o código real (CSP/CORS do youtube.com impedem carregar scripts externos). Serve só para
-// confirmar que os seletores E o fallback ainda casam com o DOM atual, em pt-BR e inglês.
+// SELF-CONTAINED probe for the live smoke test (informational). Paste it as the `function` in browser_evaluate
+// on a YouTube search tab. Mirrors scanner.js (selectors + _VIEWS_PATTERN + bare-count fallback)
+// — it doesn't import the real code (youtube.com's CSP/CORS prevent loading external scripts). It only
+// confirms that the selectors AND the fallback still match the current DOM, in pt-BR and English.
 () => {
   const SEL = 'ytd-rich-item-renderer,yt-lockup-view-model,ytd-video-renderer';
   const VIEWS = /\b\d[\d.,]*\s*(?:thousand|million|billion|trillion|mil|mi|bi|milhões|milhão|K|M|B)?\s*(?:de\s+)?(?:views?|visualizaç(?:ões|ão))\b/i;
@@ -9,7 +9,7 @@
   const DATE = /(^|\s)há\s|\bago\b|atrás|transmitido|streamed|\b\d+\s*(?:dias?|semanas?|sem\.|meses|m[êe]s|anos?|horas?|minutos?|days?|weeks?|months?|years?|hours?|minutes?)\b/i;
 
   function findViews(card) {
-    // 1) ancorado na palavra
+    // 1) anchored on the word
     let wk = document.createTreeWalker(card, NodeFilter.SHOW_ELEMENT, null), n;
     while ((n = wk.nextNode())) {
       if (n.children.length > 3) continue;
@@ -17,7 +17,7 @@
       if (!t || t.length > 80) continue;
       if (VIEWS.test(t)) return { text: t, via: 'word' };
     }
-    // 2) fallback: contagem pura adjacente a data
+    // 2) fallback: bare count next to a date
     wk = document.createTreeWalker(card, NodeFilter.SHOW_ELEMENT, null);
     while ((n = wk.nextNode())) {
       if (n.children.length > 0) continue;
