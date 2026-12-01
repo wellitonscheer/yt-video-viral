@@ -2,7 +2,7 @@
 
 [English](README.md) | Português
 
-> Extensão de navegador que destaca vídeos do YouTube cujas **visualizações ultrapassam o número de inscritos do canal**. Serve para achar pérolas de canais pequenos: um vídeo com 30 mil views num canal de 2 mil inscritos ganha 🔥 15x.
+> Extensão de navegador que destaca vídeos do YouTube cujas **visualizações ultrapassam o número de inscritos do canal**. Entre os vídeos que você já está vendo, ela mostra quais foram muito além do próprio canal: um vídeo com 30 mil views num canal de 2 mil inscritos ganha 🔥 15x.
 
 [**Instalar na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
@@ -14,15 +14,15 @@
 
 Enquanto você navega no YouTube (home, busca, vídeos relacionados, canais, playlists), um badge 🔥 aparece em cima das thumbs cujo `views / inscritos ≥ 1×`. Para que serve:
 
-- **Pérolas de canais pequenos:** vídeos que gente de fora do canal assistiu e compartilhou, e que o algoritmo raramente mostra.
+- **Destaques de canais pequenos:** um múltiplo alto quer dizer que o vídeo foi muito além dos inscritos do canal, coisa que o número de views sozinho não conta.
 - **O que deu certo num canal:** na aba Vídeos, o 🔥 marca o que foi muito além do público de sempre.
-- **Ideias para criadores:** temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca.
+- **Vídeos fora da curva para criadores:** temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca.
 
 A cor indica a magnitude:
 
-- 🟡 **Amarelo** — `1× a 2×` (vídeo um pouco acima da base)
-- 🟠 **Laranja** — `2× a 5×` (claramente viralizou)
-- 🔴 **Vermelho** — `≥ 5×` (bombou pesado)
+- 🟡 **Amarelo:** `1× a 2×`, um pouco além dos inscritos
+- 🟠 **Laranja:** `2× a 5×`, bem além dos inscritos do canal
+- 🔴 **Vermelho:** `≥ 5×`, fora da curva para o canal
 
 O número exibido é o múltiplo arredondado (ex.: `🔥 3,2x`; com o YouTube em inglês, `🔥 3.2x`).
 

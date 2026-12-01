@@ -2,7 +2,7 @@
 
 English | [Português](README.pt-BR.md)
 
-> A browser extension that puts a 🔥 on YouTube videos with **more views than their channel has subscribers**. It's a quick way to find good videos from small channels: a video with 30K views on a 2K-subscriber channel gets 🔥 15x.
+> A browser extension that puts a 🔥 on YouTube videos with **more views than their channel has subscribers**. Among the videos you're already seeing, it shows which ones reached far beyond their channel: a video with 30K views on a 2K-subscriber channel gets 🔥 15x.
 
 [**Get it on the Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
@@ -14,15 +14,15 @@ English | [Português](README.pt-BR.md)
 
 As you browse YouTube (home, search, recommendations, channels, playlists), a 🔥 badge appears on thumbnails where `views ÷ subscribers ≥ 1`. What that's good for:
 
-- **Small channels worth watching:** videos that people outside the channel watched and shared, and that the algorithm rarely puts in front of you.
+- **Small channels worth watching:** a high multiple means the video reached far beyond the channel's own subscribers, which a view count alone doesn't tell you.
 - **What worked on a channel:** on its Videos tab, the 🔥 marks the uploads that reached far beyond the usual audience.
-- **Ideas for creators:** topics, titles and thumbnails that broke out in your niche, right in the search results.
+- **Outliers for creators:** topics, titles and thumbnails that broke out in your niche, right in the search results.
 
 The color tells you how far the video went:
 
 - 🟡 **Yellow:** `1× to 2×`, a bit past the channel's audience
-- 🟠 **Orange:** `2× to 5×`, clearly broke out
-- 🔴 **Red:** `5× or more`, went viral
+- 🟠 **Orange:** `2× to 5×`, well beyond the channel's subscribers
+- 🔴 **Red:** `5× or more`, an outlier for its channel
 
 The number is the rounded multiple: `🔥 3.2x`, or `🔥 3,2x` when YouTube is in Portuguese.
 

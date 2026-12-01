@@ -10,8 +10,10 @@
 
 ## Nome e resumo (de `_locales/pt_BR/messages.json`)
 
-- **Nome:** `YT Video Viral: descubra pérolas do YouTube` (43/75)
-- **Resumo:** `Ache pérolas de canais pequenos: um 🔥 nas thumbs do YouTube mostra quando o vídeo tem mais views do que o canal tem inscritos.` (126/132)
+- **Nome:** `YT Video Viral: vídeos que superam o canal` (42/75)
+- **Resumo:** `Um 🔥 nas thumbs do YouTube mostra quando o vídeo tem mais views do que o canal tem inscritos, e quantas vezes mais.` (115/132)
+
+Desde a v0.2.1 (01/12/2026). O motivo da troca está em "Positioning", no [`STORE_LISTING.md`](STORE_LISTING.md).
 
 Os dois só mudam com um pacote novo.
 
@@ -22,21 +24,21 @@ Os dois só mudam com um pacote novo.
 Texto puro: a loja não renderiza Markdown. Copiar o bloco inteiro.
 
 ```
-Ache os vídeos que foram muito além do próprio canal.
+Veja quais vídeos foram muito além do próprio canal.
 
 O YT Video Viral coloca um pequeno 🔥 nas thumbs do YouTube quando o vídeo tem mais visualizações do que o canal tem inscritos. O número mostra quanto: 🔥 15x quer dizer 15 vezes mais visualizações do que inscritos.
 
 POR QUE É ÚTIL
 
-• Pérolas de canais pequenos. Um vídeo com 30 mil visualizações não chama atenção, até você ver que o canal tem só 2 mil inscritos. Isso é 🔥 15x: gente que nem segue o canal assistiu e compartilhou. São vídeos que o algoritmo raramente te mostra.
+• Destaques de canais pequenos. Um vídeo com 30 mil visualizações não chama atenção, até você ver que o canal tem só 2 mil inscritos. Isso é 🔥 15x: o vídeo foi muito além de quem segue o canal.
 • O que deu certo num canal. Na aba Vídeos de um canal, o 🔥 marca os vídeos que foram muito além do público de sempre.
-• Ideias para criadores. Encontre temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca. Sem planilha e sem abrir outras abas.
+• Ideias para criadores. Veja os temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca. Sem planilha e sem abrir outras abas.
 
 COMO LER O BADGE
 
 • 🟡 1x a 2x: mais visualizações do que inscritos
-• 🟠 2x a 5x: foi claramente além do público do canal
-• 🔴 5x ou mais: viralizou
+• 🟠 2x a 5x: bem além dos inscritos do canal
+• 🔴 5x ou mais: fora da curva para o canal
 • Sem badge: menos visualizações do que inscritos
 
 ONDE FUNCIONA

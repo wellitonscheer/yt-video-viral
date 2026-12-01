@@ -20,8 +20,10 @@
 
 Current texts (`en`):
 
-- **Name:** `YT Video Viral: Find Hidden Gems on YouTube` (43/75)
-- **Summary:** `Spot hidden gems on YouTube: a 🔥 badge shows when a video has more views than its channel has subscribers.` (106/132)
+- **Name:** `YT Video Viral: Spot Outlier Videos on YouTube` (46/75)
+- **Summary:** `A 🔥 badge on YouTube thumbnails shows when a video has more views than its channel has subscribers, and by how much.` (116/132)
+
+Since v0.2.1 (2026-12-01). Before: "Find Hidden Gems on YouTube". It was changed because the badge marks videos YouTube is already showing; it doesn't find hidden ones. See "Positioning" below.
 
 **Other fields:**
 - **Category:** Tools (Productivity)
@@ -34,21 +36,21 @@ Current texts (`en`):
 Plain text; the store doesn't render Markdown. Copy the whole block.
 
 ```
-Find the videos that broke out of their channel's audience.
+See which videos broke out of their channel's audience.
 
 YT Video Viral adds a small 🔥 badge to YouTube thumbnails when a video has more views than its channel has subscribers. The number shows by how much: 🔥 15x means 15 times more views than the channel has subscribers.
 
 WHY IT'S USEFUL
 
-• Hidden gems from small channels. A video with 30K views doesn't look like much, until you notice the channel has only 2K subscribers. That's 🔥 15x: people who don't even follow the channel watched it and shared it. The algorithm rarely puts these videos in front of you.
+• Standouts from small channels. A video with 30K views doesn't look like much, until you notice the channel has only 2K subscribers. That's 🔥 15x: it reached far beyond the people who follow the channel.
 • What worked on a channel. On a channel's Videos tab, the 🔥 marks the videos that reached far beyond the usual audience.
-• Ideas for creators. Spot the topics, titles and thumbnails that took off in your niche, right in the search results. No spreadsheets, no extra tabs.
+• Outliers for creators. Spot the topics, titles and thumbnails that took off in your niche, right in the search results. No spreadsheets, no extra tabs.
 
 HOW TO READ THE BADGE
 
 • 🟡 1x–2x: more views than subscribers
-• 🟠 2x–5x: clearly beyond the channel's audience
-• 🔴 5x or more: went viral
+• 🟠 2x–5x: well beyond the channel's subscribers
+• 🔴 5x or more: an outlier for its channel
 • No badge: fewer views than subscribers
 
 WHERE IT WORKS
@@ -74,6 +76,17 @@ FREE AND OPEN SOURCE (MIT)
 https://github.com/wellitonscheer/yt-video-viral
 Bugs and ideas: https://github.com/wellitonscheer/yt-video-viral/issues
 ```
+
+---
+
+## Positioning (2026-12-01)
+
+The badge appears on videos YouTube is already showing (home, search, recommendations). So the copy says what it does: among the videos you're seeing, it shows which ones got far more views than their channel has subscribers, and by how much.
+
+- **Words the market uses:** "outlier", "outperform", the "Nx" multiple (vidIQ, 1of10, ViewStats, TubeBuddy). Most of them compare with the channel's average views; ours compares with **subscribers**, so always name the baseline.
+- **Verbs:** spot, see, flag, notice. Not find, discover or surface, which suggest search.
+- **Don't write:** "hidden gems", anything about what "the algorithm" shows (unprovable, and YouTube says it does recommend small channels), "shared" (a guess), "went viral" for 5x (500 views on a 100-subscriber channel isn't viral), "predict"/"before they trend".
+- Chrome Web Store policy: the description must "directly state the functionality", with no misleading claims or superlatives.
 
 ---
 
@@ -132,7 +145,7 @@ The store shrinks screenshots to 640×400. That's why each one has a large capti
 | Screenshot 4 | 1280×800 | `screenshot-4.png` | "Views ÷ subscribers = 🔥": the 3 colors with real examples (1.6x / 3.7x / 89x) and "no badge" |
 | Screenshot 5 | 1280×800 | `screenshot-5.png` | "Free and open source": no account, no API key, collects nothing, MIT |
 | Small promo tile | 440×280 | `promo-small-440x280.png` | icon + name + badges 1.7x / 3.2x / 22x |
-| Marquee | 1400×560 | `marquee-1400x560.png` | icon + name + "Find hidden gems on YouTube" + badges |
+| Marquee | 1400×560 | `marquee-1400x560.png` | icon + name + "Spot outlier videos on YouTube" + badges |
 | Promo video | YouTube | — | https://youtu.be/qM3x2G6szOE (28 s, with music and sound effects; `docs/demo.gif` is cut from it, without sound) |
 
 **How they were made (2026-12-01):**
