@@ -172,4 +172,4 @@ The store shrinks screenshots to 640×400. That's why each one has a large capti
 ## Notes
 
 - When bumping the version, update `manifest.json:version` **before** building the ZIP. The store rejects a package whose version is lower than or equal to the published one.
-- **"Featured" badge:** it can be requested through the dashboard's One Stop Support ("nominate for a Featured badge"). Requirements: English support, being public, no violations, and working without sign-in or payment. Requested on 2026-12-01 via Contact Us → "Other" → Email.
+- **"Featured" badge:** discontinued. Self-nominations closed on 2026-08-20 and the badge goes away by the end of 2026 ([announcement](https://developer.chrome.com/blog/cws-review-updates-2026#rating_and_extension_badging)); a nomination sent on 2026-12-01 was declined for that reason. The store's quality signal is now the rating, which weighs recent reviews more.
