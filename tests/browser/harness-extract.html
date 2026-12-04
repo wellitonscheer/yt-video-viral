@@ -53,11 +53,60 @@
     <div id="metadata-line"><span class="inline-metadata-item">70 mi</span><span class="inline-metadata-item">há 10 dias</span></div>
   </ytd-video-renderer>
 
-  <!-- GUARD: stray integer "8" next to a date, no word/suffix/separator -> the fallback must REJECT it (null) -->
-  <ytd-video-renderer id="lone-int-noword">
+  <!-- SEARCH < 1000 (live 2026-12-04): YouTube shows a bare integer that OPENS the metadata line, followed by
+       the date ("939 há 58 min." / "944 59 min ago"), with the word nowhere in the card -> 939 / 944 -->
+  <ytd-video-renderer id="bare-int-pt">
     <div><a href="/watch?v=FFF"><img alt="thumb"></a></div>
     <div><a href="/@lone">Lone</a></div>
-    <div id="metadata-line"><span class="inline-metadata-item">8</span><span class="inline-metadata-item">há 2 dias</span></div>
+    <div id="metadata-line"><div id="separator" hidden>•</div><span class="inline-metadata-item">939</span><span class="inline-metadata-item">há 58 min.</span></div>
+  </ytd-video-renderer>
+  <ytd-video-renderer id="bare-int-en">
+    <div><a href="/watch?v=FFG"><img alt="thumb"></a></div>
+    <div><a href="/@lone2">Lone Two</a></div>
+    <div id="metadata-line"><div id="separator" hidden>•</div><span class="inline-metadata-item">944</span><span class="inline-metadata-item">59 min ago</span></div>
+  </ytd-video-renderer>
+
+  <!-- GUARDS for bare integers (must stay null): the "2" of a date split into leaves, a video count, and the
+       "10" inside a date -->
+  <ytd-video-renderer id="guard-split-date">
+    <div><a href="/watch?v=FFH"><img alt="thumb"></a></div>
+    <div id="metadata-line"><span>2</span><span>days ago</span></div>
+  </ytd-video-renderer>
+  <ytd-video-renderer id="guard-video-count">
+    <div><a href="/watch?v=FFI"><img alt="thumb"></a></div>
+    <div id="metadata-line"><span>12</span><span>videos</span></div>
+  </ytd-video-renderer>
+  <ytd-video-renderer id="guard-int-in-date">
+    <div><a href="/watch?v=FFJ"><img alt="thumb"></a></div>
+    <div id="metadata-line"><span>há</span><span>10</span><span>dias</span></div>
+  </ytd-video-renderer>
+
+  <!-- GUARD (live 2026-12-04, "Watch later"): the playlist position "3" opens the card's short text
+       ("3 1:02:10 Now playing Some title • 762 • 3y ago") but is not the views; the real count is "762" -->
+  <ytd-playlist-video-renderer id="wl-index-guard">
+    <div id="index-container"><yt-formatted-string id="index">3</yt-formatted-string></div>
+    <ytd-thumbnail><a id="thumbnail" href="/watch?v=NNN&amp;list=WL&amp;index=3"><span>1:02:10</span><span>Now playing</span></a></ytd-thumbnail>
+    <div id="meta"><h3><a id="video-title" href="/watch?v=NNN&amp;list=WL&amp;index=3">Some title</a></h3>
+      <div id="byline-container"><a href="/@wlidx">Idx</a></div>
+      <div id="video-info"><span>762</span><span>•</span><span>3y ago</span></div></div>
+  </ytd-playlist-video-renderer>
+
+  <!-- TITLE / DESCRIPTION that mention views come BEFORE the metadata line: they must be ignored -->
+  <ytd-video-renderer id="title-says-views">
+    <div><a href="/watch?v=TTT"><img alt="thumb"></a></div>
+    <h3><a id="video-title" href="/watch?v=TTT">I got 1 Billion Views</a></h3>
+    <div><a href="/@titled">Titled</a></div>
+    <div id="metadata-line"><span class="inline-metadata-item">9K</span><span class="inline-metadata-item">2 days ago</span></div>
+  </ytd-video-renderer>
+  <!-- LOCKUP shape (Home/sidebar/channel): the text container holds the h3 AND the metadata row and is short,
+       so it is reached before the h3. The title's "1M views" must not win over the row's "9K views". -->
+  <ytd-rich-item-renderer id="lockup-title-says-views"><div id="content"><yt-lockup-view-model><div><a href="/watch?v=B3"><div>10:23</div><div>Keep hovering to play</div></a><div><yt-lockup-metadata-view-model><div><a href="/@x"><img alt=""></a></div><div class="tc"><h3><a href="/watch?v=B3"><span>How I got 1M views in 30 days</span></a></h3><div><yt-content-metadata-view-model><div><span><a href="/@x">Creator</a></span></div><div><span>9K views</span><span> • </span><span>2 days ago</span></div></yt-content-metadata-view-model></div></div></yt-lockup-metadata-view-model></div></div></yt-lockup-view-model></div></ytd-rich-item-renderer>
+  <yt-lockup-view-model id="lockup-sidebar-title-says-views"><div><a href="/watch?v=B4"><div>10:23</div></a><div><yt-lockup-metadata-view-model><div class="tc"><h3><a href="/watch?v=B4"><span>Thanks for 100K views!</span></a></h3><div><yt-content-metadata-view-model><div><span>Creator</span></div><div><span>9K views</span><span> • </span><span>2 days ago</span></div></yt-content-metadata-view-model></div></div></yt-lockup-metadata-view-model></div></div></yt-lockup-view-model>
+  <ytd-video-renderer id="desc-says-views">
+    <div><a href="/watch?v=UUU"><img alt="thumb"></a></div>
+    <div><a href="/@described">Described</a></div>
+    <div class="metadata-snippet-container"><span id="description-text">Thanks for 100K views!</span></div>
+    <div id="metadata-line"><span class="inline-metadata-item">9,4 mil</span><span class="inline-metadata-item">há 2 dias</span></div>
   </ytd-video-renderer>
 
   <!-- COMPACT < 1000 (channel Videos tab): the screen shows only "548", the aria-label has the word -> 548 -->
@@ -83,6 +132,14 @@
     <ytd-thumbnail><a id="thumbnail" href="/watch?v=JJJ"><img alt="thumb"></a></ytd-thumbnail>
     <div id="details"><a href="/@grid">Canal Grid</a></div>
     <div id="metadata-line"><span>88 mi de visualizações</span><span>há 1 mês</span></div>
+  </ytd-grid-video-renderer>
+
+  <!-- LEGACY GRID (/gaming, live 2026-12-04): the views node also holds the channel name. "Moldfish2278"
+       parsed as "2278 M" (2.278 billion views) when the whole node was used -> must be 33K -->
+  <ytd-grid-video-renderer id="grid-digit-name">
+    <ytd-thumbnail><a id="thumbnail" href="/watch?v=MMM"><img alt="thumb"></a></ytd-thumbnail>
+    <h3><a id="video-title" href="/watch?v=MMM">Some gameplay</a></h3>
+    <div id="metadata"><div id="byline-container"><a href="/@Moldfish2278">Moldfish2278 </a></div><div id="metadata-line"><span>33K views</span><span> · 7d ago</span></div></div>
   </ytd-grid-video-renderer>
 
   <!-- LEGACY PLAYLIST ("Watch later"): ytd-playlist-video-renderer, bare count "121K" + date -->
@@ -158,8 +215,37 @@
         T.eq(YTVV.parseCount(compact.viewsText), 70000000, 'compact: parseCount=70M');
       }
 
-      // guard: stray integer "8" next to a date -> rejected (null), no false badge
-      T.eq(YTVV.extractCard(document.getElementById('lone-int-noword')), null, 'stray integer "8" -> null (false-positive guard)');
+      // search < 1000: bare integer opening the metadata line + date -> accepted
+      var bpt = YTVV.extractCard(document.getElementById('bare-int-pt'));
+      T.ok(!!bpt, 'bare integer pt "939 há 58 min.": extractCard != null');
+      if (bpt) T.eq(YTVV.parseCount(bpt.viewsText), 939, 'bare integer pt -> 939');
+      var ben = YTVV.extractCard(document.getElementById('bare-int-en'));
+      T.ok(!!ben, 'bare integer en "944 59 min ago": extractCard != null');
+      if (ben) T.eq(YTVV.parseCount(ben.viewsText), 944, 'bare integer en -> 944');
+
+      // guards: bare integers that are NOT a view count stay null
+      T.eq(YTVV.extractCard(document.getElementById('guard-split-date')), null, '"2" + "days ago" (date split in leaves) -> null');
+      T.eq(YTVV.extractCard(document.getElementById('guard-video-count')), null, '"12" + "videos" -> null');
+      T.eq(YTVV.extractCard(document.getElementById('guard-int-in-date')), null, '"10" inside "há 10 dias" -> null');
+
+      // "Watch later" position number is not the views: the bare-integer rule reads "762", not "3"
+      var wli = YTVV.extractCard(document.getElementById('wl-index-guard'));
+      T.ok(!!wli, 'WL card with position "3": extractCard != null');
+      if (wli) T.eq(YTVV.parseCount(wli.viewsText), 762, 'WL position "3" ignored -> 762 from "762 • 3y ago"');
+
+      // title / description mentioning views are ignored
+      var tsv = YTVV.extractCard(document.getElementById('title-says-views'));
+      T.ok(!!tsv, 'title "I got 1 Billion Views": extractCard != null');
+      if (tsv) T.eq(YTVV.parseCount(tsv.viewsText), 9000, 'title says 1 Billion Views -> still 9K from the metadata line');
+      var lts = YTVV.extractCard(document.getElementById('lockup-title-says-views'));
+      T.ok(!!lts, 'lockup title "How I got 1M views": extractCard != null');
+      if (lts) T.eq(YTVV.parseCount(lts.viewsText), 9000, 'lockup: wrapper holding the title is skipped -> 9K, not 1M');
+      var lss = YTVV.extractCard(document.getElementById('lockup-sidebar-title-says-views'));
+      T.ok(!!lss, 'sidebar lockup title "Thanks for 100K views!": extractCard != null');
+      if (lss) T.eq(YTVV.parseCount(lss.viewsText), 9000, 'sidebar lockup: -> 9K, not 100K');
+      var dsv = YTVV.extractCard(document.getElementById('desc-says-views'));
+      T.ok(!!dsv, 'description "Thanks for 100K views!": extractCard != null');
+      if (dsv) T.eq(YTVV.parseCount(dsv.viewsText), 9400, 'description says 100K views -> still 9,4 mil from the metadata line');
 
       // aria-label: count < 1000 without a suffix, pt-BR and en
       var ariaPt = YTVV.extractCard(document.getElementById('aria-ptbr'));
@@ -179,6 +265,14 @@
         T.eq(grid.context, 'grid', 'grid: context=grid');
         T.eq(YTVV.parseCount(grid.viewsText), 88000000, 'grid: parseCount=88M');
         T.contains(grid.channelHref, '@grid', 'grid: channelHref @grid');
+      }
+
+      // legacy grid with a digit-ending channel name in the same node as the views
+      var gdn = YTVV.extractCard(document.getElementById('grid-digit-name'));
+      T.ok(!!gdn, 'grid "Moldfish2278 33K views": extractCard != null');
+      if (gdn) {
+        T.eq(gdn.viewsText, '33K views', 'grid digit name: viewsText is only "33K views"');
+        T.eq(YTVV.parseCount(gdn.viewsText), 33000, 'grid digit name: parseCount=33K (not 2.278 billion)');
       }
 
       // legacy playlist ("Watch later"): bare count + relative date

@@ -2,7 +2,7 @@
 
 English | [Português](PRIVACY.pt-BR.md)
 
-_Last updated: December 1, 2026 (English translation of the November 27, 2026 policy; nothing changed in how data is handled)_
+_Last updated: December 4, 2026 (the cache is now also cleared after each update; the manual steps now include turning the extension off and on)_
 
 This document describes how the **YT Video Viral** extension handles data. In short: **nothing is collected, and nothing is sent to servers of its own**.
 
@@ -38,7 +38,8 @@ Each entry expires after **24 hours** (or after **1 hour** when the channel has 
 This cache stays **only in your browser, on your device**, and is deleted:
 
 - Automatically when you uninstall the extension.
-- Manually, by you, from the service worker console: `chrome.storage.local.remove('ytvv_channel_cache')`.
+- Automatically after each update of the extension.
+- Manually, by you: in the service worker console run `chrome.storage.local.remove('ytvv_channel_cache')`, then turn the extension off and on in `chrome://extensions` so the copy kept in memory is dropped too.
 
 ## Permissions requested and why
 

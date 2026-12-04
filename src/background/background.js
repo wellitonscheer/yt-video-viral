@@ -1,4 +1,4 @@
-import { getCached, setCached, dedupe } from './cache.js';
+import { getCached, setCached, dedupe, clearCache } from './cache.js';
 import { fetchSubscribers } from './channel-fetcher.js';
 
 const MSG_GET_SUBS = 'YTVV_GET_SUBS';
@@ -126,6 +126,14 @@ async function getSubs({ channelHref, videoHref }) {
 }
 
 // console.log(LOG_PREFIX, 'service worker started');
+
+// After an update, drop the subscriber cache: values cached by an older version may be wrong (v0.2.1
+// read a featured channel's count when YouTube served the icon header) and would otherwise stay for 24 h.
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'update') {
+    clearCache().catch((e) => console.warn(LOG_PREFIX, 'cache clear on update failed', e));
+  }
+});
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // console.log(LOG_PREFIX, 'message received', msg, 'from tab', sender?.tab?.id);

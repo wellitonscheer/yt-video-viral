@@ -51,6 +51,43 @@ YTVV._VIEWS_LABEL_PATTERN = /^\s*\d[\d.,]*\s*(?:thousand|million|billion|trillio
 YTVV._BARE_COUNT_PATTERN = /^(\d[\d.,]*)\s*(thousand|million|billion|trillion|mil|mi|bi|milhões|milhão|K|M|B)?$/i;
 YTVV._DATE_HINT_PATTERN = /(^|\s)há\s|\bago\b|atrás|transmitido|streamed|\b\d+\s*(?:dias?|semanas?|sem\.|meses|m[êe]s|anos?|horas?|minutos?|days?|weeks?|months?|years?|hours?|minutes?)\b/i;
 
+// The title and the description snippet can also say "<n> views" ("I got 1 Billion Views", "Thanks for
+// 100K views!"), and they come BEFORE the metadata line in the DOM. Text inside them is never the count.
+YTVV._SKIP_TEXT_SELECTOR = 'h3, #video-title, #video-title-link, #description-text, .metadata-snippet-container, .metadata-snippet-text';
+
+YTVV._inSkippedText = function (node, cardEl) {
+  var skipped = node.closest ? node.closest(YTVV._SKIP_TEXT_SELECTOR) : null;
+  return !!(skipped && cardEl.contains(skipped));
+};
+
+// A node that CONTAINS the title is skipped too: in lockup cards a short wrapper (h3 + metadata row, under
+// 80 characters) is reached before its children, and its text "How I got 1M views… 9K views" would match
+// the title's count first.
+YTVV._holdsSkippedText = function (node) {
+  return !!(node.querySelector && node.querySelector(YTVV._SKIP_TEXT_SELECTOR));
+};
+
+// A bare integer ("939") is a view count only when it OPENS a short metadata line and the rest of that
+// line is ONLY a relative date with its own number ("939 há 58 min.", "944 59 min ago", "762 • 3y ago").
+// This is how search and "Watch later" show videos with fewer than 1,000 views. The line is the leaf's
+// parent or grandparent, never the card itself nor anything holding the title or the thumbnail: the
+// playlist position "3" of a "Watch later" card must not read the card's "… 762 • 3y ago" as its date.
+// It also keeps out the "2" of a "2 days ago" split into leaves, the "10" inside "há 10 dias" and video
+// counts ("12 videos").
+YTVV._opensDateLine = function (leaf, text, cardEl, videoAnchor) {
+  var line = leaf.parentElement;
+  for (var hops = 0; line && hops < 2; hops++, line = line.parentElement) {
+    if (line === cardEl || !cardEl.contains(line)) return false;
+    if (line.contains(videoAnchor) || line.querySelector(YTVV._SKIP_TEXT_SELECTOR)) return false;
+    var lineText = (line.textContent || '').replace(/\s+/g, ' ').replace(/^[\s•·|]+/, '').trim();
+    if (lineText.length > 60) return false;
+    if (lineText.indexOf(text) !== 0) continue;
+    var rest = lineText.slice(text.length).replace(/^[\s•·|]+/, '').replace(/[\s•·|]+$/, '');
+    if (rest && rest.length <= 30 && /\d/.test(rest) && YTVV._DATE_HINT_PATTERN.test(rest)) return true;
+  }
+  return false;
+};
+
 YTVV.extractCard = function (cardEl) {
   var contextName = YTVV.matchContext(cardEl);
   if (!contextName) return null;
@@ -82,16 +119,21 @@ YTVV.extractCard = function (cardEl) {
     if (node.children.length > 3) continue;
     var t = (node.textContent || '').trim();
     if (!t || t.length > 80) continue;
-    if (YTVV._VIEWS_PATTERN.test(t)) {
-      viewsText = t;
+    if (YTVV._inSkippedText(node, cardEl) || YTVV._holdsSkippedText(node)) continue;
+    var vm = t.match(YTVV._VIEWS_PATTERN);
+    if (vm) {
+      // Only the matched "33K views", never the whole node: on /gaming the node also holds the channel
+      // name, and "Moldfish2278 33K views" would parse as 2278 M (2.278 billion views).
+      viewsText = vm[0];
       break;
     }
   }
   // aria-label (additive — only runs if the visible text didn't include the word): covers counts < 1000
-  // in the compact layout, which appear as a bare integer ("548") that the fallback below rejects on purpose.
+  // in the compact layout, which appear as a bare integer ("548") with the word only in the label.
   if (!viewsText) {
     var labeled = cardEl.querySelectorAll('[aria-label]');
     for (var li = 0; li < labeled.length; li++) {
+      if (YTVV._inSkippedText(labeled[li], cardEl) || YTVV._holdsSkippedText(labeled[li])) continue;
       var label = labeled[li].getAttribute('aria-label');
       if (label && label.length <= 40 && YTVV._VIEWS_LABEL_PATTERN.test(label)) {
         viewsText = label.trim();
@@ -110,11 +152,17 @@ YTVV.extractCard = function (cardEl) {
       if (leaf.children.length > 0) continue; // real leaves only
       var lt = (leaf.textContent || '').trim();
       if (!lt || lt.length > 24) continue;
+      if (YTVV._inSkippedText(leaf, cardEl)) continue;
       var bm = lt.match(YTVV._BARE_COUNT_PATTERN);
       if (!bm) continue;
       var hasSuffix = !!bm[2];
       var hasSep = /[.,]/.test(bm[1]);
-      if (!hasSuffix && !hasSep) continue; // reject short stray integers (e.g. the "10" of a date)
+      // a bare integer needs the stricter check (see _opensDateLine); counts with a suffix or a separator
+      // only need a date nearby
+      if (!hasSuffix && !hasSep) {
+        if (YTVV._opensDateLine(leaf, lt, cardEl, videoAnchor)) { viewsText = lt; break; }
+        continue;
+      }
       // confirm the metadata context: some short ancestor contains a relative-date marker
       var anc = leaf.parentElement;
       var hops = 0;

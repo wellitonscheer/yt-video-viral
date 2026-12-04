@@ -18,12 +18,13 @@ export function loadChannelFetcher() {
   src = src
     .replace(/^export\s+(async\s+)?function/gm, '$1function') // export [async] function -> [async] function
     .replace(/^export\s*\{[^}]*\};?\s*$/gm, '');              // remove `export { ... };`
-  const factory = new Function(src + '\nreturn { parseCountStr, extractInscritosFromHtml };');
+  const factory = new Function(src + '\nreturn { parseCountStr, extractInscritosFromHtml, extractSubsFromInitialData };');
   const mod = factory();
-  if (typeof mod.parseCountStr !== 'function' || typeof mod.extractInscritosFromHtml !== 'function') {
-    throw new Error('load.mjs: export strip failed — parseCountStr/extractInscritosFromHtml missing');
+  if (typeof mod.parseCountStr !== 'function' || typeof mod.extractInscritosFromHtml !== 'function'
+      || typeof mod.extractSubsFromInitialData !== 'function') {
+    throw new Error('load.mjs: export strip failed — parseCountStr/extractInscritosFromHtml/extractSubsFromInitialData missing');
   }
-  return mod; // { parseCountStr, extractInscritosFromHtml }
+  return mod; // { parseCountStr, extractInscritosFromHtml, extractSubsFromInitialData }
 }
 
 // Concatenates the content globals in manifest ORDER and returns the resulting YTVV object.

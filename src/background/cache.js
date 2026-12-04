@@ -103,6 +103,9 @@ export function dedupe(key, factory) {
 }
 
 export async function clearCache() {
-  if (mem) mem.clear();
+  // Wait for a load in progress: otherwise it would resolve after the remove and bring the old entries
+  // back into memory (and the next flush would write them again).
+  const m = await load();
+  m.clear();
   await chrome.storage.local.remove(STORAGE_KEY);
 }

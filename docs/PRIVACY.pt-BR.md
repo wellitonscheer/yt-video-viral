@@ -2,7 +2,7 @@
 
 [English](PRIVACY.md) | Português
 
-_Última atualização: 27 de novembro de 2026_
+_Última atualização: 4 de dezembro de 2026_
 
 Este documento descreve como a extensão **YT Video Viral** lida com dados. Em resumo: **nada é coletado, nada é enviado a servidores próprios**.
 
@@ -38,7 +38,8 @@ Cada entrada expira após **24 horas** (ou após **1 hora**, quando o canal não
 Todo esse cache fica **somente no seu navegador, no seu dispositivo**, e é apagado:
 
 - Automaticamente ao desinstalar a extensão.
-- Manualmente, pelo usuário, via console do service worker: `chrome.storage.local.remove('ytvv_channel_cache')`.
+- Automaticamente depois de cada atualização da extensão.
+- Manualmente, pelo usuário: no console do service worker, rode `chrome.storage.local.remove('ytvv_channel_cache')` e depois desligue e religue a extensão em `chrome://extensions`, para apagar também a cópia que fica na memória.
 
 ## Permissões solicitadas e por quê
 

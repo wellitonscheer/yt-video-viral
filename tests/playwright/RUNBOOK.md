@@ -17,8 +17,8 @@ Everything below uses `http://localhost:8765/...`. Kill the server when you're d
 ```
 Bash: node tests/unit/run.mjs
 ```
-Expect `=== TOTAL: 106 ok, 0 fail ===` and exit code 0. Covers parseCount/parseCountStr (pt-BR + en,
-incl. `29.8 million`), extractInscritosFromHtml against real fixtures, extractChannelKey and the SW cache.
+Expect `=== TOTAL: 114 ok, 0 fail ===` and exit code 0. Covers parseCount/parseCountStr (pt-BR + en,
+incl. `29.8 million`), extractInscritosFromHtml (header-only, both header variants, decoys before the header), extractChannelKey and the SW cache.
 
 ## 2. Browser — extractCard, badge, e2e
 
@@ -32,7 +32,7 @@ await s.send('Network.clearBrowserCache'); await s.send('Network.setCacheDisable
 ### 2a. extractCard
 ```
 browser_navigate  http://localhost:8765/tests/browser/harness-extract.html
-browser_evaluate  () => window.__YTVV_RESULTS__          # expect passed:37, failed:0
+browser_evaluate  () => window.__YTVV_RESULTS__          # expect passed:56, failed:0
 ```
 
 ### 2b. badge / formatRatio / intensityClass
@@ -76,4 +76,4 @@ channel page only run with the extension installed. Manual step:
 1. `chrome://extensions` → Developer mode → Load unpacked → repo root.
 2. Open `https://www.youtube.com` (pt-BR) and `https://www.youtube.com/?hl=en` (English).
 3. Confirm 🔥 badges over thumbnails of videos with more views than subscribers, in BOTH languages.
-4. Clear the cache if needed (service worker console): `chrome.storage.local.remove('ytvv_channel_cache')`.
+4. Clear the cache if needed: reload the extension on its card in `chrome://extensions` (this fires `onInstalled` with `update`, which clears memory and storage). Removing the storage key from the service worker console alone is not enough while the SW is alive: its in-memory copy is written back on the next flush.
