@@ -10,12 +10,10 @@
 
 ## Nome e resumo (de `_locales/pt_BR/messages.json`)
 
-- **Nome:** `YT Video Viral: vídeos que superam o canal` (42/75)
-- **Resumo:** `Um 🔥 nas thumbs do YouTube mostra quando o vídeo tem mais views do que o canal tem inscritos, e quantas vezes mais.` (115/132)
+- **Nome:** `YT Video Viral: views contra inscritos no YouTube` (49/75)
+- **Resumo:** `Não perca os vídeos de canais pequenos que fizeram sucesso. Um 🔥 na thumb mostra quantas vezes as views superam os inscritos.` (126/132)
 
-Desde a v0.2.1 (01/12/2026). O motivo da troca está em "Positioning", no [`STORE_LISTING.md`](STORE_LISTING.md).
-
-**Próximo pacote (v0.2.3, depois do Product Hunt de 09/12):** resumo `Não perca os vídeos de canais pequenos que fizeram sucesso. Um 🔥 na thumb mostra quantas vezes as views superam os inscritos.` (126/132). No mesmo envio, tirar a primeira linha da descrição detalhada, que repete a frase até lá. Os motivos estão em "Lead with what the reader gets", no [`STORE_LISTING.md`](STORE_LISTING.md).
+Desde a v0.2.3 (08/12/2026). Os motivos estão em "Lead with what the reader gets", no [`STORE_LISTING.md`](STORE_LISTING.md). Antes, de v0.2.1 a v0.2.2, era "vídeos que superam o canal"; no teste cego os leitores perguntaram "superam em quê?".
 
 Os dois só mudam com um pacote novo.
 
@@ -26,8 +24,6 @@ Os dois só mudam com um pacote novo.
 Texto puro: a loja não renderiza Markdown. Copiar o bloco inteiro.
 
 ```
-Não perca os vídeos de canais pequenos que fizeram sucesso.
-
 Os cards de vídeo do YouTube mostram as visualizações, mas não quantos inscritos o canal tem. Um vídeo com 88 mil visualizações parece igual aos outros resultados, mesmo quando o canal tinha só 989 inscritos.
 
 O YT Video Viral compara os dois números para você. Quando um vídeo tem mais visualizações do que o canal tem inscritos, ele ganha um 🔥 e o múltiplo. Aquele resultado de busca mostrou 🔥 89x. Nos recomendados, um tutorial de piano com 51 mil visualizações, de um canal com 289 inscritos, mostrou 🔥 176x.

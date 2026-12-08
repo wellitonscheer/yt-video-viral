@@ -21,12 +21,12 @@
 
 Current texts (`en`):
 
-- **Name:** `YT Video Viral: Spot Outlier Videos on YouTube` (46/75)
-- **Summary:** `A 🔥 badge on YouTube thumbnails shows when a video has more views than its channel has subscribers, and by how much.` (116/132)
+- **Name:** `YT Video Viral: Spot Outlier Videos (Views vs. Subscribers)` (59/75)
+- **Summary:** `Don't miss the small-channel videos that took off. A 🔥 on the thumbnail shows when views exceed subscribers, and by how much.` (126/132)
 
-Since v0.2.1 (2026-12-01). Before: "Find Hidden Gems on YouTube". It was changed because the badge marks videos YouTube is already showing; it doesn't find hidden ones. See "Positioning" below.
-
-**Next package (v0.2.3, after the 2026-12-09 Product Hunt launch):** summary `Don't miss the small-channel videos that took off. A 🔥 on the thumbnail shows when views exceed subscribers, and by how much.` (126/132). In the same submission, drop the first line of the detailed description, which repeats it until then.
+Since v0.2.3 (2026-12-08). The reasons are in "Lead with what the reader gets", below. History:
+- v0.2.1 to v0.2.2: "Spot Outlier Videos on YouTube", with a summary that only described the mechanism ("A 🔥 badge on YouTube thumbnails shows when…"). In blind reading tests that name scored the lowest clarity ("Outlier" alone reads as statistics jargon), and the summary scored the lowest interest.
+- v0.1.0 to v0.2.0: "Find Hidden Gems on YouTube". Dropped because the badge marks videos YouTube is already showing; it doesn't find hidden ones.
 
 **Other fields:**
 - **Category:** Tools (Productivity)
@@ -39,8 +39,6 @@ Since v0.2.1 (2026-12-01). Before: "Find Hidden Gems on YouTube". It was changed
 Plain text; the store doesn't render Markdown. Copy the whole block.
 
 ```
-Don't miss the small-channel videos that took off.
-
 YouTube's video cards show views but not how many subscribers the channel has. A video with 88K views looks like any other result, even when its channel had only 989 subscribers.
 
 YT Video Viral compares the two for you. A video with more views than its channel has subscribers gets a 🔥 and the multiple. That search result showed 🔥 89x. In the recommendations, a piano tutorial with 51K views from a 289-subscriber channel showed 🔥 176x.
@@ -99,7 +97,7 @@ The 2026-12-01 rewrite fixed honesty but left every opening line describing the 
 
 Rules, from blind reading tests of ~40 candidate lines (simulated readers, 2 to 5 per line; they catch misreadings, they don't predict installs):
 
-- **The first words say what the reader gets.** The mechanism comes second, in the same summary. The current mechanism-only line scored the lowest interest in every round.
+- **The first words say what the reader gets.** The mechanism comes second, in the same summary. The old mechanism-only line scored the lowest interest in every round.
 - **"Don't miss" works.** "Don't miss the small-channel videos that took off" scored the highest interest of all lines tested, and no reader took it as a search tool.
 - **No quality words: "good", "great", "amazing", "worth a look".** Every reader then expected the extension to judge quality, and trust dropped. "Find amazing videos from small channels" scored the lowest trust of all (readers took it as a search tool and as hype).
 - **"Took off" describes reach without promising quality.** Use it instead of quality words.

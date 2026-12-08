@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "YT Video Viral: vídeos que superam o canal",
+    "message": "YT Video Viral: views contra inscritos no YouTube",
     "description": "Nome da extensão (máx. 75 caracteres). Aparece na Chrome Web Store e em chrome://extensions."
   },
   "extDescription": {
-    "message": "Um 🔥 nas thumbs do YouTube mostra quando o vídeo tem mais views do que o canal tem inscritos, e quantas vezes mais.",
-    "description": "Resumo (máx. 132 caracteres). Aparece abaixo do nome na Chrome Web Store e em chrome://extensions."
+    "message": "Não perca os vídeos de canais pequenos que fizeram sucesso. Um 🔥 na thumb mostra quantas vezes as views superam os inscritos.",
+    "description": "Resumo (máx. 132 caracteres). Aparece abaixo do nome nos cartões de busca e de categoria da Chrome Web Store, como primeira linha do Overview na página do item, como meta/og description da página e em chrome://extensions. Comece pelo que a pessoa ganha (docs/STORE_LISTING.md)."
   }
 }
