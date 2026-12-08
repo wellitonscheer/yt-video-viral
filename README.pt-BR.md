@@ -2,7 +2,7 @@
 
 [English](README.md) | Português
 
-> Extensão de navegador que destaca vídeos do YouTube cujas **visualizações ultrapassam o número de inscritos do canal**. Entre os vídeos que você já está vendo, ela mostra quais foram muito além do próprio canal: um vídeo com 30 mil views num canal de 2 mil inscritos ganha 🔥 15x.
+> Não perca os vídeos de canais pequenos do YouTube que fizeram sucesso. Esta extensão de navegador coloca um 🔥 nas thumbs quando o vídeo tem **mais visualizações do que o canal tem inscritos**, e o número diz quantas vezes mais (88 mil views num canal de 989 inscritos mostrou 🔥 89x).
 
 [**Instalar na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
@@ -14,13 +14,15 @@
 
 Enquanto você navega no YouTube (home, busca, vídeos relacionados, canais, playlists), um badge 🔥 aparece em cima das thumbs cujo `views / inscritos ≥ 1×`. Para que serve:
 
-- **Destaques de canais pequenos:** um múltiplo alto quer dizer que o vídeo foi muito além dos inscritos do canal, coisa que o número de views sozinho não conta.
-- **O que deu certo num canal:** na aba Vídeos, o 🔥 marca o que foi muito além do público de sempre.
-- **Vídeos fora da curva para criadores:** temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca.
+- **Escolher o que assistir:** os cards de vídeo do YouTube mostram as views, mas não os inscritos do canal, então o sucesso de um canal pequeno parece um resultado qualquer. Canais de qualquer tamanho podem ganhar um 🔥, e os números mais altos costumam vir de canais pequenos.
+- **Ver o que deu certo num canal:** na aba Vídeos, o 🔥 marca os vídeos com mais visualizações do que o canal tem inscritos.
+- **Pesquisar um nicho:** se você cria vídeos, pesquise o seu tema e veja quais vídeos fizeram sucesso para o tamanho do canal, direto nos resultados.
+
+O número compara visualizações com inscritos, então não diz nada sobre a qualidade do vídeo.
 
 A cor indica a magnitude:
 
-- 🟡 **Amarelo:** `1× a 2×`, um pouco além dos inscritos
+- 🟡 **Amarelo:** `1× a 2×`, mais visualizações do que inscritos
 - 🟠 **Laranja:** `2× a 5×`, bem além dos inscritos do canal
 - 🔴 **Vermelho:** `≥ 5×`, fora da curva para o canal
 

@@ -15,6 +15,8 @@
 
 Desde a v0.2.1 (01/12/2026). O motivo da troca está em "Positioning", no [`STORE_LISTING.md`](STORE_LISTING.md).
 
+**Próximo pacote (v0.2.3, depois do Product Hunt de 09/12):** resumo `Não perca os vídeos de canais pequenos que fizeram sucesso. Um 🔥 na thumb mostra quantas vezes as views superam os inscritos.` (126/132). No mesmo envio, tirar a primeira linha da descrição detalhada, que repete a frase até lá. Os motivos estão em "Lead with what the reader gets", no [`STORE_LISTING.md`](STORE_LISTING.md).
+
 Os dois só mudam com um pacote novo.
 
 ---
@@ -24,15 +26,17 @@ Os dois só mudam com um pacote novo.
 Texto puro: a loja não renderiza Markdown. Copiar o bloco inteiro.
 
 ```
-Veja quais vídeos foram muito além do próprio canal.
+Não perca os vídeos de canais pequenos que fizeram sucesso.
 
-O YT Video Viral coloca um pequeno 🔥 nas thumbs do YouTube quando o vídeo tem mais visualizações do que o canal tem inscritos. O número mostra quanto: 🔥 15x quer dizer 15 vezes mais visualizações do que inscritos.
+Os cards de vídeo do YouTube mostram as visualizações, mas não quantos inscritos o canal tem. Um vídeo com 88 mil visualizações parece igual aos outros resultados, mesmo quando o canal tinha só 989 inscritos.
 
-POR QUE É ÚTIL
+O YT Video Viral compara os dois números para você. Quando um vídeo tem mais visualizações do que o canal tem inscritos, ele ganha um 🔥 e o múltiplo. Aquele resultado de busca mostrou 🔥 89x. Nos recomendados, um tutorial de piano com 51 mil visualizações, de um canal com 289 inscritos, mostrou 🔥 176x.
 
-• Destaques de canais pequenos. Um vídeo com 30 mil visualizações não chama atenção, até você ver que o canal tem só 2 mil inscritos. Isso é 🔥 15x: o vídeo foi muito além de quem segue o canal.
-• O que deu certo num canal. Na aba Vídeos de um canal, o 🔥 marca os vídeos que foram muito além do público de sempre.
-• Ideias para criadores. Veja os temas, títulos e thumbnails que se destacaram no seu nicho, direto na busca. Sem planilha e sem abrir outras abas.
+PARA QUE SERVE
+
+• Escolher o que assistir. Canais de qualquer tamanho podem ganhar um 🔥, e os números mais altos costumam vir de canais pequenos, em que o vídeo teve muitas vezes mais visualizações do que o canal tem inscritos.
+• Ver o que deu certo num canal. Na aba Vídeos de um canal, o 🔥 marca os vídeos com mais visualizações do que o canal tem inscritos.
+• Pesquisar um nicho. Se você cria vídeos, pesquise o seu tema e veja quais vídeos fizeram sucesso para o tamanho do canal, direto nos resultados.
 
 COMO LER O BADGE
 
@@ -57,7 +61,7 @@ BOM SABER
 
 • Funciona com o YouTube em português ou inglês.
 • Canais que escondem o número de inscritos não recebem badge.
-• Canais de música ("Topic", VEVO) têm poucos inscritos para as visualizações que fazem, então os números ficam altos.
+• O número compara visualizações com inscritos, então não diz nada sobre a qualidade do vídeo. Canais de música ("Topic", VEVO) e compilações longas costumam ter números altos.
 • Depois que a extensão atualiza, dê F5 nas abas do YouTube que já estavam abertas.
 
 GRÁTIS E OPEN SOURCE (MIT)

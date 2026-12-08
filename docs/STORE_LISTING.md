@@ -11,10 +11,11 @@
 | Store field | Where it comes from | Limit |
 |---|---|---|
 | **Name** (title) | `_locales/<lang>/messages.json` → `extName` (the manifest uses `__MSG_extName__`) | 75 characters |
-| **Summary** (line under the name) | `_locales/<lang>/messages.json` → `extDescription` | 132 characters |
+| **Summary** | `_locales/<lang>/messages.json` → `extDescription` | 132 characters |
 | **Detailed description** | Dashboard → Store listing, one per language (text below) | 16,000 characters |
 | **Screenshots, tile, marquee, video** | Dashboard → Store listing (global, the same for every language) | see "Assets" |
 
+- **Where the summary shows up:** under the name on search, category and "You might also like" cards (cut to one line in windows narrower than 1080 px, so the first ~50 characters carry it); as the first line of the item page's Overview, right above the detailed description; as the page's `meta description` and `og:description` (link previews); and in `chrome://extensions`.
 - **Name and summary only change with a new package.** The title typed in the dashboard doesn't show in the store: it uses the manifest's `name`.
 - **Listing languages.** Each folder in `_locales/` becomes a language in the dashboard dropdown. `default_locale` is `en`, so English is what people see unless their Chrome is in Portuguese.
 
@@ -24,6 +25,8 @@ Current texts (`en`):
 - **Summary:** `A 🔥 badge on YouTube thumbnails shows when a video has more views than its channel has subscribers, and by how much.` (116/132)
 
 Since v0.2.1 (2026-12-01). Before: "Find Hidden Gems on YouTube". It was changed because the badge marks videos YouTube is already showing; it doesn't find hidden ones. See "Positioning" below.
+
+**Next package (v0.2.3, after the 2026-12-09 Product Hunt launch):** summary `Don't miss the small-channel videos that took off. A 🔥 on the thumbnail shows when views exceed subscribers, and by how much.` (126/132). In the same submission, drop the first line of the detailed description, which repeats it until then.
 
 **Other fields:**
 - **Category:** Tools (Productivity)
@@ -36,15 +39,17 @@ Since v0.2.1 (2026-12-01). Before: "Find Hidden Gems on YouTube". It was changed
 Plain text; the store doesn't render Markdown. Copy the whole block.
 
 ```
-See which videos broke out of their channel's audience.
+Don't miss the small-channel videos that took off.
 
-YT Video Viral adds a small 🔥 badge to YouTube thumbnails when a video has more views than its channel has subscribers. The number shows by how much: 🔥 15x means 15 times more views than the channel has subscribers.
+YouTube's video cards show views but not how many subscribers the channel has. A video with 88K views looks like any other result, even when its channel had only 989 subscribers.
 
-WHY IT'S USEFUL
+YT Video Viral compares the two for you. A video with more views than its channel has subscribers gets a 🔥 and the multiple. That search result showed 🔥 89x. In the recommendations, a piano tutorial with 51K views from a 289-subscriber channel showed 🔥 176x.
 
-• Standouts from small channels. A video with 30K views doesn't look like much, until you notice the channel has only 2K subscribers. That's 🔥 15x: it reached far beyond the people who follow the channel.
-• What worked on a channel. On a channel's Videos tab, the 🔥 marks the videos that reached far beyond the usual audience.
-• Outliers for creators. Spot the topics, titles and thumbnails that took off in your niche, right in the search results. No spreadsheets, no extra tabs.
+WHAT IT'S GOOD FOR
+
+• Picking what to watch. Channels of any size can get a 🔥, and the biggest numbers often come from small channels, where a video got many times more views than the channel has subscribers.
+• Seeing what worked on a channel. On a channel's Videos tab, the 🔥 marks the uploads with more views than the channel has subscribers.
+• Researching a niche. If you make videos, search your topic and see which videos took off for their channel's size, right in the results.
 
 HOW TO READ THE BADGE
 
@@ -69,7 +74,7 @@ GOOD TO KNOW
 
 • Works with YouTube in English or Portuguese.
 • Channels that hide their subscriber count don't get a badge.
-• Music channels ("Topic", VEVO) have few subscribers for the views they get, so their numbers run high.
+• The number compares views with subscribers, so it says nothing about a video's quality. Music channels ("Topic", VEVO) and long compilations often run high.
 • After the extension updates, reload YouTube tabs that were already open.
 
 FREE AND OPEN SOURCE (MIT)
@@ -86,7 +91,21 @@ The badge appears on videos YouTube is already showing (home, search, recommenda
 - **Words the market uses:** "outlier", "outperform", the "Nx" multiple (vidIQ, 1of10, ViewStats, TubeBuddy). Most of them compare with the channel's average views; ours compares with **subscribers**, so always name the baseline.
 - **Verbs:** spot, see, flag, notice. Not find, discover or surface, which suggest search.
 - **Don't write:** "hidden gems", anything about what "the algorithm" shows (unprovable, and YouTube says it does recommend small channels), "shared" (a guess), "went viral" for 5x (500 views on a 100-subscriber channel isn't viral), "predict"/"before they trend".
-- Chrome Web Store policy: the description must "directly state the functionality", with no misleading claims or superlatives.
+- Chrome Web Store policy: "Descriptions of your product must directly state the functionality" ([troubleshooting](https://developer.chrome.com/docs/webstore/troubleshooting)), with no misleading claims or superlatives.
+
+### Lead with what the reader gets (2026-12-08)
+
+The 2026-12-01 rewrite fixed honesty but left every opening line describing the mechanism ("A 🔥 badge on YouTube thumbnails shows when…"). Google calls the summary "the main description of your item users see from the homepage, category pages and in search results" ([best listing](https://developer.chrome.com/docs/webstore/best-listing)), and 16 of the 17 YouTube extensions with 100K+ users open it with what the user gets.
+
+Rules, from blind reading tests of ~40 candidate lines (simulated readers, 2 to 5 per line; they catch misreadings, they don't predict installs):
+
+- **The first words say what the reader gets.** The mechanism comes second, in the same summary. The current mechanism-only line scored the lowest interest in every round.
+- **"Don't miss" works.** "Don't miss the small-channel videos that took off" scored the highest interest of all lines tested, and no reader took it as a search tool.
+- **No quality words: "good", "great", "amazing", "worth a look".** Every reader then expected the extension to judge quality, and trust dropped. "Find amazing videos from small channels" scored the lowest trust of all (readers took it as a search tool and as hype).
+- **"Took off" describes reach without promising quality.** Use it instead of quality words.
+- **"Small-channel" makes readers think only small channels get a 🔥.** About half of the badges land on channels with 100K+ subscribers, so the description says it: "Channels of any size can get a 🔥, and the biggest numbers often come from small channels."
+- **Examples are dated.** Channels grow: the 989-subscriber channel behind 🔥 89x showed 1.06K on 2026-12-08, so write "had" and "showed".
+- **New public copy goes through a blind reading test before it ships.**
 
 ---
 
