@@ -2,7 +2,7 @@
 
 English | [Português](README.pt-BR.md)
 
-> A browser extension that puts a 🔥 on YouTube videos with **more views than their channel has subscribers**. Among the videos you're already seeing, it shows which ones reached far beyond their channel: a video with 30K views on a 2K-subscriber channel gets 🔥 15x.
+> Don't miss the small-channel YouTube videos that took off. This browser extension puts a 🔥 on thumbnails when a video has **more views than its channel has subscribers**, and the number says how many times more (88K views on a 989-subscriber channel showed 🔥 89x).
 
 [**Get it on the Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
@@ -14,13 +14,15 @@ English | [Português](README.pt-BR.md)
 
 As you browse YouTube (home, search, recommendations, channels, playlists), a 🔥 badge appears on thumbnails where `views ÷ subscribers ≥ 1`. What that's good for:
 
-- **Small channels worth watching:** a high multiple means the video reached far beyond the channel's own subscribers, which a view count alone doesn't tell you.
-- **What worked on a channel:** on its Videos tab, the 🔥 marks the uploads that reached far beyond the usual audience.
-- **Outliers for creators:** topics, titles and thumbnails that broke out in your niche, right in the search results.
+- **Picking what to watch:** YouTube's video cards show views but not the channel's subscribers, so a small channel's hit looks like any other result. Channels of any size can get a 🔥, and the biggest numbers often come from small channels.
+- **Seeing what worked on a channel:** on its Videos tab, the 🔥 marks the uploads with more views than the channel has subscribers.
+- **Researching a niche:** if you make videos, search your topic and see which videos took off for their channel's size, right in the results.
+
+The number compares views with subscribers, so it says nothing about a video's quality.
 
 The color tells you how far the video went:
 
-- 🟡 **Yellow:** `1× to 2×`, a bit past the channel's audience
+- 🟡 **Yellow:** `1× to 2×`, more views than subscribers
 - 🟠 **Orange:** `2× to 5×`, well beyond the channel's subscribers
 - 🔴 **Red:** `5× or more`, an outlier for its channel
 
