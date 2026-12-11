@@ -2,7 +2,7 @@
 
 English | [Português](PRIVACY.pt-BR.md)
 
-_Last updated: December 4, 2026 (the cache is now also cleared after each update; the manual steps now include turning the extension off and on)_
+_Last updated: December 11, 2026 (the cache description now includes the video-to-channel entries, and the oEmbed and channel-page descriptions now match what the extension does)_
 
 This document describes how the **YT Video Viral** extension handles data. In short: **nothing is collected, and nothing is sent to servers of its own**.
 
@@ -14,8 +14,8 @@ This document describes how the **YT Video Viral** extension handles data. In sh
 
 During normal use, the extension makes requests **only** to the `https://www.youtube.com/` domain, specifically:
 
-- **YouTube's oEmbed endpoint** (`https://www.youtube.com/oembed?url=...`): used to find a video's channel when YouTube doesn't expose that link in the watch-page sidebar.
-- **The channel's public HTML page** (`https://www.youtube.com/@handle` or equivalent): used to read the subscriber count when YouTube doesn't provide it in the video card.
+- **YouTube's oEmbed endpoint** (`https://www.youtube.com/oembed?url=...`): used to find a video's channel when the video card has no link to it (for example, the recommendations next to the player).
+- **The channel's public HTML page** (`https://www.youtube.com/@handle` or equivalent): used to read the channel's subscriber count, which video cards don't show.
 
 These requests go from your own browser straight to YouTube. The channel page request is made **without sending cookies** (`credentials: 'omit'`), so it isn't tied to your YouTube session.
 
@@ -23,17 +23,18 @@ The extension does **not** talk to any other domain: no servers of the author, n
 
 ## Local storage
 
-The extension uses the browser's `chrome.storage.local` API to store **only** a cache of subscriber counts per channel, in this format:
+The extension uses the browser's `chrome.storage.local` API to store **only** a cache with two kinds of entries: the subscriber count of each channel, and, for video cards that have no link to their channel, which channel each video belongs to (the answer from oEmbed). The format is:
 
 ```json
 {
   "ytvv_channel_cache": {
-    "@channelName": { "subs": 12345, "fetchedAt": 1747584000000 }
+    "@channelName": { "subs": 12345, "fetchedAt": 1747584000000 },
+    "video:VIDEO_ID": { "subs": "https://www.youtube.com/@channelName", "fetchedAt": 1747584000000 }
   }
 }
 ```
 
-Each entry expires after **24 hours** (or after **1 hour** when the channel has no subscriber count available). The cache cuts down requests to channel pages and makes badges show up faster on later visits.
+Each entry expires after **24 hours** (or after **1 hour** when there was no answer to keep, such as a channel that hides its subscriber count). A video entry holds only the video's ID and its channel's link. The cache cuts down requests to channel pages and makes badges show up faster on later visits.
 
 This cache stays **only in your browser, on your device**, and is deleted:
 

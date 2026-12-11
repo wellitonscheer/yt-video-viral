@@ -2,7 +2,7 @@
 
 [English](PRIVACY.md) | Português
 
-_Última atualização: 4 de dezembro de 2026_
+_Última atualização: 11 de dezembro de 2026_
 
 Este documento descreve como a extensão **YT Video Viral** lida com dados. Em resumo: **nada é coletado, nada é enviado a servidores próprios**.
 
@@ -14,8 +14,8 @@ Este documento descreve como a extensão **YT Video Viral** lida com dados. Em r
 
 Durante o uso normal, a extensão realiza requisições **apenas** para o domínio `https://www.youtube.com/`, especificamente:
 
-- **Endpoint oEmbed do YouTube** (`https://www.youtube.com/oembed?url=...`): usado para resolver o canal de um vídeo quando o YouTube não expõe esse link no DOM da sidebar de watch.
-- **Página HTML pública do canal** (`https://www.youtube.com/@handle` ou equivalente): usada para extrair o número de inscritos quando o YouTube não disponibiliza esse dado no card do vídeo.
+- **Endpoint oEmbed do YouTube** (`https://www.youtube.com/oembed?url=...`): usado para descobrir o canal de um vídeo quando o card do vídeo não tem link para ele (por exemplo, nos recomendados ao lado do player).
+- **Página HTML pública do canal** (`https://www.youtube.com/@handle` ou equivalente): usada para ler o número de inscritos do canal, que os cards de vídeo não mostram.
 
 Essas requisições partem do seu próprio navegador, direto para o YouTube. A requisição da página do canal é feita **sem enviar cookies** (`credentials: 'omit'`), ou seja, sem vínculo com a sua sessão do YouTube.
 
@@ -23,17 +23,18 @@ A extensão **não** se comunica com nenhum outro domínio — nem servidores do
 
 ## Armazenamento local
 
-A extensão usa a API `chrome.storage.local` do navegador para armazenar **apenas** um cache de contagem de inscritos por canal, com o seguinte formato:
+A extensão usa a API `chrome.storage.local` do navegador para guardar **apenas** um cache com dois tipos de entrada: o número de inscritos de cada canal e, nos cards de vídeo que não têm link para o canal, de qual canal é cada vídeo (a resposta do oEmbed). O formato é:
 
 ```json
 {
   "ytvv_channel_cache": {
-    "@nomeDoCanal": { "subs": 12345, "fetchedAt": 1747584000000 }
+    "@nomeDoCanal": { "subs": 12345, "fetchedAt": 1747584000000 },
+    "video:ID_DO_VIDEO": { "subs": "https://www.youtube.com/@nomeDoCanal", "fetchedAt": 1747584000000 }
   }
 }
 ```
 
-Cada entrada expira após **24 horas** (ou após **1 hora**, quando o canal não tem contagem de inscritos disponível). O cache reduz o número de requisições à página do canal e acelera a renderização dos badges em visitas subsequentes.
+Cada entrada expira após **24 horas** (ou após **1 hora**, quando não houve resposta para guardar, como num canal que esconde os inscritos). Uma entrada de vídeo guarda só o ID do vídeo e o link do canal. O cache reduz o número de requisições à página do canal e acelera a renderização dos badges em visitas subsequentes.
 
 Todo esse cache fica **somente no seu navegador, no seu dispositivo**, e é apagado:
 

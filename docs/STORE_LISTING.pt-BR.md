@@ -43,7 +43,7 @@ COMO LER O BADGE
 
 ONDE FUNCIONA
 
-Página inicial, busca, vídeos relacionados, páginas de canal, playlists (inclusive "Assistir mais tarde" e "Vídeos curtidos"), Inscrições, Histórico e Gaming. Não aparece em Shorts, em lives nem na lista da playlist ao lado do player, porque o YouTube não mostra as visualizações ali.
+Página inicial, busca, vídeos relacionados, páginas de canal, playlists (inclusive "Assistir mais tarde" e "Vídeos curtidos"), Inscrições, Histórico e Gaming. Não aparece em Shorts. Lives e a lista da playlist ao lado do player ficam sem badge porque o YouTube não mostra as visualizações ali.
 
 PRIVACIDADE
 

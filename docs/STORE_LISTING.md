@@ -58,7 +58,7 @@ HOW TO READ THE BADGE
 
 WHERE IT WORKS
 
-Home, search, related videos, channel pages, playlists (including Watch Later and Liked videos), Subscriptions, History and Gaming. It doesn't show on Shorts, live streams or the playlist panel next to the player, because YouTube doesn't show view counts there.
+Home, search, related videos, channel pages, playlists (including Watch Later and Liked videos), Subscriptions, History and Gaming. It doesn't show on Shorts. Live streams and the playlist panel next to the player get no badge because YouTube doesn't show view counts there.
 
 PRIVATE BY DESIGN
 
@@ -158,7 +158,7 @@ The store shrinks screenshots to 640×400. That's why each one has a large capti
 | Icon | 128×128 | `icons/128.png` | comes from the package |
 | Screenshot 1 | 1280×800 | `screenshot-1.png` | "989 subscribers. 88K views." + 🔥 89x: search *new motorcycle rider mistakes*, card highlighted |
 | Screenshot 2 | 1280×800 | `screenshot-2.png` | "Next to the video you're watching": recommendations column, Carol of the Bells 🔥 176x (289 subscribers, 51K views) |
-| Screenshot 3 | 1280×800 | `screenshot-3.png` | "Small channels worth a look": 4 thumbnails from different niches, all under 3,200 subscribers |
+| Screenshot 3 | 1280×800 | `screenshot-3.png` | "Small channels that took off": 4 thumbnails from different niches, all under 3,200 subscribers (until 2026-12-11 the caption was "Small channels worth a look", which breaks the no-quality-words rule) |
 | Screenshot 4 | 1280×800 | `screenshot-4.png` | "Views ÷ subscribers = 🔥": the 3 colors with real examples (1.6x / 3.7x / 89x) and "no badge" |
 | Screenshot 5 | 1280×800 | `screenshot-5.png` | "Free and open source": no account, no API key, collects nothing, MIT |
 | Small promo tile | 440×280 | `promo-small-440x280.png` | icon + name + badges 1.7x / 3.2x / 22x |
