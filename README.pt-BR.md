@@ -81,7 +81,7 @@ Política completa: [`docs/PRIVACY.pt-BR.md`](docs/PRIVACY.pt-BR.md) (em inglês
 - Canais que ocultam contagem de inscritos retornam sem dado — sem badge.
 - A primeira visita a um canal novo precisa de um `fetch` da página dele (alguns segundos); visitas subsequentes usam cache.
 - Não funciona em YouTube Shorts.
-- Depois de atualizar a extensão, dê **F5** nas abas do YouTube que já estavam abertas: até recarregar, elas ficam sem badges.
+- Depois de instalar ou atualizar a extensão, dê **F5** nas abas do YouTube que já estavam abertas: até recarregar, elas ficam sem badges.
 
 ## Contribuir
 

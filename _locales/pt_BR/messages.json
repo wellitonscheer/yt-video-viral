@@ -4,7 +4,7 @@
     "description": "Nome da extensão (máx. 75 caracteres). Aparece na Chrome Web Store e em chrome://extensions."
   },
   "extDescription": {
-    "message": "Não perca os vídeos de canais pequenos que fizeram sucesso. Um 🔥 na thumb mostra quantas vezes as views superam os inscritos.",
+    "message": "Não perca os vídeos de canais pequenos que fizeram sucesso. Um selo na thumb mostra quantas vezes as views superam os inscritos.",
     "description": "Resumo (máx. 132 caracteres). Aparece abaixo do nome nos cartões de busca e de categoria da Chrome Web Store, como primeira linha do Overview na página do item, como meta/og description da página e em chrome://extensions. Comece pelo que a pessoa ganha (docs/STORE_LISTING.md)."
   }
 }

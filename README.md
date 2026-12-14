@@ -79,7 +79,7 @@ Full policy: [`docs/PRIVACY.md`](docs/PRIVACY.md).
 - Parsing relies on YouTube's current HTML in **English or Portuguese**; other languages aren't recognized yet. A YouTube redesign can break the subscriber extraction until an update ships.
 - Channels that hide their subscriber count get no badge.
 - The first visit to a channel needs one fetch of its page, which takes a few seconds. After that the cache answers.
-- After the extension updates, press **F5** on YouTube tabs that were already open. Until they reload, they show no badges.
+- After you install or update the extension, press **F5** on YouTube tabs that were already open. Until they reload, they show no badges.
 
 ## Contributing
 
