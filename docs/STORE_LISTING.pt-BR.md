@@ -11,9 +11,9 @@
 ## Nome e resumo (de `_locales/pt_BR/messages.json`)
 
 - **Nome:** `YT Video Viral: views contra inscritos no YouTube` (49/75)
-- **Resumo:** `Não perca os vídeos de canais pequenos que fizeram sucesso. Um 🔥 na thumb mostra quantas vezes as views superam os inscritos.` (126/132)
+- **Resumo:** `Não perca os vídeos de canais pequenos que fizeram sucesso. Um selo na thumb mostra quantas vezes as views superam os inscritos.` (128/132)
 
-Desde a v0.2.3 (08/12/2026). Os motivos estão em "Lead with what the reader gets", no [`STORE_LISTING.md`](STORE_LISTING.md). Antes, de v0.2.1 a v0.2.2, era "vídeos que superam o canal"; no teste cego os leitores perguntaram "superam em quê?".
+Nome desde a v0.2.3 (08/12/2026); resumo sem emoji desde a v0.2.5. Os motivos estão em "Lead with what the reader gets" e "Say why, in plain words", no [`STORE_LISTING.md`](STORE_LISTING.md). Antes, de v0.2.1 a v0.2.2, era "vídeos que superam o canal"; no teste cego os leitores perguntaram "superam em quê?".
 
 Os dois só mudam com um pacote novo.
 
@@ -24,44 +24,25 @@ Os dois só mudam com um pacote novo.
 Texto puro: a loja não renderiza Markdown. Copiar o bloco inteiro.
 
 ```
-Os cards de vídeo do YouTube mostram as visualizações, mas não quantos inscritos o canal tem. Um vídeo com 88 mil visualizações parece igual aos outros resultados, mesmo quando o canal tinha só 989 inscritos.
+Veja quais canais pequenos têm um vídeo popular e acompanhe enquanto eles ainda são pequenos.
 
-O YT Video Viral compara os dois números para você. Quando um vídeo tem mais visualizações do que o canal tem inscritos, ele ganha um 🔥 e o múltiplo. Aquele resultado de busca mostrou 🔥 89x. Nos recomendados, um tutorial de piano com 51 mil visualizações, de um canal com 289 inscritos, mostrou 🔥 176x.
+Por exemplo, um canal tinha 289 inscritos e um tutorial de piano com 51 mil visualizações. Junto da thumb, o YouTube mostra os 51 mil, mas não os 289, então o vídeo parece igual aos outros e é fácil passar direto. Com a extensão, a thumb também mostra 176x, porque o vídeo tem 176 vezes mais visualizações do que o canal tem inscritos.
 
-PARA QUE SERVE
+Se você cria vídeos, também dá para abrir a aba Vídeos de um canal, ou pesquisar o seu tema, e ver quais vídeos tiveram mais visualizações do que o canal tem inscritos.
 
-• Escolher o que assistir. Canais de qualquer tamanho podem ganhar um 🔥, e os números mais altos costumam vir de canais pequenos, em que o vídeo teve muitas vezes mais visualizações do que o canal tem inscritos.
-• Ver o que deu certo num canal. Na aba Vídeos de um canal, o 🔥 marca os vídeos com mais visualizações do que o canal tem inscritos.
-• Pesquisar um nicho. Se você cria vídeos, pesquise o seu tema e veja quais vídeos fizeram sucesso para o tamanho do canal, direto nos resultados.
+O número aparece em canais grandes também. Ele é amarelo a partir de 1x, laranja a partir de 2x e vermelho a partir de 5x. Não diz se o vídeo é bom, e canais de música e compilações longas costumam ter números altos.
 
-COMO LER O BADGE
+É grátis e não precisa de conta. Funciona na página inicial, na busca, nos recomendados, nas páginas de canal e de playlist, em Inscrições, Histórico e Gaming, mas não em Shorts nem em lives.
 
-• 🟡 1x a 2x: mais visualizações do que inscritos
-• 🟠 2x a 5x: bem além dos inscritos do canal
-• 🔴 5x ou mais: fora da curva para o canal
-• Sem badge: menos visualizações do que inscritos
+Se nenhum número aparecer nas thumbs:
+- Recarregue (F5) as abas do YouTube que já estavam abertas quando você instalou ou atualizou a extensão.
+- Confira o idioma do YouTube. A extensão funciona em português e inglês.
+- Alguns vídeos ficam sem número: os que têm menos visualizações do que o canal tem inscritos e os de canais que escondem os inscritos.
 
-ONDE FUNCIONA
-
-Página inicial, busca, vídeos relacionados, páginas de canal, playlists (inclusive "Assistir mais tarde" e "Vídeos curtidos"), Inscrições, Histórico e Gaming. Não aparece em Shorts. Lives e a lista da playlist ao lado do player ficam sem badge porque o YouTube não mostra as visualizações ali.
-
-PRIVACIDADE
-
-• Sem conta, sem chave de API, nada para configurar.
-• Não coleta nada: sem analytics, sem rastreamento, sem servidores próprios.
-• Só conversa com o youtube.com, a partir do seu navegador, para ler o número público de inscritos de cada canal.
-• O número de inscritos fica guardado no seu aparelho por 24 horas.
+O Chrome pede acesso ao youtube.com porque a extensão lê as visualizações na página e o número público de inscritos de cada canal. Ela não se conecta a nenhum outro site, não coleta nada e guarda esses números no seu aparelho por 24 horas.
 Política de privacidade: https://wellitonscheer.github.io/yt-video-viral/PRIVACY
 
-BOM SABER
-
-• Funciona com o YouTube em português ou inglês.
-• Canais que escondem o número de inscritos não recebem badge.
-• O número compara visualizações com inscritos, então não diz nada sobre a qualidade do vídeo. Canais de música ("Topic", VEVO) e compilações longas costumam ter números altos.
-• Depois que a extensão atualiza, dê F5 nas abas do YouTube que já estavam abertas.
-
-GRÁTIS E OPEN SOURCE (MIT)
-https://github.com/wellitonscheer/yt-video-viral
+O código é aberto (MIT): https://github.com/wellitonscheer/yt-video-viral
 Bugs e sugestões: https://github.com/wellitonscheer/yt-video-viral/issues
 ```
 

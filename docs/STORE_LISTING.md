@@ -22,9 +22,10 @@
 Current texts (`en`):
 
 - **Name:** `YT Video Viral: Spot YouTube Outliers (Views vs. Subscribers)` (61/75)
-- **Summary:** `Don't miss the small-channel videos that took off. A 🔥 on YouTube thumbnails shows when views exceed subscribers, and by how much.` (131/132)
+- **Summary:** `Don't miss the small-channel videos that took off. A badge on YouTube thumbnails shows when views beat subscribers, and by how much.` (132/132)
 
-Since v0.2.4 (2026-12-14). The reasons are in "Lead with what the reader gets", below. **Keep the word "YouTube" in the English name and summary:** store search seems to weigh it (see v0.2.3). History:
+Name since v0.2.4 (2026-12-14), summary since v0.2.5. The reasons are in "Lead with what the reader gets", below. **Keep the word "YouTube" in the English name and summary:** store search seems to weigh it (see v0.2.3). History:
+- v0.2.4: the summary said "A 🔥 on YouTube thumbnails shows when views exceed subscribers…". v0.2.5 dropped the emoji ("beat" instead of "exceed" only because of the 132-character limit).
 - v0.2.3: "Spot Outlier Videos (Views vs. Subscribers)", and "A 🔥 on the thumbnail shows when…" in the summary. Neither text had the word "YouTube". On 2026-12-14 the item ranked 13th in store search for "outlier videos" but 44th of 49 for "youtube outlier", where it was the only result without "YouTube" in its name or summary. "Spot YouTube Outlier Videos" was tested too and scored the lowest trust (it repeats "Video" and reads like keywords).
 - v0.2.1 to v0.2.2: "Spot Outlier Videos on YouTube", with a summary that only described the mechanism ("A 🔥 badge on YouTube thumbnails shows when…"). In blind reading tests that name scored the lowest clarity ("Outlier" alone reads as statistics jargon), and the summary scored the lowest interest.
 - v0.1.0 to v0.2.0: "Find Hidden Gems on YouTube". Dropped because the badge marks videos YouTube is already showing; it doesn't find hidden ones.
@@ -40,44 +41,25 @@ Since v0.2.4 (2026-12-14). The reasons are in "Lead with what the reader gets", 
 Plain text; the store doesn't render Markdown. Copy the whole block.
 
 ```
-YouTube's video cards show views but not how many subscribers the channel has. A video with 88K views looks like any other result, even when its channel had only 989 subscribers.
+See which small channels have a popular video, and follow them while they're still small.
 
-YT Video Viral compares the two for you. A video with more views than its channel has subscribers gets a 🔥 and the multiple. That search result showed 🔥 89x. In the recommendations, a piano tutorial with 51K views from a 289-subscriber channel showed 🔥 176x.
+For example, one channel had 289 subscribers and a piano tutorial with 51K views. Next to the thumbnail, YouTube shows the 51K but not the 289, so the video looks like any other and it's easy to scroll past. With the extension, the thumbnail also shows 176x, because the video has 176 times more views than the channel has subscribers.
 
-WHAT IT'S GOOD FOR
+If you make videos, you can also open a channel's Videos tab, or search for your topic, and see which videos got more views than the channel has subscribers.
 
-• Picking what to watch. Channels of any size can get a 🔥, and the biggest numbers often come from small channels, where a video got many times more views than the channel has subscribers.
-• Seeing what worked on a channel. On a channel's Videos tab, the 🔥 marks the uploads with more views than the channel has subscribers.
-• Researching a niche. If you make videos, search your topic and see which videos took off for their channel's size, right in the results.
+The number shows up on big channels too. It's yellow from 1x, orange from 2x and red from 5x. It doesn't tell you if the video is good, and music channels and long compilations often get high numbers.
 
-HOW TO READ THE BADGE
+It's free and you don't need an account. It works on the home page, search, recommendations, channel and playlist pages, Subscriptions, History and Gaming, but not on Shorts or live streams.
 
-• 🟡 1x–2x: more views than subscribers
-• 🟠 2x–5x: well beyond the channel's subscribers
-• 🔴 5x or more: an outlier for its channel
-• No badge: fewer views than subscribers
+If you don't see any numbers on the thumbnails:
+- Reload the YouTube tabs that were already open when you installed or updated the extension.
+- Check YouTube's language. The extension works in English and Portuguese.
+- Some videos don't get one: the ones with fewer views than subscribers, and the ones from channels that hide their subscriber count.
 
-WHERE IT WORKS
-
-Home, search, related videos, channel pages, playlists (including Watch Later and Liked videos), Subscriptions, History and Gaming. It doesn't show on Shorts. Live streams and the playlist panel next to the player get no badge because YouTube doesn't show view counts there.
-
-PRIVATE BY DESIGN
-
-• No account, no API key, nothing to set up.
-• Collects nothing: no analytics, no tracking, no servers of our own.
-• It only talks to youtube.com, from your browser, to read each channel's public subscriber count.
-• Subscriber counts are cached on your device for 24 hours.
+Chrome asks for access to youtube.com because the extension reads the views on the page and each channel's public subscriber count. It doesn't connect to any other site, collects nothing, and keeps the counts on your device for 24 hours.
 Privacy policy: https://wellitonscheer.github.io/yt-video-viral/PRIVACY
 
-GOOD TO KNOW
-
-• Works with YouTube in English or Portuguese.
-• Channels that hide their subscriber count don't get a badge.
-• The number compares views with subscribers, so it says nothing about a video's quality. Music channels ("Topic", VEVO) and long compilations often run high.
-• After the extension updates, reload YouTube tabs that were already open.
-
-FREE AND OPEN SOURCE (MIT)
-https://github.com/wellitonscheer/yt-video-viral
+The code is open source (MIT): https://github.com/wellitonscheer/yt-video-viral
 Bugs and ideas: https://github.com/wellitonscheer/yt-video-viral/issues
 ```
 
@@ -102,9 +84,19 @@ Rules, from blind reading tests of ~40 candidate lines (simulated readers, 2 to 
 - **"Don't miss" works.** "Don't miss the small-channel videos that took off" scored the highest interest of all lines tested, and no reader took it as a search tool.
 - **No quality words: "good", "great", "amazing", "worth a look".** Every reader then expected the extension to judge quality, and trust dropped. "Find amazing videos from small channels" scored the lowest trust of all (readers took it as a search tool and as hype).
 - **"Took off" describes reach without promising quality.** Use it instead of quality words.
-- **"Small-channel" makes readers think only small channels get a 🔥.** About half of the badges land on channels with 100K+ subscribers, so the description says it: "Channels of any size can get a 🔥, and the biggest numbers often come from small channels."
+- **"Small-channel" makes readers think only small channels get a 🔥.** About half of the badges land on channels with 100K+ subscribers, so the description says it: "The number shows up on big channels too."
 - **Examples are dated.** Channels grow: the 989-subscriber channel behind 🔥 89x showed 1.06K on 2026-12-08, so write "had" and "showed".
 - **New public copy goes through a blind reading test before it ships.**
+
+### Say why, in plain words (2026-12-14)
+
+Rules for the description, since v0.2.5:
+
+- **Open with why someone would want it,** in one direct sentence: what they see and what it's good for ("…and follow them while they're still small"). Saying only what the extension does leaves the reader asking "why would I want to know that?".
+- **Then one real example,** with both numbers (51K views, 289 subscribers). It was the opening that test readers most wanted to keep reading.
+- **Ordinary words.** No brochure tone, and no staged conversation ("You know the feeling of…").
+- **Plain layout:** short paragraphs and one short list. No emoji, no ALL-CAPS headings, no slogans such as "Private by design". Google's [listing guide](https://developer.chrome.com/docs/webstore/best-listing) asks for an overview paragraph and a short list, without "symbols that commonly distract the user".
+- **Say what to do when nothing shows up.** "It doesn't work" is the most common complaint in reviews of similar extensions, and YouTube tabs opened before the install show no badge until they reload.
 
 ---
 
