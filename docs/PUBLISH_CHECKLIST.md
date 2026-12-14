@@ -206,6 +206,8 @@ Average review time: 1 to 7 business days. A new account's first submission may 
    - screenshots, tile and marquee: in `docs/store/`.
 
    Name and summary come from `_locales/*/messages.json` and only change with the package.
+
+   If the opening or the tone changed, bring the GitHub texts in line too: `README.md`, `README.pt-BR.md`, `docs/index.md` (the Pages site) and the repository's About (`gh repo edit --description`).
 7. Submit for review.
 8. Create the GitHub Release with `gh release create v0.2.0 ... yt-video-viral-v0.2.0.zip`.
 9. Once published, check the public page (name, summary, version). There is no Featured badge to request anymore: the program was discontinued in 2026 and the rating is now the store's quality signal.
