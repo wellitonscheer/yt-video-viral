@@ -21,10 +21,11 @@
 
 Current texts (`en`):
 
-- **Name:** `YT Video Viral: Spot Outlier Videos (Views vs. Subscribers)` (59/75)
-- **Summary:** `Don't miss the small-channel videos that took off. A 🔥 on the thumbnail shows when views exceed subscribers, and by how much.` (126/132)
+- **Name:** `YT Video Viral: Spot YouTube Outliers (Views vs. Subscribers)` (61/75)
+- **Summary:** `Don't miss the small-channel videos that took off. A 🔥 on YouTube thumbnails shows when views exceed subscribers, and by how much.` (131/132)
 
-Since v0.2.3 (2026-12-08). The reasons are in "Lead with what the reader gets", below. History:
+Since v0.2.4 (2026-12-14). The reasons are in "Lead with what the reader gets", below. **Keep the word "YouTube" in the English name and summary:** store search seems to weigh it (see v0.2.3). History:
+- v0.2.3: "Spot Outlier Videos (Views vs. Subscribers)", and "A 🔥 on the thumbnail shows when…" in the summary. Neither text had the word "YouTube". On 2026-12-14 the item ranked 13th in store search for "outlier videos" but 44th of 49 for "youtube outlier", where it was the only result without "YouTube" in its name or summary. "Spot YouTube Outlier Videos" was tested too and scored the lowest trust (it repeats "Video" and reads like keywords).
 - v0.2.1 to v0.2.2: "Spot Outlier Videos on YouTube", with a summary that only described the mechanism ("A 🔥 badge on YouTube thumbnails shows when…"). In blind reading tests that name scored the lowest clarity ("Outlier" alone reads as statistics jargon), and the summary scored the lowest interest.
 - v0.1.0 to v0.2.0: "Find Hidden Gems on YouTube". Dropped because the badge marks videos YouTube is already showing; it doesn't find hidden ones.
 
