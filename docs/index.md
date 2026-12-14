@@ -4,13 +4,15 @@ title: YT Video Viral
 
 # YT Video Viral
 
-Don't miss the small-channel YouTube videos that took off. YT Video Viral is a Chrome extension that puts a 🔥 on thumbnails when a video has more views than its channel has subscribers. A video with 88K views on a 989-subscriber channel showed 🔥 89x.
+See which small channels have a popular video, and follow them while they're still small.
 
-![YT Video Viral demo: 🔥 badges on YouTube thumbnails](demo.gif)
+For example, one channel had 989 subscribers and a video with 88K views. Next to the thumbnail, YouTube shows the 88K but not the 989, so the video looks like any other. With YT Video Viral, a free browser extension, the thumbnail also shows 89x, because the video has 89 times more views than the channel has subscribers.
+
+![YT Video Viral demo: numbers on YouTube thumbnails](demo.gif)
 
 - [Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 - [Demo video (28 s)](https://youtu.be/qM3x2G6szOE)
 - [Source code on GitHub (MIT)](https://github.com/wellitonscheer/yt-video-viral)
 - [Privacy policy](PRIVACY) ([Português](PRIVACY.pt-BR))
 
-It's free, needs no account or API key, and collects nothing.
+It's free, you don't need an account, and it collects nothing.

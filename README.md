@@ -2,31 +2,23 @@
 
 English | [Português](README.pt-BR.md)
 
-> Don't miss the small-channel YouTube videos that took off. This browser extension puts a 🔥 on thumbnails when a video has **more views than its channel has subscribers**, and the number says how many times more (88K views on a 989-subscriber channel showed 🔥 89x).
+See which small channels have a popular video, and follow them while they're still small.
+
+For example, one channel had 989 subscribers and a video with 88K views. Next to the thumbnail, YouTube shows the 88K but not the 989, so the video looks like any other. With YT Video Viral, a free browser extension, the thumbnail also shows 89x, because the video has 89 times more views than the channel has subscribers.
 
 [**Get it on the Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
-![Demo: 🔥 89x on a YouTube search result (88K views on a 989-subscriber channel), then 🔥 badges showing up in the recommendations next to a video](docs/demo.gif)
+![Demo: 89x on the thumbnail of a YouTube search result (88K views on a 989-subscriber channel), then numbers showing up on the recommendations next to a video](docs/demo.gif)
 
 [Demo video (28 s) on YouTube](https://youtu.be/qM3x2G6szOE)
 
 ## What it does
 
-As you browse YouTube (home, search, recommendations, channels, playlists), a 🔥 badge appears on thumbnails where `views ÷ subscribers ≥ 1`. What that's good for:
+As you browse YouTube, a number appears on the thumbnails of videos that have more views than their channel has subscribers. It shows up on big channels too, and it doesn't tell you if the video is good.
 
-- **Picking what to watch:** YouTube's video cards show views but not the channel's subscribers, so a small channel's hit looks like any other result. Channels of any size can get a 🔥, and the biggest numbers often come from small channels.
-- **Seeing what worked on a channel:** on its Videos tab, the 🔥 marks the uploads with more views than the channel has subscribers.
-- **Researching a niche:** if you make videos, search your topic and see which videos took off for their channel's size, right in the results.
+If you make videos, you can also open a channel's Videos tab, or search for your topic, and see which videos got more views than the channel has subscribers.
 
-The number compares views with subscribers, so it says nothing about a video's quality.
-
-The color tells you how far the video went:
-
-- 🟡 **Yellow:** `1× to 2×`, more views than subscribers
-- 🟠 **Orange:** `2× to 5×`, well beyond the channel's subscribers
-- 🔴 **Red:** `5× or more`, an outlier for its channel
-
-The number is the rounded multiple: `🔥 3.2x`, or `🔥 3,2x` when YouTube is in Portuguese.
+The number is yellow from 1x, orange from 2x and red from 5x. It's rounded, and it follows YouTube's language: `3.2x` in English, `3,2x` in Portuguese.
 
 ## Install
 
@@ -52,25 +44,28 @@ Then go to `chrome://extensions/`, turn on **Developer mode**, click **Load unpa
 
 ## How it works
 
-The extension watches YouTube's page with a `MutationObserver` and reads each video card's link, channel link and view count. A service worker fetches the channel's public page to get its subscriber count, and caches it locally for 24 hours. When `views ÷ subscribers` crosses the threshold, the badge is drawn on the thumbnail.
+The extension watches YouTube's page with a `MutationObserver` and reads each video card's link, channel link and view count. A service worker fetches the channel's public page to get its subscriber count, and caches it locally for 24 hours. When a video has at least as many views as the channel has subscribers, the number is drawn on the thumbnail.
 
 ## Where it works
 
-- ✅ YouTube home (`/`)
-- ✅ Search results (`/results`)
-- ✅ Recommendations on the watch page (`/watch`), including below a playlist or mix
-- ✅ Channel pages (Home, Videos and Live tabs, and search inside a channel)
-- ✅ Playlists (`/playlist`), including Watch Later and Liked videos
-- ✅ Subscriptions, History, "You" and Gaming
-- ❌ Shorts
-- ❌ The playlist/mix panel on `/watch` (YouTube doesn't show view counts there) and the video that's playing
-- ❌ Live streams and premieres (no view count), and Mix/playlist cards
+It works on:
+
+- the home page and search results
+- the recommendations next to a video, including below a playlist or mix
+- channel pages (Home, Videos and Live tabs, and search inside a channel)
+- playlists, including Watch Later and Liked videos
+- Subscriptions, History, "You" and Gaming
+
+It doesn't work on:
+
+- Shorts
+- live streams and premieres, which have no view count
+- the playlist panel next to a video, where YouTube doesn't show views
+- the video that's playing, and Mix or playlist cards
 
 ## Privacy
 
-- **Nothing is collected.** There's no server behind the extension, and it has no analytics or tracking.
-- Its only network requests go to `https://www.youtube.com/`: YouTube's oEmbed endpoint and the channel's public page. They leave from your browser, the same as when you browse.
-- The subscriber count of each channel is cached in your browser's `chrome.storage.local`. Entries expire after 24 hours (1 hour when a channel hides its count) and are deleted when you uninstall.
+The extension collects nothing. It only connects to youtube.com, to find a video's channel and read the channel's public subscriber count. It keeps the answers in your browser, where they expire after 24 hours and are deleted when you uninstall.
 
 Full policy: [`docs/PRIVACY.md`](docs/PRIVACY.md).
 
