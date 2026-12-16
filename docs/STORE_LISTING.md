@@ -33,6 +33,7 @@ Name and summary since v0.2.5 (2026-12-14). The reasons are in "Lead with what t
 **Other fields:**
 - **Category:** Tools (Productivity)
 - **Languages:** English (default) + Portuguese (Brazil)
+- **Additional metrics:** Google Analytics 4 is on for the store page since 2026-12-16 (Store listing → Additional metrics). It counts visits and installs per `utm_campaign` on that page only; the extension itself has no analytics.
 
 ---
 

@@ -1,0 +1,405 @@
+@font-face {
+  font-family: Anton;
+  src: url(anton.woff2) format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url(roboto.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ember: #120905;
+  --text: #f6efe9;
+  --muted: #b9a99e;
+  --ring: #ffb347;
+  --youtube: #0f0f0f;
+  --page: min(100% - 2.5rem, 72rem);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ember);
+  color: var(--text);
+  font: 400 1.125rem/1.6 Roboto, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 13em;
+  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Top */
+
+.top,
+.hero,
+.demo,
+.notes,
+.foot {
+  width: var(--page);
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.hero {
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.25rem);
+}
+
+.lead {
+  max-width: 37em;
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+}
+
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.25rem;
+  margin-top: 1.75rem;
+  color: var(--muted);
+}
+
+.button {
+  padding: 0.85rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--text);
+  color: var(--ember);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #fff;
+}
+
+.on-phone {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .on-phone {
+    display: block;
+    flex-basis: 100%;
+  }
+}
+
+/* Demo: a piece of YouTube with a switch */
+
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.demo-note {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.switch {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 1.75rem/1.2 Anton, Impact, sans-serif;
+  cursor: pointer;
+}
+
+.js .switch {
+  display: flex;
+}
+
+.track {
+  width: 4rem;
+  height: 2.25rem;
+  padding: 0.25rem;
+  border-radius: 2.25rem;
+  background: #5a4a40;
+  transition: background-color 0.2s;
+}
+
+.knob {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform 0.2s;
+}
+
+.is-on .track {
+  background: #d62800;
+}
+
+.is-on .knob {
+  transform: translateX(1.75rem);
+}
+
+.state-on,
+.js .demo.is-on .state-off {
+  display: none;
+}
+
+.js .demo.is-on .state-on {
+  display: inline;
+}
+
+.videos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--youtube);
+  list-style: none;
+}
+
+.video {
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.video:disabled {
+  cursor: default;
+}
+
+.video img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Same look as src/content/badge.css, scaled up a little. */
+.badge {
+  display: inline-block;
+  padding: 0.25em 0.6em;
+  border-radius: 1em;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+
+.badge--low {
+  background: linear-gradient(135deg, #f0b400, #f08c00);
+}
+
+.badge--mid {
+  background: linear-gradient(135deg, #f05a00, #d62800);
+}
+
+.badge--high {
+  background: linear-gradient(135deg, #d62800, #8a0000);
+}
+
+.video .badge {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  right: 6px;
+  transition: opacity 0.15s, transform 0.25s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.js .demo:not(.is-on) .badge {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.js .demo.is-on .badge {
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+/* The numbers behind the badge, over the thumbnail (376 x 211 in the capture). */
+.math {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  align-content: center;
+  aspect-ratio: 376 / 211;
+  padding: 0 6cqw;
+  border-radius: 12px;
+  background: rgb(18 9 5 / 0.96);
+  box-shadow: inset 0 0 0 3px var(--ring);
+  font: 400 clamp(1.25rem, 8.5cqw, 2rem) / 1.25 Anton, Impact, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.math small {
+  margin-top: 0.35rem;
+  color: var(--ring);
+  font: 500 clamp(0.95rem, 4.6cqw, 1.125rem) / 1.35 Roboto, Arial, sans-serif;
+}
+
+.video[aria-pressed="true"] .math {
+  opacity: 1;
+  visibility: visible;
+}
+
+.js .demo:not(.is-on) .math {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Notes */
+
+.notes {
+  display: grid;
+  gap: 2.75rem;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: 18.5rem minmax(0, 38em);
+  gap: 0.5rem 2.5rem;
+}
+
+.note p + p,
+.note .scale {
+  margin-top: 0.75rem;
+}
+
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.poster {
+  display: block;
+  max-width: 30rem;
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.6rem;
+  border-radius: 12px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  padding-block: 1.75rem 2.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.foot p {
+  flex-basis: 100%;
+}
+
+@media (max-width: 56rem) {
+  .videos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .note {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* One column: keep the example, one more badge and one video without it. */
+@media (max-width: 36rem) {
+  .videos {
+    grid-template-columns: 1fr;
+    padding: 0.75rem;
+  }
+
+  .videos > .wide-only {
+    display: none;
+  }
+
+  .videos > .example {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

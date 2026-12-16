@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT Video Viral: see which small channels have a popular video</title>
+<meta name="description" content="See which small channels have a popular video, and follow them while they're still small. A free Chrome extension for YouTube.">
+<meta name="theme-color" content="#120905">
+<link rel="canonical" href="https://wellitonscheer.github.io/yt-video-viral/">
+<link rel="alternate" hreflang="en" href="https://wellitonscheer.github.io/yt-video-viral/">
+<link rel="alternate" hreflang="pt-BR" href="https://wellitonscheer.github.io/yt-video-viral/pt-BR">
+<link rel="alternate" hreflang="x-default" href="https://wellitonscheer.github.io/yt-video-viral/">
+<link rel="icon" type="image/png" href="assets/icon-128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YT Video Viral">
+<meta property="og:url" content="https://wellitonscheer.github.io/yt-video-viral/">
+<meta property="og:title" content="See which small channels have a popular video">
+<meta property="og:description" content="And follow them while they're still small. YT Video Viral is a free Chrome extension for YouTube.">
+<meta property="og:image" content="https://wellitonscheer.github.io/yt-video-viral/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Small channel. Popular video. A YouTube thumbnail with 246x on it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <span class="brand"><img src="assets/icon-128.png" width="32" height="32" alt=""> YT Video Viral</span>
+  <a href="https://github.com/wellitonscheer/yt-video-viral">GitHub</a>
+</header>
+
+<main>
+<section class="hero">
+  <h1>See which small channels have a popular video</h1>
+  <p class="lead">And follow them while they're still small. YT Video Viral is a free Chrome extension. On YouTube thumbnails, it shows how many times more views a video has than its channel has subscribers.</p>
+  <div class="get">
+    <a class="button" href="https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim?utm_source=site">Add the extension to Chrome</a>
+    <p>Free. No account needed. It only connects to youtube.com.</p>
+    <p class="on-phone">On your phone, tap Add to Desktop in the store. The extension installs on your computer if you're signed in to Chrome.</p>
+  </div>
+</section>
+
+<section class="demo" aria-label="Demo">
+  <div class="demo-bar">
+    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Extension">
+      <span class="track"><span class="knob"></span></span>
+      <span>Extension <span class="state-on">on</span><span class="state-off">off</span></span>
+    </button>
+    <p class="demo-note">Videos from a real YouTube home page, captured on December 16, 2026. Select one to see its numbers.</p>
+  </div>
+  <ul class="videos">
+    <li>
+      <button class="video" type="button" aria-pressed="false">
+        <img src="assets/video-1.webp" width="752" height="578" alt="My fastest dragon kill ever, by Feinberg Sucks">
+        <span class="math"><span>38K views</span><span>171K subscribers</span><small>Fewer views than subscribers, so it gets no number</small></span>
+      </button>
+    </li>
+    <li class="wide-only">
+      <button class="video" type="button" aria-pressed="false">
+        <img src="assets/video-2.webp" width="752" height="578" alt="Minecraft Beaten in 10 Seconds - Any% TAS, by Eliotex">
+        <span class="badge badge--high" style="--i:0">🔥 5.8x</span>
+        <span class="math"><span>175K views</span><span>30.1K subscribers</span><small>5.8 times more views than subscribers</small></span>
+      </button>
+    </li>
+    <li class="wide-only">
+      <button class="video" type="button" aria-pressed="false">
+        <img src="assets/video-3.webp" width="752" height="578" alt="Who Wins Infinite Connect 4?, by Another Roof">
+        <span class="badge badge--mid" style="--i:1">🔥 2.1x</span>
+        <span class="math"><span>171K views</span><span>80.3K subscribers</span><small>2.1 times more views than subscribers</small></span>
+      </button>
+    </li>
+    <li>
+      <button class="video" type="button" aria-pressed="false">
+        <img src="assets/video-4.webp" width="752" height="578" alt="Why Chihiro Chose None of the Pigs, by Loose Threads">
+        <span class="badge badge--high" style="--i:2">🔥 61x</span>
+        <span class="math"><span>897K views</span><span>14.6K subscribers</span><small>61 times more views than subscribers</small></span>
+      </button>
+    </li>
+    <li class="example">
+      <button class="video" type="button" aria-pressed="true">
+        <img src="assets/video-5.webp" width="752" height="578" alt="He Got So Good at Excel That He Lost in 10 Minutes, by DaKoroC">
+        <span class="badge badge--high" style="--i:3">🔥 246x</span>
+        <span class="math"><span>188K views</span><span>765 subscribers</span><small>246 times more views than subscribers</small></span>
+      </button>
+    </li>
+    <li class="wide-only">
+      <button class="video" type="button" aria-pressed="false">
+        <img src="assets/video-6.webp" width="752" height="578" alt="I Accidentally Started a Missile Factory, by Blytical">
+        <span class="badge badge--mid" style="--i:4">🔥 4.2x</span>
+        <span class="math"><span>161K views</span><span>38.3K subscribers</span><small>4.2 times more views than subscribers</small></span>
+      </button>
+    </li>
+  </ul>
+</section>
+
+<div class="notes">
+  <section class="note">
+    <h2>What the number means</h2>
+    <div>
+      <p>It's the video's views divided by the channel's subscribers.</p>
+      <ul class="scale">
+        <li><span class="badge badge--low">🔥 1.3x</span> yellow from 1x</li>
+        <li><span class="badge badge--mid">🔥 4.2x</span> orange from 2x</li>
+        <li><span class="badge badge--high">🔥 61x</span> red from 5x</li>
+      </ul>
+      <p>Videos with fewer views than subscribers don't get a number. Big channels can get one too, and it doesn't tell you if the video is good.</p>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>If you make videos</h2>
+    <p>Open a channel's Videos tab, or search for your topic, and see which videos got more views than the channel has subscribers.</p>
+  </section>
+
+  <section class="note">
+    <h2>Privacy</h2>
+    <p>The extension only connects to youtube.com, to read each channel's public subscriber count. It keeps the counts on your device for 24 hours and collects nothing. Read the <a href="PRIVACY">privacy policy</a> or the <a href="https://github.com/wellitonscheer/yt-video-viral">source code</a>.</p>
+  </section>
+
+  <section class="note">
+    <h2>After you install</h2>
+    <p>Reload the YouTube tabs that were already open. YouTube needs to be in English or Portuguese.</p>
+  </section>
+
+  <section class="note">
+    <h2>Demo video</h2>
+    <a class="poster" href="https://youtu.be/SYdtLswPCwk">
+      <img src="assets/demo-poster.webp" width="800" height="450" loading="lazy" alt="">
+      Watch the demo (28 s)
+    </a>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <a href="https://github.com/wellitonscheer/yt-video-viral/issues">Report a bug</a>
+  <a href="PRIVACY">Privacy policy</a>
+  <a href="pt-BR" hreflang="pt-BR" lang="pt-BR">Português</a>
+  <p>Made by Welliton Scheer. Not affiliated with YouTube or Google.</p>
+</footer>
+
+</body>
+</html>
