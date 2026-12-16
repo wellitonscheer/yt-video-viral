@@ -156,7 +156,7 @@ The store shrinks screenshots to 640×400. That's why each one has a large capti
 | Screenshot 5 | 1280×800 | `screenshot-5.png` | "Free and open source": no account, no API key, collects nothing, MIT |
 | Small promo tile | 440×280 | `promo-small-440x280.png` | icon + name + badges 1.7x / 3.2x / 22x |
 | Marquee | 1400×560 | `marquee-1400x560.png` | icon + name + "Spot outlier videos on YouTube" + badges |
-| Promo video | YouTube | — | https://youtu.be/qM3x2G6szOE (28 s, with music and sound effects; `docs/demo.gif` is cut from it, without sound) |
+| Promo video | YouTube | — | https://youtu.be/SYdtLswPCwk (28 s, with music and sound effects, since 2026-12-16; `docs/demo.gif` is its first 16 s, without sound) |
 
 **How they were made (2026-12-01):**
 - **Recording:** real YouTube in English, signed out, with the extension loaded. Chrome for Testing + CDP, `--lang=en-US`; DPR 2 for the screenshots and a 1920×1080 screencast for the video.

@@ -4,13 +4,13 @@ English | [Português](README.pt-BR.md)
 
 See which small channels have a popular video, and follow them while they're still small.
 
-For example, one channel had 989 subscribers and a video with 88K views. Next to the thumbnail, YouTube shows the 88K but not the 989, so the video looks like any other. With YT Video Viral, a free browser extension, the thumbnail also shows 89x, because the video has 89 times more views than the channel has subscribers.
+For example, one channel had 765 subscribers and a video with 188K views. Next to the thumbnail, YouTube shows the 188K but not the 765, so the video looks like any other. With YT Video Viral, a free browser extension, the thumbnail also shows 246x, because the video has 246 times more views than the channel has subscribers.
 
 [**Get it on the Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
-![Demo: 89x on the thumbnail of a YouTube search result (88K views on a 989-subscriber channel), then numbers showing up on the recommendations next to a video](docs/demo.gif)
+![Demo: the YouTube home page scrolls by, then goes back to one video, and 246x shows up on its thumbnail (188K views on a 765-subscriber channel)](docs/demo.gif)
 
-[Demo video (28 s) on YouTube](https://youtu.be/qM3x2G6szOE)
+[Demo video (28 s) on YouTube](https://youtu.be/SYdtLswPCwk)
 
 ## What it does
 
