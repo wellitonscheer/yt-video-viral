@@ -12,6 +12,8 @@ For example, one channel had 765 subscribers and a video with 188K views. Next t
 
 [Demo video (28 s) on YouTube](https://youtu.be/SYdtLswPCwk)
 
+[Project site](https://wellitonscheer.github.io/yt-video-viral/), with a demo where you turn the extension on and off
+
 ## What it does
 
 As you browse YouTube, a number appears on the thumbnails of videos that have more views than their channel has subscribers. It shows up on big channels too, and it doesn't tell you if the video is good.

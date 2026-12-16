@@ -12,6 +12,8 @@ Por exemplo, um canal tinha 765 inscritos e um vídeo com 188 mil visualizaçõe
 
 [Vídeo de demonstração (28 s) no YouTube](https://youtu.be/SYdtLswPCwk)
 
+[Site do projeto](https://wellitonscheer.github.io/yt-video-viral/pt-BR), com uma demonstração em que você liga e desliga a extensão
+
 ## O que faz
 
 Enquanto você navega no YouTube, um número aparece nas thumbs dos vídeos que têm mais visualizações do que o canal tem inscritos. Ele aparece em canais grandes também e não diz se o vídeo é bom.

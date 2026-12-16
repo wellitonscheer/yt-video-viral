@@ -44,6 +44,14 @@ After editing the **service worker** (`src/background/`), click the **"service w
 - Each folder is a listing language in the dashboard, with its own description (`docs/STORE_LISTING.md` / `docs/STORE_LISTING.pt-BR.md`).
 - There are no other UI strings: the badge is just `🔥 3,2x`.
 
+### `docs/` — project site (GitHub Pages)
+- Served from `main` / `docs` at https://wellitonscheer.github.io/yt-video-viral/ (English) and `/pt-BR` (Portuguese). A merge to `main` publishes it.
+- `docs/index.html` and `docs/pt-BR.html` are plain HTML with no Jekyll front matter. They are translations of each other: **change both**. Styles, script, images and fonts are in `docs/assets/`.
+- `site.js` runs the demo: the switch turns the badges on and off, and selecting a video shows its views and subscribers. The badges are HTML over screenshots, so the numbers, the colors (`.badge--low|mid|high`, copied from `src/content/badge.css`) and the decimal separator are written by hand in each page. Without JavaScript the badges just show.
+- No analytics, external fonts or embeds on the page. Links to the store carry `utm_source=site`.
+- `docs/PRIVACY.md` and `docs/PRIVACY.pt-BR.md` still use the default Pages theme. **Don't move or rename them:** the store listing points to their URLs.
+- To preview: `python3 -m http.server` inside `docs/`, then open `/` and `/pt-BR.html`. The `pt-BR` and `PRIVACY` links without an extension only work on GitHub Pages.
+
 ## Request flow
 
 ```
