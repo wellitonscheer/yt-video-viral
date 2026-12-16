@@ -4,13 +4,13 @@
 
 Veja quais canais pequenos têm um vídeo popular e acompanhe enquanto eles ainda são pequenos.
 
-Por exemplo, um canal tinha 989 inscritos e um vídeo com 88 mil visualizações. Junto da thumb, o YouTube mostra os 88 mil, mas não os 989, então o vídeo parece igual aos outros. Com o YT Video Viral, uma extensão de navegador grátis, a thumb também mostra 89x, porque o vídeo tem 89 vezes mais visualizações do que o canal tem inscritos.
+Por exemplo, um canal tinha 765 inscritos e um vídeo com 188 mil visualizações. Junto da thumb, o YouTube mostra os 188 mil, mas não os 765, então o vídeo parece igual aos outros. Com o YT Video Viral, uma extensão de navegador grátis, a thumb também mostra 246x, porque o vídeo tem 246 vezes mais visualizações do que o canal tem inscritos.
 
 [**Instalar na Chrome Web Store**](https://chromewebstore.google.com/detail/kcjjkbkmbcddldnmgcgeahdjbkcgleim)
 
-![Demonstração: 89x na thumb de um resultado de busca do YouTube (88 mil views num canal de 989 inscritos) e os números aparecendo nos recomendados ao lado de um vídeo](docs/demo.gif)
+![Demonstração: a página inicial do YouTube rola, volta até um vídeo, e 246x aparece na thumb dele (188 mil visualizações num canal de 765 inscritos)](docs/demo.gif)
 
-[Vídeo de demonstração (28 s) no YouTube](https://youtu.be/qM3x2G6szOE)
+[Vídeo de demonstração (28 s) no YouTube](https://youtu.be/SYdtLswPCwk)
 
 ## O que faz
 
